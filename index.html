@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatid — the AI booking platform for Philippine buses</title>
+<meta name="claude:search" content="Hatid is the landing page for an AI-powered online booking platform built for Philippine provincial bus operators. It pitches a white-label booking site and app with an AI assistant that books in Filipino, Bikol and English, typhoon rebooking, e-invoices, cargo and crew tools. A dark, dramatic marketing website with animated route graphics, feature cards and audience tabs for operators, investors and passengers. Also known as the Hatid website or hatid.ai.">
+<meta name="description" content="Hatid gives every bus line its own online booking, powered by AI — booking assistant in Filipino and Bikol, typhoon rebooking, e-invoices. You keep your brand. We don't hold your money.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B5D5B'/%3E%3Cpath d='M21 13V51M21 36C21 23 43 23 43 36V41' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='43' cy='51' r='5' fill='%23F26B1D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0B5D5B; --teal-2:#14807D; --teal-3:#2BA39E; --teal-4:#6FD3CC;
+    --orange:#F26B1D; --orange-2:#ff8a44;
+    --ink:#071312; --ink-2:#0b1e1d; --ink-3:#0e2a28;
+    --paper:#f4faf8; --mist:#cfe6e2;
+    --txt:#dff1ee; --txt-dim:#9fc4bf; --txt-dimmer:#6d938e;
+    --line:rgba(111,211,204,.14);
+    --glass:rgba(13,42,40,.55);
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --serif:'Outfit',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif); background:var(--ink); color:var(--txt);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; line-height:1.5;
+    font-feature-settings:"ss01";
+  }
+  ::selection{background:var(--orange);color:#fff}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+
+  /* ---------- background field ---------- */
+  .field{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+    radial-gradient(1200px 800px at 78% -8%, rgba(242,107,29,.12), transparent 60%),
+    radial-gradient(1100px 900px at 8% 12%, rgba(20,128,125,.28), transparent 55%),
+    radial-gradient(900px 1200px at 92% 88%, rgba(11,93,91,.35), transparent 60%),
+    linear-gradient(180deg,#071312 0%,#06100f 40%,#081b19 100%);}
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(18px,4vw,46px);transition:all .4s var(--ease);}
+  nav.scrolled{padding:12px clamp(18px,4vw,46px);background:rgba(7,19,18,.72);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .tile{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:0 8px 26px rgba(242,107,29,.18)}
+  .brand .wm{height:22px;width:auto}
+  .navlinks{display:flex;align-items:center;gap:30px}
+  .navlinks a{font-size:14.5px;color:var(--txt-dim);font-weight:500;letter-spacing:.2px;transition:color .25s;position:relative}
+  .navlinks a:hover{color:#fff}
+  .navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--orange);transition:right .3s var(--ease)}
+  .navlinks a:hover::after{right:0}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;border-radius:999px;
+    padding:12px 22px;transition:all .3s var(--ease);cursor:pointer;border:none;white-space:nowrap}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 30px -8px rgba(242,107,29,.6)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(242,107,29,.75);background:var(--orange-2)}
+  .btn-ghost{background:rgba(111,211,204,.08);color:#eafffb;border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(111,211,204,.16);border-color:var(--teal-4)}
+  .navcta{display:flex;align-items:center;gap:14px}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .burger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+
+  /* ---------- layout helpers ---------- */
+  section{position:relative;padding:clamp(80px,11vw,150px) clamp(18px,4vw,46px)}
+  .wrap{max-width:var(--maxw);margin:0 auto;width:100%}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:2.4px;
+    text-transform:uppercase;color:var(--teal-4);margin-bottom:22px}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--orange);display:inline-block}
+  h1,h2,h3{font-weight:800;line-height:1.02;letter-spacing:-.02em}
+  h2{font-size:clamp(32px,5vw,58px);margin-bottom:22px}
+  .lead{font-size:clamp(17px,1.9vw,21px);color:var(--txt-dim);max-width:60ch;font-weight:400;line-height:1.6}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}
+  .reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}
+  .reveal[data-d="5"]{transition-delay:.40s}.reveal[data-d="6"]{transition-delay:.48s}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:140px;padding-bottom:60px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .h-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(111,211,204,.07);border:1px solid var(--line);
+    border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;color:var(--txt-dim);margin-bottom:30px;font-weight:500}
+  .h-tag b{color:#fff;font-weight:600}
+  .h-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(242,107,29,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,107,29,.55)}70%{box-shadow:0 0 0 12px rgba(242,107,29,0)}100%{box-shadow:0 0 0 0 rgba(242,107,29,0)}}
+  .hero h1{font-size:clamp(44px,7.4vw,98px);font-weight:900;letter-spacing:-.035em}
+  .hero h1 .road{position:relative;white-space:nowrap}
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--teal-4),var(--teal-3) 60%,var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin-top:28px;font-size:clamp(17px,2vw,22px)}
+  .hero-cta{margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .hero-cta .btn{padding:16px 28px;font-size:15.5px}
+  .mini{font-size:13px;color:var(--txt-dimmer);display:flex;align-items:center;gap:8px}
+
+  /* hero route panel */
+  .routepanel{position:relative;height:clamp(380px,46vw,520px)}
+  .routepanel svg{width:100%;height:100%;overflow:visible}
+  .rl{fill:none;stroke-width:2;opacity:.45}
+  .dash{stroke-dasharray:3 9;stroke-linecap:round;animation:flow 18s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-240}}
+  .node{fill:var(--ink-3);stroke:var(--teal-4);stroke-width:2}
+  .node-lbl{font-size:12px;font-weight:600;fill:#cdeee9}
+  .node-sub{font-size:9.5px;font-weight:500;fill:var(--txt-dimmer)}
+  .runner{fill:var(--orange);filter:drop-shadow(0 0 8px rgba(242,107,29,.9))}
+  .ticket{fill:var(--glass);stroke:var(--line);stroke-width:1}
+
+  /* floating phone card */
+  .fcard{position:absolute;backdrop-filter:blur(14px);background:var(--glass);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);font-size:12.5px}
+  .fcard .ttl{font-weight:700;color:#fff;margin-bottom:3px;display:flex;align-items:center;gap:7px}
+  .fcard .sub{color:var(--txt-dim);font-size:11.5px}
+  .fc1{top:4%;right:-2%;animation:floaty 7s ease-in-out infinite}
+  .fc2{bottom:2%;left:-4%;animation:floaty 8s ease-in-out infinite .6s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px;background:rgba(242,107,29,.16);color:var(--orange-2)}
+  .chip.teal{background:rgba(111,211,204,.14);color:var(--teal-4)}
+
+  /* ---------- ticker ---------- */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0;overflow:hidden;
+    background:rgba(6,16,15,.5)}
+  .ticker-row{display:flex;gap:0;white-space:nowrap;animation:scrollx 34s linear infinite;will-change:transform}
+  .ticker-row span{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;font-size:14px;color:var(--txt-dim);font-weight:500}
+  .ticker-row span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal-3);opacity:.6}
+  .ticker-row b{color:#fff;font-weight:600}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,34px)}
+  .stat .num{font-size:clamp(40px,5.6vw,68px);font-weight:900;letter-spacing:-.03em;line-height:1;
+    background:linear-gradient(160deg,#fff,var(--teal-4));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .num .u{color:var(--orange);-webkit-text-fill-color:var(--orange)}
+  .stat .lbl{margin-top:12px;color:var(--txt-dim);font-size:14.5px;font-weight:500;max-width:22ch}
+
+  /* ---------- problem ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+  .painlist{display:flex;flex-direction:column;gap:16px;margin-top:10px}
+  .pain{display:flex;gap:16px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;
+    background:rgba(13,42,40,.3);transition:.35s var(--ease)}
+  .pain:hover{border-color:rgba(242,107,29,.4);transform:translateX(6px);background:rgba(13,42,40,.5)}
+  .pain .pi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:rgba(242,107,29,.12)}
+  .pain h4{font-size:16.5px;font-weight:700;color:#fff;margin-bottom:4px}
+  .pain p{font-size:14px;color:var(--txt-dim);line-height:1.55}
+
+  /* ---------- platform / big statement ---------- */
+  .statement{text-align:center;max-width:960px;margin:0 auto}
+  .statement h2{font-size:clamp(34px,6vw,76px);letter-spacing:-.03em}
+  .statement h2 .mk{background:linear-gradient(100deg,var(--teal-4),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- features ---------- */
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .fcell{position:relative;padding:30px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(14,42,40,.5),rgba(8,24,22,.4));transition:.4s var(--ease)}
+  .fcell::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at var(--mx,50%) var(--my,0%),rgba(111,211,204,.14),transparent 70%);opacity:0;transition:opacity .4s}
+  .fcell:hover{transform:translateY(-6px);border-color:rgba(111,211,204,.35)}
+  .fcell:hover::before{opacity:1}
+  .fcell .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;
+    background:rgba(11,93,91,.5);border:1px solid var(--line)}
+  .fcell .ic svg{width:26px;height:26px;stroke:var(--teal-4);fill:none;stroke-width:1.7}
+  .fcell h3{font-size:19px;font-weight:700;color:#fff;margin-bottom:9px}
+  .fcell p{font-size:14.5px;color:var(--txt-dim);line-height:1.6}
+  .fcell .tag{margin-top:16px;display:inline-block;font-size:11.5px;font-weight:700;color:var(--orange-2);letter-spacing:.4px}
+
+  /* ---------- audiences ---------- */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+  .tab{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--txt-dim);
+    font-family:var(--serif);font-size:14.5px;font-weight:600;cursor:pointer;transition:.3s var(--ease)}
+  .tab.active{background:#fff;color:var(--ink);border-color:#fff}
+  .tab:not(.active):hover{border-color:var(--teal-4);color:#fff}
+  .panel{display:none;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center}
+  .panel.active{display:grid;animation:fade .6s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .panel h3{font-size:clamp(26px,3.6vw,40px);font-weight:800;color:#fff;margin-bottom:18px}
+  .checks{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .check{display:flex;gap:13px;align-items:flex-start;font-size:15.5px;color:var(--txt);line-height:1.5}
+  .check .ck{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(242,107,29,.15);display:grid;place-items:center;margin-top:1px}
+  .check .ck::after{content:"";width:9px;height:5px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(-45deg) translateY(-1px)}
+  .panel-visual{height:100%;min-height:320px;border-radius:22px;border:1px solid var(--line);position:relative;overflow:hidden;
+    background:linear-gradient(145deg,rgba(11,93,91,.45),rgba(8,24,22,.5));display:grid;place-items:center}
+
+  /* departures board */
+  .board{width:86%;background:rgba(5,13,12,.7);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:13px}
+  .board .brow{display:grid;grid-template-columns:1.6fr 1fr auto;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line);align-items:center}
+  .board .brow:last-child{border-bottom:none}
+  .board .dest{font-weight:600;color:#fff}
+  .board .dest small{display:block;color:var(--txt-dimmer);font-weight:400;font-size:11px}
+  .board .time{color:var(--teal-4);font-weight:700;font-variant-numeric:tabular-nums}
+  .board .st{font-size:10px;font-weight:700;text-transform:uppercase;padding:4px 9px;border-radius:6px;letter-spacing:.5px}
+  .st.go{background:rgba(111,211,204,.15);color:var(--teal-4)}
+  .st.few{background:rgba(242,107,29,.16);color:var(--orange-2)}
+
+  /* ---------- how / payments ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s;margin-top:10px}
+  .step{padding:28px;border:1px solid var(--line);border-radius:18px;background:rgba(13,42,40,.3);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font-size:14px;font-weight:800;color:var(--orange);
+    letter-spacing:1px}
+  .step h4{font-size:18px;font-weight:700;color:#fff;margin:14px 0 8px}
+  .step p{font-size:14px;color:var(--txt-dim);line-height:1.6}
+
+  /* ---------- big CTA ---------- */
+  .cta{margin:0 clamp(18px,4vw,46px);border-radius:30px;overflow:hidden;position:relative;
+    background:linear-gradient(135deg,var(--teal) 0%,var(--teal-2) 45%,#0a3836 100%);
+    border:1px solid rgba(111,211,204,.2)}
+  .cta-inner{padding:clamp(48px,7vw,86px) clamp(26px,5vw,70px);text-align:center;position:relative;z-index:2}
+  .cta h2{font-size:clamp(32px,5.4vw,62px);color:#fff}
+  .cta p{color:#cdeee9;font-size:clamp(16px,1.9vw,20px);max-width:52ch;margin:18px auto 0}
+  .cta-cta{margin-top:38px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .cta-glow{position:absolute;inset:0;z-index:1;background:
+    radial-gradient(600px 300px at 20% 10%,rgba(242,107,29,.3),transparent 60%),
+    radial-gradient(600px 400px at 90% 90%,rgba(111,211,204,.25),transparent 60%);}
+  .cta .road-svg{position:absolute;inset:0;z-index:1;opacity:.5}
+
+  /* ---------- footer ---------- */
+  footer{padding:70px clamp(18px,4vw,46px) 46px}
+  .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;max-width:var(--maxw);margin:0 auto}
+  .fcols p{color:var(--txt-dim);font-size:14px;line-height:1.6;margin-top:16px;max-width:34ch}
+  .fcol h5{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:var(--teal-4);margin-bottom:16px;font-weight:700}
+  .fcol a{display:block;color:var(--txt-dim);font-size:14.5px;margin-bottom:11px;transition:color .25s}
+  .fcol a:hover{color:#fff}
+  .fbar{max-width:var(--maxw);margin:46px auto 0;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--txt-dimmer)}
+  .fbar a{color:var(--txt-dimmer)}.fbar a:hover{color:var(--txt-dim)}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .hero-grid,.split,.panel.active,.fgrid,.stats,.steps,.fcols{grid-template-columns:1fr}
+    .routepanel{height:360px;order:-1}
+    .fgrid,.steps{gap:16px}
+    .stats{gap:30px 20px;grid-template-columns:1fr 1fr}
+    .navlinks{display:none}
+    .burger{display:flex}
+    .navcta .btn-ghost{display:none}
+    .fcols{gap:30px}
+    .fc1{right:0}.fc2{left:0}
+    nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:18px;
+      padding:24px clamp(18px,4vw,46px);background:rgba(7,19,18,.96);border-bottom:1px solid var(--line)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="field"></div>
+<div class="grain"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav id="nav">
+  <a class="brand" href="#top" aria-label="Hatid home">
+    <svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path d="M21 13V51M21 36C21 23 43 23 43 36V41" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="43" cy="51" r="5" fill="#F26B1D"/></svg>
+    <svg class="wm" viewBox="0 0 129 42" aria-label="hatid"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#fff"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#6FD3CC"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
+  </a>
+  <div class="navlinks">
+    <a href="#platform">Platform</a>
+    <a href="#ai">AI</a>
+    <a href="#who">Who it's for</a>
+    <a href="#how">How it works</a>
+    <a href="#vision">Vision</a>
+  </div>
+  <div class="navcta">
+    <a href="#who" class="btn btn-ghost">For operators</a>
+    <a href="#contact" class="btn btn-primary">Book a demo →</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="h-tag reveal"><span class="h-dot"></span> <b>AI booking</b> for Philippine buses</div>
+      <h1 class="reveal" data-d="1">Every bus line,<br>its own <em>online booking.</em><br><span class="road">Powered by AI.</span></h1>
+      <p class="lead reveal" data-d="2">Hatid gives provincial bus operators a modern booking platform under <b style="color:#fff;font-weight:600">their own brand</b> — with an AI assistant that sells in Filipino, Bikol and English, rebooks passengers through typhoons, and issues e-invoices. You keep your passengers. We don't hold your money.</p>
+      <div class="hero-cta reveal" data-d="3">
+        <a href="#contact" class="btn btn-primary">Book a 20-minute demo →</a>
+        <a href="#platform" class="btn btn-ghost">See the platform</a>
+      </div>
+      <div class="hero-cta reveal" data-d="4" style="margin-top:26px">
+        <span class="mini"><span class="h-dot" style="animation:none"></span> Live with operators across Luzon</span>
+        <span class="mini" style="opacity:.5">•</span>
+        <span class="mini">Built in the Philippines, for Philippine roads</span>
+      </div>
+    </div>
+
+    <div class="routepanel reveal" data-d="2">
+      <svg viewBox="0 0 440 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6FD3CC"/><stop offset="1" stop-color="#14807D"/>
+          </linearGradient>
+          <linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F26B1D"/><stop offset="1" stop-color="#6FD3CC"/>
+          </linearGradient>
+        </defs>
+        <!-- route curves -->
+        <path class="rl" stroke="url(#gr)" d="M60 70 C 180 70, 160 220, 300 220 S 380 400, 300 450"/>
+        <path class="rl dash" stroke="url(#gr2)" d="M60 70 C 180 70, 160 220, 300 220 S 380 400, 300 450"/>
+        <path class="rl" stroke="url(#gr)" style="opacity:.2" d="M110 150 C 240 150, 240 320, 110 320 S 20 450, 150 460"/>
+        <!-- runner dot travelling the route -->
+        <circle class="runner" r="6"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto" path="M60 70 C 180 70, 160 220, 300 220 S 380 400, 300 450"/></circle>
+        <!-- nodes -->
+        <g>
+          <circle class="node" cx="60" cy="70" r="7"/><text class="node-lbl" x="76" y="66">Manila</text><text class="node-sub" x="76" y="80">Cubao terminal</text>
+          <circle class="node" cx="300" cy="220" r="7"/><text class="node-lbl" x="316" y="216">Naga</text><text class="node-sub" x="316" y="230">central</text>
+          <circle class="node" cx="300" cy="450" r="9" fill="#F26B1D" stroke="#F26B1D"/><text class="node-lbl" x="318" y="446" fill="#ffd9c2">Legazpi</text><text class="node-sub" x="318" y="460">arrival</text>
+        </g>
+        <!-- mini ticket -->
+        <g transform="translate(40,360)">
+          <rect class="ticket" width="150" height="86" rx="12"/>
+          <text x="16" y="28" fill="#fff" font-size="12" font-weight="700">Seat 14 · Deluxe</text>
+          <text x="16" y="48" fill="#9fc4bf" font-size="10.5">Booked via AI assistant</text>
+          <text x="16" y="68" fill="#6FD3CC" font-size="11" font-weight="700">GCash · paid ✓</text>
+          <circle cx="135" cy="12" r="4" fill="#F26B1D"/>
+        </g>
+      </svg>
+
+      <div class="fcard fc1">
+        <div class="ttl"><span class="chip">AI</span> "May gusto po akong 2 upuan"</div>
+        <div class="sub">Assistant replies in Filipino → seats held → paid.</div>
+      </div>
+      <div class="fcard fc2">
+        <div class="ttl"><span class="chip teal">Typhoon</span> Trip cancelled — auto-rebooked</div>
+        <div class="sub">47 passengers moved to the next bus, texted in their language.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== TICKER ===================== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-row" id="ticker">
+    <span><b>Own-brand booking</b> site &amp; app</span>
+    <span><b>AI assistant</b> · Filipino · Bikol · English</span>
+    <span><b>Typhoon</b> rebooking</span>
+    <span><b>E-invoices</b> built in</span>
+    <span><b>Cargo &amp; parcels</b></span>
+    <span><b>Charter</b> &amp; group trips</span>
+    <span><b>Dispatcher</b> &amp; crew tools</span>
+    <span><b>You keep</b> your passengers</span>
+  </div>
+</div>
+
+<!-- ===================== STATS ===================== -->
+<section>
+  <div class="wrap stats">
+    <div class="stat reveal"><div class="num" data-to="90" data-suffix="%"><span class="v">0</span><span class="u">%</span></div><div class="lbl">of provincial seats are still sold at the counter or over Messenger</div></div>
+    <div class="stat reveal" data-d="1"><div class="num" data-to="3"><span class="v">0</span></div><div class="lbl">languages the assistant books in — Filipino, Bikol, English</div></div>
+    <div class="stat reveal" data-d="2"><div class="num"><span class="v">0</span><span class="u">₱</span></div><div class="lbl">of passenger money Hatid ever touches — it flows to your account</div></div>
+    <div class="stat reveal" data-d="3"><div class="num" data-to="24" data-suffix="/7"><span class="v">0</span><span class="u">/7</span></div><div class="lbl">an assistant that sells seats while your office sleeps</div></div>
+  </div>
+</section>
+
+<!-- ===================== PROBLEM ===================== -->
+<section id="problem">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">The reality on the ground</div>
+      <h2>Buses move millions. The booking hasn't moved on.</h2>
+      <p class="lead">Riders still line up at terminals, DM a Facebook page, and send a GCash screenshot to hold a seat. Operators run it all by hand — and lose sales the moment the office closes or a typhoon hits.</p>
+    </div>
+    <div class="painlist">
+      <div class="pain reveal" data-d="1"><div class="pi">🧾</div><div><h4>Seats sold by screenshot</h4><p>Messenger threads and GCash receipts, reconciled by hand. No real inventory, double-booked seats, lost revenue.</p></div></div>
+      <div class="pain reveal" data-d="2"><div class="pi">🌀</div><div><h4>Typhoons = chaos</h4><p>A cancelled trip means a day of phone calls. Passengers don't know if they've been moved, or when the next bus leaves.</p></div></div>
+      <div class="pain reveal" data-d="3"><div class="pi">🏢</div><div><h4>Big platforms take the passenger</h4><p>List on a marketplace and it owns your customer, your data, and adds a fee riders feel — all under someone else's brand.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BIG STATEMENT / PLATFORM ===================== -->
+<section id="platform">
+  <div class="wrap statement reveal">
+    <div class="eyebrow" style="justify-content:center">The platform</div>
+    <h2>One platform that puts the whole journey online — <span class="mk">under your name, not ours.</span></h2>
+    <p class="lead" style="margin:26px auto 0">Hatid is the booking engine, the AI, the payments plumbing and the crew tools, delivered as a white-label product. Riders see <b style="color:#fff;font-weight:600">your</b> brand. You see every seat, every peso, in real time.</p>
+  </div>
+
+  <div class="wrap" style="margin-top:60px">
+    <div class="fgrid" id="fgrid">
+      <div class="fcell reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M9 18h6"/></svg></div><h3>Own-brand booking</h3><p>A fast booking site and app in your colours and name. Real seat maps, real inventory, one-way, round-trip and transfers.</p><span class="tag">YOUR BRAND →</span></div>
+      <div class="fcell reveal" data-d="1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></div><h3>AI booking assistant</h3><p>Passengers chat the way they already do — in Tagalog, Bikol or English. It finds the trip, holds the seats and takes payment.</p><span class="tag">3 LANGUAGES →</span></div>
+      <div class="fcell reveal" data-d="2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v6l4 2"/><circle cx="12" cy="13" r="8"/></svg></div><h3>Typhoon rebooking</h3><p>When a trip is cancelled, passengers are moved to the next bus automatically and texted — in their own language.</p><span class="tag">WEATHER-READY →</span></div>
+      <div class="fcell reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4z"/><path d="M4 20h16"/><path d="M8 9h8M8 12h5"/></svg></div><h3>E-invoices built in</h3><p>Compliant electronic receipts issued on every sale — no separate system, no manual encoding at the counter.</p><span class="tag">BIR-READY →</span></div>
+      <div class="fcell reveal" data-d="1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Cargo &amp; parcels</h3><p>Sell the space under the bus too — waybills, scan-to-track and a pick-up code, on the same platform as seats.</p><span class="tag">NEW REVENUE →</span></div>
+      <div class="fcell reveal" data-d="2"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Dispatcher &amp; crew tools</h3><p>Big-button screens for drivers and conductors, a dispatcher's live board, cash declarations and finance links.</p><span class="tag">ON THE BUS →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AI SECTION ===================== -->
+<section id="ai">
+  <div class="wrap split">
+    <div class="panel-visual reveal" style="min-height:400px">
+      <div class="board">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-weight:700;color:#fff;font-size:13px">Today's departures</span>
+          <span class="chip teal">LIVE</span>
+        </div>
+        <div class="brow"><div class="dest">Cubao → Baguio<small>Deluxe · 2x2</small></div><div class="time">07:30</div><span class="st go">Seats open</span></div>
+        <div class="brow"><div class="dest">Pasay → Naga<small>Semi-sleeper</small></div><div class="time">09:00</div><span class="st few">4 seats left</span></div>
+        <div class="brow"><div class="dest">Cubao → Legazpi<small>Executive</small></div><div class="time">19:45</div><span class="st go">Seats open</span></div>
+        <div class="brow"><div class="dest">Pasay → Sorsogon<small>Overnight</small></div><div class="time">21:00</div><span class="st few">1 seat left</span></div>
+      </div>
+    </div>
+    <div class="reveal" data-d="1">
+      <div class="eyebrow">The AI layer</div>
+      <h2>An assistant that speaks your passengers' language — literally.</h2>
+      <p class="lead">Most riders won't fill in a form. They'll send a message. Hatid's assistant meets them there, understands Tagalog, Bikol and English, and turns a chat into a paid, confirmed seat — day or night.</p>
+      <div class="checks">
+        <div class="check"><span class="ck"></span><div><b style="color:#fff">Books from a conversation.</b> "May dalawang upuan pa po ba papuntang Naga bukas ng gabi?" → trip found, seats held, paid.</div></div>
+        <div class="check"><span class="ck"></span><div><b style="color:#fff">Rebooks through disruption.</b> Cancelled trips trigger automatic moves and multilingual texts.</div></div>
+        <div class="check"><span class="ck"></span><div><b style="color:#fff">Never oversells.</b> It reads live inventory, so a held seat is a real seat.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHO IT'S FOR ===================== -->
+<section id="who">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:10px">
+      <div class="eyebrow" style="justify-content:center">Who it's for</div>
+      <h2>Built for everyone on the route.</h2>
+    </div>
+    <div class="tabs reveal" data-d="1" style="justify-content:center">
+      <button class="tab active" data-p="op">Bus operators</button>
+      <button class="tab" data-p="inv">Investors &amp; partners</button>
+      <button class="tab" data-p="pax">Passengers</button>
+    </div>
+
+    <div class="panel active" data-panel="op">
+      <div>
+        <h3>Keep your brand. Sell more seats.</h3>
+        <p class="lead">A booking platform you'd be proud to put your name on — without building a software team. Go live in weeks, not years.</p>
+        <div class="checks">
+          <div class="check"><span class="ck"></span><div>Your own booking site and app — passengers never leave your brand.</div></div>
+          <div class="check"><span class="ck"></span><div>Money flows straight to your account. Hatid never holds passenger funds.</div></div>
+          <div class="check"><span class="ck"></span><div>Live seat inventory, dispatcher board, crew screens and finance links.</div></div>
+          <div class="check"><span class="ck"></span><div>Typhoon rebooking, e-invoices and an AI assistant, included.</div></div>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:30px">Book a demo →</a>
+      </div>
+      <div class="panel-visual">
+        <div style="text-align:center;padding:40px">
+          <div style="font-size:clamp(48px,7vw,84px);font-weight:900;background:linear-gradient(160deg,#fff,#6FD3CC);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1">Weeks</div>
+          <p style="color:#9fc4bf;margin-top:14px;max-width:26ch;margin-inline:auto">from first call to a live, branded booking platform</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="inv">
+      <div>
+        <h3>A category still run on pen, paper and Messenger.</h3>
+        <p class="lead">Provincial bus travel moves millions of Filipinos every week — and almost none of it is booked online under the operator's own brand. Hatid is the picks-and-shovels layer for that shift.</p>
+        <div class="checks">
+          <div class="check"><span class="ck"></span><div>Large, underserved market: dozens of provincial lines, most with no real online booking.</div></div>
+          <div class="check"><span class="ck"></span><div>Asset-light, software model — Hatid never carries inventory or passenger money.</div></div>
+          <div class="check"><span class="ck"></span><div>Expands naturally into cargo, charter and group travel on the same rails.</div></div>
+          <div class="check"><span class="ck"></span><div>Live demos running with operators today.</div></div>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:30px">Talk to the founder →</a>
+      </div>
+      <div class="panel-visual">
+        <div style="text-align:center;padding:40px">
+          <div style="font-size:clamp(48px,7vw,84px);font-weight:900;background:linear-gradient(160deg,#fff,#F26B1D);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1">The rails</div>
+          <p style="color:#9fc4bf;margin-top:14px;max-width:28ch;margin-inline:auto">for provincial transport going digital — seats, cargo, charter</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="pax">
+      <div>
+        <h3>Book your seat the way you already chat.</h3>
+        <p class="lead">No more lining up at the terminal or waiting on a Messenger reply. Find your trip, pick your seat, pay with GCash — in Filipino, Bikol or English.</p>
+        <div class="checks">
+          <div class="check"><span class="ck"></span><div>Chat or tap — book in the language you speak.</div></div>
+          <div class="check"><span class="ck"></span><div>Real seat maps and honest seat counts.</div></div>
+          <div class="check"><span class="ck"></span><div>If a typhoon cancels your trip, you're moved and told — automatically.</div></div>
+          <div class="check"><span class="ck"></span><div>A proper e-receipt, every time.</div></div>
+        </div>
+      </div>
+      <div class="panel-visual">
+        <div class="board" style="width:78%">
+          <div class="brow"><div class="dest">Your trip<small>Cubao → Naga</small></div><div class="time">21:00</div><span class="st go">Seat 14</span></div>
+          <div class="brow" style="border:none"><div class="dest" style="color:#6FD3CC">Paid with GCash ✓</div><div></div><span class="chip">e-receipt</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="how">
+  <div class="wrap">
+    <div class="reveal" style="max-width:720px">
+      <div class="eyebrow">How it works</div>
+      <h2>Live in three moves — and we never touch your money.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>Brand it</h4><p>We stand up your booking site and app in your colours, your name, your routes and fares. You review, we go live.</p></div>
+      <div class="step reveal" data-d="1"><h4>Connect your own gateway</h4><p>Payments settle straight into your account on your own GCash / gateway. Hatid is asset-light — we never hold passenger funds.</p></div>
+      <div class="step reveal" data-d="2"><h4>Switch on the AI</h4><p>The assistant, typhoon rebooking and e-invoices turn on. Your counter and Messenger keep working alongside — nothing breaks.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISION ===================== -->
+<section id="vision">
+  <div class="wrap statement reveal">
+    <div class="eyebrow" style="justify-content:center">The vision</div>
+    <h2>The journey, <span class="mk">end to end,</span> online.</h2>
+    <p class="lead" style="margin:26px auto 0">Hatid starts with the seat. But the same rails carry cargo under the bus, charters for schools and companies, and group travel — a single operating system for provincial transport in the Philippines, always under the operator's own name.</p>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section style="padding-inline:0" id="contact">
+  <div class="cta reveal">
+    <div class="cta-glow"></div>
+    <svg class="road-svg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 300 C 300 300, 350 120, 650 120 S 1050 260, 1240 120" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 12"/>
+      <circle r="6" fill="#F26B1D"><animateMotion dur="7s" repeatCount="indefinite" path="M-20 300 C 300 300, 350 120, 650 120 S 1050 260, 1240 120"/></circle>
+    </svg>
+    <div class="cta-inner">
+      <h2>Put your buses online.<br>Keep your brand.</h2>
+      <p>Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.</p>
+      <div class="cta-cta">
+        <a href="mailto:hello@hatid.ai?subject=Hatid%20demo" class="btn btn-primary" style="padding:16px 30px;font-size:15.5px">Book a demo →</a>
+        <a href="mailto:hello@hatid.ai" class="btn btn-ghost" style="padding:16px 30px;font-size:15.5px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">hello@hatid.ai</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="fcols">
+    <div class="fcol">
+      <a class="brand" href="#top" aria-label="Hatid">
+        <svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path d="M21 13V51M21 36C21 23 43 23 43 36V41" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="43" cy="51" r="5" fill="#F26B1D"/></svg>
+        <svg class="wm" viewBox="0 0 129 42" aria-label="hatid"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#fff"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#6FD3CC"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
+      </a>
+      <p>The AI booking platform for Philippine buses. Your brand, your passengers, your money — our rails.</p>
+    </div>
+    <div class="fcol"><h5>Platform</h5><a href="#platform">Own-brand booking</a><a href="#ai">AI assistant</a><a href="#platform">Typhoon rebooking</a><a href="#platform">Cargo &amp; charter</a></div>
+    <div class="fcol"><h5>Company</h5><a href="#who">For operators</a><a href="#who">For investors</a><a href="#vision">Vision</a><a href="#contact">Contact</a></div>
+    <div class="fcol"><h5>Get in touch</h5><a href="mailto:hello@hatid.ai">hello@hatid.ai</a><a href="#contact">Book a demo</a><a href="#top">Back to top ↑</a></div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Hatid. Built in the Philippines.</span>
+    <span>hatid.ai · <a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+  // mobile menu
+  document.getElementById('burger').addEventListener('click',()=>nav.classList.toggle('open'));
+  document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // feature card spotlight
+  document.querySelectorAll('.fcell').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+
+  // count up stats
+  const fmt=(n)=>n.toString();
+  const countIO=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(!e.isIntersecting)return; countIO.unobserve(e.target);
+    const num=e.target.querySelector('.num'); const v=num.querySelector('.v'); if(!v)return;
+    const to=+(num.dataset.to||0); if(!to){v.textContent='0';return;}
+    let cur=0; const dur=1100, t0=performance.now();
+    const tick=(t)=>{const p=Math.min(1,(t-t0)/dur); const ease=1-Math.pow(1-p,3); v.textContent=fmt(Math.round(ease*to)); if(p<1)requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);
+  }),{threshold:.5});
+  document.querySelectorAll('.stat').forEach(s=>countIO.observe(s));
+
+  // audience tabs
+  const tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active');
+    panels.forEach(p=>p.classList.toggle('active',p.dataset.panel===t.dataset.p));
+  }));
+
+  // duplicate ticker for seamless loop
+  const tk=document.getElementById('ticker'); tk.innerHTML+=tk.innerHTML;
+</script>
+</body>
+</html>

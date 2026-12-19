@@ -4,269 +4,246 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hatid — the AI booking platform for Philippine buses</title>
-<meta name="claude:search" content="Hatid is a vibrant, fiesta and jeepney-art inspired landing page for an AI-powered online booking platform for Philippine provincial buses. A town-fiesta hero with banderitas, parol lanterns and confetti, an animated decorated bus, an interactive bus destination signboard, a live AI booking demo, and a Tagalog/Bikol/English language toggle. White-label booking, AI assistant, typhoon rebooking. Also known as the Hatid website or hatid.ai.">
-<meta name="description" content="Hatid gives every Philippine bus line its own online booking, powered by AI — a booking assistant in Filipino, Bikol and English, typhoon rebooking and e-invoices. Your brand, your passengers, your money.">
+<meta name="claude:search" content="Hatid is an editorial, award-style landing page for an AI-powered online booking platform for Philippine provincial buses. A living route line draws itself as you scroll, with the orange Route-h stop dot travelling the page. Expressive Fraunces serif display, warm paper and deep ink, one orange accent. Interactive bus destination signboard, a live AI booking demo, and a Tagalog/Bikol/English toggle. White-label booking, AI assistant, typhoon rebooking, e-invoices. Also known as the Hatid website or hatid.ai.">
+<meta name="description" content="Hatid gives every Philippine bus line its own online booking, powered by AI — an assistant in Filipino, Bikol and English, typhoon rebooking and e-invoices. Your brand, your passengers, your money.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B5D5B'/%3E%3Cpath d='M21 13V51M21 36C21 23 43 23 43 36V41' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='43' cy='51' r='5' fill='%23F26B1D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bungee&family=Bungee+Inline&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* brand */
-    --teal:#0B5D5B; --teal-2:#14807D; --teal-3:#2BA39E; --teal-4:#6FD3CC;
-    --orange:#F26B1D; --orange-2:#ff8a3d;
-    /* fiesta accents */
-    --red:#E6332A; --yellow:#FFC72C; --magenta:#E53F8C; --cobalt:#1E72D9; --grass:#2FA84F; --purple:#8A4FE0;
-    /* neutrals */
-    --cream:#FFF4E2; --cream-2:#FDEAC9; --ink:#15221f; --ink-2:#0e3b38;
-    --paper:#fffaf0;
-    --maxw:1180px; --ease:cubic-bezier(.22,.61,.36,1);
-    --sig:'Bungee',system-ui,sans-serif; --sig-in:'Bungee Inline',system-ui,sans-serif;
-    --round:'Baloo 2','Outfit',sans-serif; --body:'Outfit',system-ui,sans-serif;
+    --paper:#FBF7F0; --paper-2:#F1E8D9; --sand:#E7DAC2;
+    --ink:#0E1B1B; --ink-2:#13302D;
+    --teal:#0B5D5B; --teal-2:#14807D; --teal-3:#2BA39E; --teal-4:#8CD6CF;
+    --orange:#F26B1D; --orange-2:#ff8a44;
+    --muted:#5b6b66; --line:#d9cdb8;
+    --maxw:1240px; --ease:cubic-bezier(.2,.7,.2,1);
+    --disp:'Fraunces',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
-  ::selection{background:var(--magenta);color:#fff}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:hidden}
+  ::selection{background:var(--orange);color:#fff}
   a{color:inherit;text-decoration:none}
-  img,svg{display:block}
-  h1,h2,h3{line-height:1.02;letter-spacing:-.01em}
+  svg,img{display:block}
+  h1,h2,h3{line-height:1;letter-spacing:-.02em;font-weight:600}
+  .disp{font-family:var(--disp)}
+  .it{font-style:italic}
 
-  /* ===== festive background texture ===== */
-  .confetti-dot{position:fixed;top:-5vh;z-index:3;pointer-events:none;border-radius:2px;will-change:transform,opacity;animation:fall linear forwards}
-  @keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.9}}
+  /* grain */
+  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+
+  /* ===== route line (signature) ===== */
+  #routeSvg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #routePath{fill:none;stroke:var(--teal);stroke-width:2;opacity:.22;stroke-linecap:round}
+  #routeDraw{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(242,107,29,.5))}
+  #routeDot{fill:var(--orange);filter:drop-shadow(0 0 10px rgba(242,107,29,.8))}
+  #routeDot2{fill:#fff;opacity:.9}
 
   /* ===== nav ===== */
-  nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
-    padding:16px clamp(16px,4vw,42px);transition:.4s var(--ease)}
-  nav.scrolled{padding:10px clamp(16px,4vw,42px);background:rgba(255,244,226,.86);backdrop-filter:blur(12px);
-    box-shadow:0 6px 24px -14px rgba(21,34,31,.5);border-bottom:3px solid var(--teal)}
-  nav.scrolled::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;
-    background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--yellow) 14px 28px,var(--teal-3) 28px 42px,var(--magenta) 42px 56px,var(--cobalt) 56px 70px)}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand .tile{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:0 6px 0 rgba(11,93,91,.25)}
-  .brand .wm{height:21px;width:auto;filter:brightness(0) invert(1);transition:filter .3s}
-  nav.scrolled .brand .wm{filter:none}
-  .navlinks{display:flex;align-items:center;gap:26px}
-  .navlinks a{font-weight:600;font-size:14.5px;color:var(--ink);opacity:.82;transition:.25s}
-  .navlinks a:hover{opacity:1;color:var(--teal)}
-  .navcta{display:flex;align-items:center;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--round);font-weight:700;font-size:15px;border-radius:999px;
-    padding:12px 22px;transition:.25s var(--ease);cursor:pointer;border:none;white-space:nowrap}
-  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 5px 0 #c8520f}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 #c8520f}
-  .btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 #c8520f}
-  .btn-teal{background:var(--teal);color:#fff;box-shadow:0 5px 0 #063e3c}
-  .btn-teal:hover{transform:translateY(-2px);box-shadow:0 7px 0 #063e3c}
-  .btn-ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
-  .btn-ghost:hover{background:var(--yellow)}
-  /* language toggle */
-  .lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 0 0 2px var(--teal) inset}
-  .lang button{border:none;background:none;font-family:var(--round);font-weight:700;font-size:12.5px;padding:6px 11px;border-radius:999px;cursor:pointer;color:var(--teal);transition:.2s}
-  .lang button.on{background:var(--teal);color:#fff}
-  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
-  .burger span{width:24px;height:3px;background:var(--ink);border-radius:3px}
+  nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+    padding:20px clamp(18px,4vw,46px);transition:.45s var(--ease);mix-blend-mode:normal}
+  nav.scrolled{padding:12px clamp(18px,4vw,46px);background:rgba(251,247,240,.82);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:11px;z-index:2}
+  .brand .tile{width:38px;height:38px;border-radius:11px;flex:none}
+  .brand .wm{height:19px;width:auto}
+  .navlinks{display:flex;align-items:center;gap:30px}
+  .navlinks a{font-size:14px;font-weight:500;color:var(--ink);opacity:.72;transition:.25s;position:relative}
+  .navlinks a:hover{opacity:1}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--orange);transition:.3s var(--ease)}
+  .navlinks a:hover::after{width:100%}
+  .navcta{display:flex;align-items:center;gap:14px}
+  .lang{display:flex;gap:1px;background:var(--sand);border-radius:999px;padding:3px}
+  .lang button{border:none;background:none;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.3px;padding:6px 11px;border-radius:999px;cursor:pointer;color:var(--ink);opacity:.6;transition:.2s}
+  .lang button.on{background:var(--ink);color:var(--paper);opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;border-radius:999px;padding:13px 24px;cursor:pointer;border:none;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:var(--ink)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{background:var(--teal)}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
 
-  /* ===== generic section ===== */
-  section{position:relative;padding:clamp(70px,10vw,130px) clamp(16px,4vw,42px)}
+  /* ===== layout ===== */
+  section{position:relative;z-index:2;padding:clamp(80px,12vw,160px) clamp(18px,5vw,46px)}
   .wrap{max-width:var(--maxw);margin:0 auto;width:100%}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--round);font-size:13px;font-weight:800;letter-spacing:1.5px;
-    text-transform:uppercase;color:var(--magenta);margin-bottom:18px}
-  .eyebrow::before{content:"✦";color:var(--yellow);font-size:16px;-webkit-text-stroke:1px var(--orange)}
-  h2{font-size:clamp(30px,5vw,56px);font-weight:900;color:var(--ink)}
-  h2 .hl{color:var(--orange)}
-  h2 .hl2{color:var(--teal)}
-  .lead{font-size:clamp(16px,1.8vw,20px);color:#3c4f4b;max-width:58ch;font-weight:400;line-height:1.6}
-  .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-  .reveal.in{opacity:1;transform:none}
-  .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}
-  .reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}
-  .reveal[data-d="5"]{transition-delay:.40s}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal-2)}
+  .eyebrow::before{content:"";width:28px;height:1.5px;background:var(--orange)}
+  .lead{font-size:clamp(17px,1.7vw,21px);color:var(--muted);max-width:60ch;font-weight:400;line-height:1.6}
 
-  /* ===== banderitas (buntings) ===== */
-  .banderitas{position:absolute;top:0;left:-2%;width:104%;height:62px;display:flex;justify-content:space-around;z-index:4;pointer-events:none}
-  .flag{width:26px;height:34px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:sway 3.2s ease-in-out infinite}
-  .banderitas.on-dark .flag{filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
-  @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-  .bunting-line{position:absolute;top:2px;left:-2%;width:104%;height:40px;z-index:3;pointer-events:none}
+  /* reveal */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv[data-d="1"]{transition-delay:.09s}.rv[data-d="2"]{transition-delay:.18s}.rv[data-d="3"]{transition-delay:.27s}
+  .rv[data-d="4"]{transition-delay:.36s}.rv[data-d="5"]{transition-delay:.45s}
+  /* clip reveal for headline lines */
+  .clip{display:block;overflow:hidden}
+  .clip > span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+  .clip.in > span{transform:none}
+  .clip.d1>span{transition-delay:.06s}.clip.d2>span{transition-delay:.14s}.clip.d3>span{transition-delay:.22s}
 
   /* ===== HERO ===== */
-  .hero{position:relative;min-height:100svh;padding-top:120px;overflow:hidden;
-    background:linear-gradient(180deg,#2a1246 0%,#7a2d6b 24%,#d84e63 48%,#f58a3c 70%,#ffc24d 88%,#ffe08a 100%)}
-  .sun{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(60vw,560px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle,#fff5cf 0%,#ffd86b 34%,rgba(255,180,80,.35) 60%,transparent 72%);z-index:1;filter:blur(1px)}
-  .sun::after{content:"";position:absolute;inset:-40%;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,220,120,.18),transparent 12%,rgba(255,220,120,.18) 25%,transparent 37%,rgba(255,220,120,.18) 50%,transparent 62%,rgba(255,220,120,.18) 75%,transparent 87%,rgba(255,220,120,.18));animation:spin 60s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .parol{position:absolute;z-index:4;animation:twinkle 2.6s ease-in-out infinite}
-  @keyframes twinkle{0%,100%{filter:drop-shadow(0 0 6px rgba(255,220,120,.6));opacity:.9}50%{filter:drop-shadow(0 0 16px rgba(255,220,120,1));opacity:1}}
-  .skyline{position:absolute;bottom:0;left:0;width:100%;z-index:2;pointer-events:none}
-  .hero-inner{position:relative;z-index:6;max-width:var(--maxw);margin:0 auto;text-align:center;padding-top:14px}
-  .hero-kicker{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);
-    color:#fff;font-family:var(--round);font-weight:700;font-size:13.5px;padding:7px 16px;border-radius:999px;margin-bottom:22px;backdrop-filter:blur(4px)}
-  .hero h1{font-family:var(--sig);font-size:clamp(46px,11vw,150px);line-height:.92;color:#fff;letter-spacing:.01em;
-    text-shadow:0 4px 0 var(--teal),0 8px 0 rgba(6,62,60,.6),0 20px 40px rgba(0,0,0,.35)}
-  .hero h1 .ai{color:var(--yellow);text-shadow:0 4px 0 var(--red),0 8px 0 rgba(140,20,20,.5),0 20px 40px rgba(0,0,0,.35)}
-  .hero-sub{color:#fff;font-size:clamp(17px,2.1vw,23px);max-width:40ch;margin:24px auto 0;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-  .hero-cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .hero-cta .btn{padding:15px 28px;font-size:16px}
-  .chrome{font-family:var(--sig-in);color:#fff}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:140px;padding-bottom:60px}
+  .hero .eyebrow{margin-bottom:26px}
+  .hero h1{font-family:var(--disp);font-weight:340;font-size:clamp(46px,8.4vw,116px);line-height:.96;letter-spacing:-.03em;max-width:15ch}
+  .hero h1 em{font-style:italic;font-weight:360;color:var(--orange)}
+  .hero h1 .u{position:relative;white-space:nowrap}
+  .hero-sub{margin-top:34px;font-size:clamp(17px,1.7vw,21px);color:var(--muted);max-width:52ch;line-height:1.6}
+  .hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-foot{margin-top:60px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;font-weight:500}
+  .hero-foot .dot{width:7px;height:7px;border-radius:50%;background:var(--teal-3)}
+  .hero-foot b{color:var(--ink);font-weight:700}
 
-  /* the driving bus */
-  .road{position:absolute;bottom:0;left:0;width:100%;height:120px;z-index:5;
-    background:linear-gradient(180deg,#3a3a40 0%,#26262b 100%);border-top:5px solid #15151a}
-  .road::before{content:"";position:absolute;top:56px;left:0;width:200%;height:6px;border-radius:6px;
-    background:repeating-linear-gradient(90deg,var(--yellow) 0 42px,transparent 42px 84px);animation:roadmove 1.1s linear infinite}
-  @keyframes roadmove{to{transform:translateX(-84px)}}
-  .bus{position:absolute;bottom:34px;left:-360px;z-index:6;width:330px;animation:drive 15s linear infinite}
-  @keyframes drive{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 400px))}}
-  .bus .wheel{transform-origin:center;animation:roll .7s linear infinite}
-  @keyframes roll{to{transform:rotate(360deg)}}
-  .bus .hop{animation:hop .6s ease-in-out infinite}
-  @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  /* marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2;background:var(--paper)}
+  .marquee .track{display:inline-flex;gap:38px;animation:scrollx 34s linear infinite;will-change:transform}
+  .marquee span{font-family:var(--disp);font-style:italic;font-size:clamp(20px,2.4vw,30px);color:var(--ink);opacity:.85}
+  .marquee span::after{content:"◆";font-style:normal;margin-left:38px;color:var(--orange);font-size:.5em;vertical-align:middle}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
 
-  /* ===== SIGNBOARD ===== */
-  .signwrap{max-width:900px;margin:0 auto}
-  .signboard{position:relative;background:linear-gradient(180deg,#0d2b2a,#07201f);border-radius:18px;padding:10px;
-    box-shadow:0 18px 40px -18px rgba(0,0,0,.6);border:3px solid #0b1716}
-  .sign-chrome{border-radius:12px;padding:26px 24px;text-align:center;position:relative;overflow:hidden;
-    background:linear-gradient(180deg,#eef3f4 0%,#c3ccce 18%,#8b989a 50%,#c3ccce 82%,#eef3f4 100%);
-    box-shadow:inset 0 2px 2px #fff,inset 0 -2px 6px rgba(0,0,0,.3)}
-  .sign-chrome::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);animation:shine 4.5s ease-in-out infinite}
-  @keyframes shine{0%,100%{left:-60%}50%{left:120%}}
-  .sign-small{font-family:var(--round);font-weight:800;font-size:13px;letter-spacing:3px;color:#1b2b2a;text-transform:uppercase;opacity:.7}
-  .sign-dest{font-family:var(--sig);font-size:clamp(26px,5.6vw,52px);color:#10201e;margin:6px 0;line-height:1;
-    text-shadow:0 2px 0 #fff,0 3px 1px rgba(0,0,0,.25);transition:opacity .25s}
-  .sign-dest.flip{animation:flip .5s var(--ease)}
-  @keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:rotateX(0);opacity:1}}
-  .routechips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-  .chip{font-family:var(--round);font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;
-    background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.14);transition:.2s;border:2px solid transparent}
-  .chip:hover{transform:translateY(-2px)}
-  .chip.sel{background:var(--orange);color:#fff;border-color:#c8520f}
-  .chip.c1{box-shadow:0 3px 0 #b02820}.chip.c1:hover{background:var(--red);color:#fff}
-  .chip.c2{box-shadow:0 3px 0 #c89a10}.chip.c2:hover{background:var(--yellow)}
-  .chip.c3{box-shadow:0 3px 0 #0b5e55}.chip.c3:hover{background:var(--teal-3);color:#fff}
-  .chip.c4{box-shadow:0 3px 0 #a32a62}.chip.c4:hover{background:var(--magenta);color:#fff}
-  .chip.c5{box-shadow:0 3px 0 #14509e}.chip.c5:hover{background:var(--cobalt);color:#fff}
-  .sign-input{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-  .sign-input input{font-family:var(--round);font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;border:2px solid var(--teal);outline:none;min-width:220px}
+  /* ===== section headers ===== */
+  .shead{display:flex;flex-direction:column;gap:22px;max-width:760px}
+  .shead h2{font-family:var(--disp);font-weight:340;font-size:clamp(32px,4.8vw,60px);line-height:1.02;letter-spacing:-.025em}
+  .shead h2 em{font-style:italic;color:var(--orange)}
+  .center{margin:0 auto;text-align:center;align-items:center}
+  .center .eyebrow::before{display:none}
+
+  /* ink sections */
+  .ink{background:var(--ink);color:var(--paper)}
+  .ink h2{color:var(--paper)}.ink .lead{color:#b9cac5}.ink .eyebrow{color:var(--teal-4)}
+
+  /* ===== problem ===== */
+  .pains{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .pain{padding:34px 28px 34px 0;border-top:1px solid rgba(255,255,255,.16)}
+  .pain:not(:last-child){border-right:1px solid rgba(255,255,255,.16);padding-right:34px}
+  .pain:not(:first-child){padding-left:34px}
+  .pain .no{font-family:var(--disp);font-style:italic;font-size:30px;color:var(--orange);opacity:.9}
+  .pain h4{font-size:19px;font-weight:600;margin:16px 0 10px}
+  .pain p{font-size:14.5px;color:#aebfba;line-height:1.6}
+
+  /* ===== features ===== */
+  .fgrid{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .ftile{background:var(--paper);padding:38px 30px;transition:background .4s var(--ease);position:relative}
+  .ftile:hover{background:var(--paper-2)}
+  .ftile .fn{font-family:var(--disp);font-style:italic;font-size:15px;color:var(--teal-2)}
+  .ftile .ic{font-size:30px;margin:14px 0 20px}
+  .ftile h3{font-size:20px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+  .ftile p{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .ftile .tag{margin-top:18px;display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--teal);text-transform:uppercase}
+
+  /* ===== signboard ===== */
+  .board-wrap{max-width:900px;margin:0 auto}
+  .board{background:var(--ink);border-radius:18px;padding:40px 30px;position:relative;overflow:hidden;box-shadow:0 40px 80px -40px rgba(14,27,27,.6)}
+  .board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px);pointer-events:none}
+  .board .brow{display:flex;justify-content:space-between;align-items:center;color:var(--teal-4);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+  .board .blink{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .flaps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:72px;align-items:center}
+  .flap{width:46px;height:66px;background:linear-gradient(180deg,#1b3f3b,#0c2320);border-radius:7px;display:grid;place-items:center;
+    font-family:var(--disp);font-weight:600;font-size:40px;color:#fff;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
+  .flap::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(0,0,0,.45)}
+  .flap.arrow{color:var(--orange);background:transparent;box-shadow:none}
+  .flap.sp{width:20px;background:transparent;box-shadow:none}
+  .flap.flip{animation:flip .4s var(--ease)}
+  @keyframes flip{0%{transform:rotateX(-85deg);opacity:.2}100%{transform:none;opacity:1}}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+  .chip{font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:.25s}
+  .chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .chip.sel{background:var(--ink);color:var(--paper);box-shadow:none}
+  .sign-input{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .sign-input input{font-family:var(--sans);font-weight:500;font-size:15px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--line);outline:none;min-width:240px;background:var(--paper)}
   .sign-input input:focus{border-color:var(--orange)}
 
-  /* ===== panels & rhythm ===== */
-  .panel-teal{background:var(--teal);color:#fff}
-  .panel-teal h2{color:#fff}
-  .panel-teal .lead{color:#cdeee9}
-  .panel-teal .eyebrow{color:var(--yellow)}
-  .panel-cream{background:
-    radial-gradient(circle at 12% 15%,rgba(229,63,140,.08),transparent 25%),
-    radial-gradient(circle at 88% 80%,rgba(30,114,217,.08),transparent 25%),var(--cream)}
-
-  /* problem list */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,64px);align-items:center}
-  .pains{display:flex;flex-direction:column;gap:14px;margin-top:8px}
-  .pain{display:flex;gap:15px;padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 10px 24px -16px rgba(0,0,0,.4);
-    border-left:6px solid var(--red);transition:.3s}
-  .pain:hover{transform:translateX(6px)}
-  .pain:nth-child(2){border-color:var(--cobalt)}.pain:nth-child(3){border-color:var(--magenta)}
-  .pain .pi{font-size:26px;flex:none}
-  .pain h4{font-family:var(--round);font-weight:800;font-size:17px;margin-bottom:3px}
-  .pain p{font-size:14px;color:#4a5b57}
-
-  /* feature tiles — jeepney panels */
-  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
-  .ftile{position:relative;background:#fff;border-radius:20px;padding:26px;overflow:hidden;
-    box-shadow:0 14px 30px -18px rgba(0,0,0,.45);border:3px solid var(--ink);transition:.3s var(--ease)}
-  .ftile::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;
-    background:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--yellow) 16px 32px,var(--teal-3) 32px 48px,var(--magenta) 48px 64px)}
-  .ftile:hover{transform:translateY(-6px) rotate(-.6deg)}
-  .ftile .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:26px;margin:12px 0 16px;
-    background:var(--cream-2);border:2px solid var(--ink)}
-  .ftile h3{font-family:var(--round);font-weight:800;font-size:19px;margin-bottom:8px}
-  .ftile p{font-size:14.5px;color:#4a5b57;line-height:1.55}
-  .ftile .tag{margin-top:14px;display:inline-block;font-family:var(--round);font-weight:800;font-size:11.5px;color:#fff;background:var(--teal);padding:4px 11px;border-radius:999px}
-
-  /* ===== AI DEMO ===== */
-  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center}
-  .phone{max-width:360px;margin:0 auto;width:100%;background:#07201f;border-radius:34px;padding:14px;
-    box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 3px #0b1716;border:6px solid #0b1716}
-  .phone-top{display:flex;align-items:center;gap:9px;padding:8px 10px 12px}
+  /* ===== AI demo ===== */
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+  .phone{max-width:360px;width:100%;margin:0 auto;background:#0b1a18;border-radius:38px;padding:13px;border:7px solid #0b1a18;box-shadow:0 50px 90px -40px rgba(14,27,27,.7)}
+  .phone-top{display:flex;align-items:center;gap:10px;padding:8px 10px 13px}
   .phone-top .ava{width:30px;height:30px;border-radius:9px}
-  .phone-top b{color:#fff;font-size:14px;font-family:var(--round)}
-  .phone-top .st{margin-left:auto;font-size:10.5px;color:var(--teal-4);font-weight:700}
-  .screen{background:#f4faf8;border-radius:22px;padding:14px;min-height:390px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
-  .msg{max-width:84%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.45;animation:pop .35s var(--ease)}
-  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
-  .msg.ai{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+  .phone-top b{color:#fff;font-size:14px}
+  .phone-top .st{margin-left:auto;font-size:10.5px;color:var(--teal-4);font-weight:600}
+  .screen{background:var(--paper);border-radius:24px;padding:15px;min-height:400px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+  .msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.45;animation:pop .35s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg.ai{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 3px 14px -8px rgba(0,0,0,.3)}
   .msg.me{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .msg.sys{align-self:center;background:var(--yellow);color:#4a3a00;font-weight:700;font-size:12px;border-radius:999px;padding:6px 14px}
+  .msg.sys{align-self:center;background:var(--sand);color:var(--ink-2);font-weight:600;font-size:12px;border-radius:999px;padding:6px 15px}
   .opts{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;margin-top:2px}
-  .opt{font-family:var(--round);font-weight:700;font-size:12.5px;padding:8px 13px;border-radius:999px;background:#fff;color:var(--teal);
-    border:2px solid var(--teal);cursor:pointer;transition:.2s}
+  .opt{font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal-3);cursor:pointer;transition:.2s}
   .opt:hover{background:var(--teal);color:#fff}
-  .seatmap{align-self:stretch;background:#fff;border-radius:12px;padding:12px;margin-top:2px}
+  .seatmap{align-self:stretch;background:#fff;border-radius:14px;padding:13px;box-shadow:0 3px 14px -8px rgba(0,0,0,.3)}
   .seatmap .sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .seat{aspect-ratio:1;border-radius:7px;background:var(--teal-4);cursor:pointer;display:grid;place-items:center;font-size:10px;font-weight:700;color:#07403c;transition:.15s}
+  .seat{aspect-ratio:1;border-radius:8px;background:var(--teal-4);cursor:pointer;display:grid;place-items:center;font-size:10px;font-weight:700;color:#07403c;transition:.15s}
   .seat.aisle{background:transparent;cursor:default}
-  .seat.taken{background:#d7e3e0;color:#9fb3af;cursor:not-allowed}
+  .seat.taken{background:var(--sand);color:#b3a992;cursor:not-allowed}
   .seat:not(.taken):not(.aisle):hover{background:var(--orange);color:#fff;transform:scale(1.08)}
-  .typing{display:flex;gap:4px;align-self:flex-start;background:#fff;padding:12px 14px;border-radius:15px;border-bottom-left-radius:4px}
+  .typing{display:flex;gap:4px;align-self:flex-start;background:#fff;padding:12px 14px;border-radius:16px;border-bottom-left-radius:4px;box-shadow:0 3px 14px -8px rgba(0,0,0,.3)}
   .typing span{width:7px;height:7px;border-radius:50%;background:var(--teal-3);animation:td 1s infinite}
   .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
   @keyframes td{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
-  .demo-replay{margin-top:16px}
 
-  /* audiences */
-  .acards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-  .acard{border-radius:22px;padding:30px;color:#fff;position:relative;overflow:hidden;box-shadow:0 16px 34px -18px rgba(0,0,0,.5);transition:.3s}
-  .acard:hover{transform:translateY(-6px)}
-  .acard.op{background:linear-gradient(150deg,var(--teal),#0a3f3d)}
-  .acard.inv{background:linear-gradient(150deg,var(--magenta),#9c2a63)}
-  .acard.pax{background:linear-gradient(150deg,var(--cobalt),#124a94)}
-  .acard .em{font-size:34px}
-  .acard h3{font-family:var(--round);font-weight:800;font-size:22px;margin:12px 0 10px}
-  .acard ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .acard li{font-size:14px;padding-left:22px;position:relative;opacity:.95}
-  .acard li::before{content:"★";position:absolute;left:0;color:var(--yellow)}
+  /* ===== stats ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:20px;overflow:hidden}
+  .stat{background:var(--ink);padding:34px 24px}
+  .stat .n{font-family:var(--disp);font-weight:360;font-size:clamp(36px,5vw,58px);line-height:1;color:#fff}
+  .stat .n em{font-style:italic;color:var(--orange)}
+  .stat .l{margin-top:10px;font-size:13.5px;color:#aebfba;line-height:1.5}
 
-  /* CTA */
-  .cta{position:relative;text-align:center;overflow:hidden;background:linear-gradient(135deg,var(--orange),var(--magenta) 60%,var(--purple))}
-  .cta h2{color:#fff;font-family:var(--sig);font-size:clamp(30px,5.5vw,62px);text-shadow:0 3px 0 rgba(0,0,0,.2)}
-  .cta p{color:#fff;font-size:clamp(16px,1.9vw,20px);max-width:48ch;margin:18px auto 0;opacity:.96}
-  .cta .hero-cta{margin-top:32px}
-  .cta .btn-ghost{box-shadow:0 0 0 2px #fff inset;color:#fff;background:rgba(255,255,255,.12)}
-  .cta .btn-ghost:hover{background:#fff;color:var(--ink)}
+  /* ===== audiences ===== */
+  .acards{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .acard{border-radius:20px;padding:34px 28px;background:var(--paper-2);border:1px solid var(--line);transition:.35s var(--ease)}
+  .acard:hover{transform:translateY(-6px);background:#fff;box-shadow:0 30px 60px -36px rgba(14,27,27,.4)}
+  .acard .em{font-family:var(--disp);font-style:italic;font-size:17px;color:var(--teal-2)}
+  .acard h3{font-family:var(--disp);font-weight:400;font-size:26px;margin:12px 0 18px;letter-spacing:-.01em}
+  .acard ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .acard li{font-size:14.5px;color:var(--ink);padding-left:22px;position:relative;line-height:1.45}
+  .acard li::before{content:"→";position:absolute;left:0;color:var(--orange);font-weight:700}
 
-  /* footer */
-  footer{background:var(--ink);color:#cfe0dc;padding:64px clamp(16px,4vw,42px) 40px}
-  .fcols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:36px;max-width:var(--maxw);margin:0 auto}
-  .fcols p{font-size:14px;line-height:1.6;margin-top:14px;max-width:32ch;opacity:.8}
-  .fcol h5{font-family:var(--round);font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--yellow);margin-bottom:14px}
-  .fcol a{display:block;font-size:14.5px;margin-bottom:10px;opacity:.82}
-  .fcol a:hover{opacity:1;color:#fff}
-  .fbar{max-width:var(--maxw);margin:40px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
-    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;opacity:.7}
+  /* ===== CTA ===== */
+  .cta{text-align:center}
+  .cta h2{font-family:var(--disp);font-weight:340;font-size:clamp(38px,6.5vw,88px);line-height:1;letter-spacing:-.03em}
+  .cta h2 em{font-style:italic;color:var(--orange)}
+  .cta .lead{margin:26px auto 0}
+  .cta .hero-cta{justify-content:center;margin-top:38px}
+
+  /* ===== footer ===== */
+  footer{background:var(--ink);color:#b9cac5;padding:70px clamp(18px,5vw,46px) 40px;position:relative;z-index:2}
+  .fcols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:40px;max-width:var(--maxw);margin:0 auto}
+  .fcols .lead{color:#8ba39d;font-size:14.5px;margin-top:16px;max-width:34ch}
+  .fcol h5{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--teal-4);margin-bottom:16px;font-weight:700}
+  .fcol a{display:block;font-size:14.5px;margin-bottom:11px;color:#b9cac5;transition:.2s}
+  .fcol a:hover{color:#fff}
+  .fbar{max-width:var(--maxw);margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8ba39d}
 
   @media(max-width:900px){
-    .navlinks{display:none}.burger{display:flex}.navcta .btn-teal{display:none}
-    .split,.demo-grid,.fgrid,.acards,.fcols{grid-template-columns:1fr}
-    .fgrid,.acards{gap:14px}
-    nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:16px;padding:20px;background:var(--cream)}
-    .lang{order:-1}
+    .navlinks{display:none}.burger{display:flex}.navcta .btn-ink{display:none}
+    .pains,.fgrid,.stats,.acards,.demo-grid,.fcols{grid-template-columns:1fr}
+    .pain{border-right:none!important;padding:28px 0!important}
+    .fgrid{border-radius:18px}
+    nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:18px;padding:24px;background:var(--paper);border-bottom:1px solid var(--line)}
   }
   @media(prefers-reduced-motion:reduce){
-    *{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+    .rv,.clip>span{opacity:1!important;transform:none!important}
   }
 </style>
 </head>
 <body>
 
-<!-- ===== NAV ===== -->
+<svg id="routeSvg" preserveAspectRatio="none" aria-hidden="true">
+  <path id="routePath"></path>
+  <path id="routeDraw"></path>
+  <circle id="routeDot" r="7"></circle>
+  <circle id="routeDot2" r="3"></circle>
+</svg>
+
+<!-- NAV -->
 <nav id="nav">
   <a class="brand" href="#top" aria-label="Hatid home">
     <svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path d="M21 13V51M21 36C21 23 43 23 43 36V41" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="43" cy="51" r="5" fill="#F26B1D"/></svg>
-    <svg class="wm" viewBox="0 0 129 42" aria-label="hatid"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#0B5D5B"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#14807D"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
+    <svg class="wm" viewBox="0 0 129 42" aria-label="hatid"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#0E1B1B"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#14807D"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
   </a>
   <div class="navlinks">
     <a href="#platform" data-i18n="nav_platform">Platform</a>
@@ -276,173 +253,110 @@
   </div>
   <div class="navcta">
     <div class="lang" role="group" aria-label="Language">
-      <button data-lang="fil">FIL</button>
-      <button data-lang="bik">BIK</button>
-      <button data-lang="en" class="on">EN</button>
+      <button data-lang="fil">FIL</button><button data-lang="bik">BIK</button><button data-lang="en" class="on">EN</button>
     </div>
-    <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Book a demo</a>
+    <a href="#contact" class="btn btn-ink mag" data-i18n="nav_cta">Book a demo</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<!-- ===== HERO: TOWN FIESTA ===== -->
+<!-- HERO -->
 <header class="hero" id="top">
-  <div class="sun"></div>
-  <!-- parols -->
-  <svg class="parol" style="left:8%;top:16%;width:64px" viewBox="0 0 100 100"><g><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#FFC72C" stroke="#E6332A" stroke-width="3"/><polygon points="50,24 56,40 73,40 59,50 64,67 50,57 36,67 41,50 27,40 44,40" fill="#E53F8C"/></g></svg>
-  <svg class="parol" style="right:10%;top:12%;width:50px;animation-delay:.6s" viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#6FD3CC" stroke="#1E72D9" stroke-width="3"/></svg>
-  <svg class="parol" style="left:20%;top:30%;width:38px;animation-delay:1.1s" viewBox="0 0 100 100"><polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="#F26B1D" stroke="#fff" stroke-width="3"/></svg>
-
-  <!-- banderitas -->
-  <svg class="bunting-line" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 8 Q 300 34 600 10 T 1200 8" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/></svg>
-  <div class="banderitas on-dark" id="banderitas"></div>
-
-  <!-- town skyline -->
-  <svg class="skyline" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#3a1b3f">
-      <rect x="0" y="150" width="1440" height="70"/>
-      <!-- church -->
-      <rect x="640" y="70" width="120" height="100"/>
-      <polygon points="700,20 740,70 660,70"/>
-      <rect x="694" y="34" width="12" height="30"/><rect x="688" y="46" width="24" height="8"/>
-      <rect x="664" y="96" width="20" height="30" fill="#2a1430"/><rect x="716" y="96" width="20" height="30" fill="#2a1430"/>
-      <!-- bahay rows -->
-      <g>
-        <rect x="120" y="110" width="90" height="60"/><polygon points="120,110 165,80 210,110"/>
-        <rect x="250" y="120" width="80" height="50"/><polygon points="250,120 290,92 330,120"/>
-        <rect x="380" y="104" width="100" height="66"/><polygon points="380,104 430,74 480,104"/>
-        <rect x="900" y="118" width="86" height="52"/><polygon points="900,118 943,88 986,118"/>
-        <rect x="1030" y="106" width="104" height="64"/><polygon points="1030,106 1082,76 1134,106"/>
-        <rect x="1190" y="120" width="86" height="50"/><polygon points="1190,120 1233,92 1276,120"/>
-      </g>
-      <!-- palms -->
-      <g fill="#2a1430"><rect x="560" y="96" width="8" height="74"/><rect x="872" y="100" width="8" height="70"/></g>
-    </g>
-    <g fill="#ffd36b" opacity=".85"><rect x="672" y="112" width="12" height="18"/><rect x="716" y="112" width="12" height="18"/><rect x="146" y="128" width="12" height="14"/><rect x="408" y="124" width="12" height="16"/><rect x="1066" y="126" width="12" height="16"/></g>
-  </svg>
-
-  <div class="hero-inner">
-    <span class="hero-kicker">🎉 <span data-i18n="hero_kicker">AI booking for Philippine buses</span></span>
-    <h1><span data-i18n="hero_title1">HATID</span><br><span class="ai" data-i18n="hero_title2">AI</span></h1>
-    <p class="hero-sub" data-i18n="hero_sub">Every bus line gets its own online booking — with an AI assistant that speaks Filipino, Bikol and English. Your brand. Your passengers. Your money.</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1">Book a demo →</a>
-      <a href="#ai" class="btn btn-ghost" style="box-shadow:0 0 0 2px #fff inset;color:#fff;background:rgba(255,255,255,.14)" data-i18n="hero_cta2">Try the AI ✨</a>
+  <div class="wrap">
+    <span class="eyebrow rv" data-i18n="hero_kicker">AI booking for Philippine buses</span>
+    <h1>
+      <span class="clip d1"><span data-i18n="hero_t1">Put the whole</span></span>
+      <span class="clip d2"><span><em data-i18n="hero_t2">journey</em> <span data-i18n="hero_t3">online.</span></span></span>
+    </h1>
+    <p class="hero-sub rv" data-d="2" data-i18n="hero_sub">Every bus line gets its own online booking — with an AI assistant that speaks Filipino, Bikol and English. Your brand. Your passengers. Your money.</p>
+    <div class="hero-cta rv" data-d="3">
+      <a href="#contact" class="btn btn-primary mag" data-i18n="hero_cta1">Book a demo →</a>
+      <a href="#ai" class="btn btn-ghost mag" data-i18n="hero_cta2">Try the AI</a>
     </div>
-  </div>
-
-  <!-- road + driving bus -->
-  <div class="road"></div>
-  <div class="bus" id="bus" aria-hidden="true">
-    <svg viewBox="0 0 330 150" width="330">
-      <!-- banderitas on roof -->
-      <g>
-        <line x1="20" y1="30" x2="300" y2="22" stroke="#fff" stroke-width="1.5"/>
-        <polygon points="40,28 54,28 47,40" fill="#E6332A"/><polygon points="70,28 84,27 77,39" fill="#FFC72C"/>
-        <polygon points="100,27 114,27 107,39" fill="#2BA39E"/><polygon points="130,27 144,26 137,38" fill="#E53F8C"/>
-        <polygon points="160,26 174,26 167,38" fill="#1E72D9"/><polygon points="190,25 204,25 197,37" fill="#FFC72C"/>
-        <polygon points="220,25 234,24 227,36" fill="#E6332A"/><polygon points="250,24 264,24 257,36" fill="#2BA39E"/>
-      </g>
-      <!-- body -->
-      <g class="hop">
-        <rect x="14" y="44" width="300" height="70" rx="14" fill="#14807D" stroke="#07332f" stroke-width="3"/>
-        <rect x="14" y="78" width="300" height="12" fill="#F26B1D"/>
-        <rect x="14" y="90" width="300" height="6" fill="#FFC72C"/>
-        <!-- windows -->
-        <g fill="#cdeef0" stroke="#07332f" stroke-width="2">
-          <rect x="150" y="52" width="30" height="22" rx="4"/><rect x="186" y="52" width="30" height="22" rx="4"/>
-          <rect x="222" y="52" width="30" height="22" rx="4"/><rect x="258" y="52" width="30" height="22" rx="4"/>
-        </g>
-        <!-- destination sign -->
-        <rect x="26" y="50" width="104" height="26" rx="5" fill="#fff" stroke="#07332f" stroke-width="2"/>
-        <text id="busSign" x="78" y="68" text-anchor="middle" font-family="Bungee, sans-serif" font-size="13" fill="#0B5D5B">MANILA–NAGA</text>
-        <!-- HATID wordmark -->
-        <text x="150" y="108" font-family="Bungee, sans-serif" font-size="15" fill="#fff">HATID</text>
-        <!-- deco stars -->
-        <text x="262" y="108" font-size="13">✦</text><text x="284" y="108" font-size="13">✦</text>
-        <!-- headlight -->
-        <circle cx="306" cy="98" r="5" fill="#FFE08A"/>
-        <!-- door -->
-        <rect x="126" y="60" width="18" height="54" rx="3" fill="#0b5d5b" stroke="#07332f" stroke-width="2"/>
-      </g>
-      <!-- wheels -->
-      <g>
-        <g class="wheel" style="transform-box:fill-box"><circle cx="78" cy="120" r="18" fill="#1a1a1f"/><circle cx="78" cy="120" r="8" fill="#c7ccce"/><rect x="76" y="104" width="4" height="32" fill="#8b9092"/><rect x="62" y="118" width="32" height="4" fill="#8b9092"/></g>
-        <g class="wheel" style="transform-box:fill-box"><circle cx="250" cy="120" r="18" fill="#1a1a1f"/><circle cx="250" cy="120" r="8" fill="#c7ccce"/><rect x="248" y="104" width="4" height="32" fill="#8b9092"/><rect x="234" y="118" width="32" height="4" fill="#8b9092"/></g>
-      </g>
-    </svg>
+    <div class="hero-foot rv" data-d="4">
+      <span><span class="dot" style="display:inline-block"></span> <b data-i18n="hf1">Live with operators across Luzon</b></span>
+      <span data-i18n="hf2">AI assistant · 3 languages</span>
+      <span data-i18n="hf3">Typhoon rebooking · e-invoices</span>
+    </div>
   </div>
 </header>
 
-<!-- ===== SIGNBOARD ===== -->
-<section class="panel-cream">
-  <div class="wrap signwrap" style="text-align:center">
-    <div class="reveal"><span class="eyebrow" style="justify-content:center" data-i18n="sign_eyebrow">Saan tayo? · Where to?</span></div>
-    <div class="signboard reveal" data-d="1">
-      <div class="sign-chrome">
-        <div class="sign-small" data-i18n="sign_small">Hatid Express · Biyahe</div>
-        <div class="sign-dest" id="signDest">MANILA → NAGA</div>
-        <div class="sign-small" style="opacity:.55" data-i18n="sign_daily">Daily departures</div>
-      </div>
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="mq">
+    <span>Manila–Naga</span><span>Cubao–Baguio</span><span>Pasay–Legazpi</span><span>Cubao–Vigan</span><span>Manila–Sorsogon</span><span>Lipa–Daet</span><span>Cubao–Tuguegarao</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="ink" id="platform">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow rv" data-i18n="prob_eyebrow">The old way</span>
+      <h2 class="rv" data-d="1" data-i18n="prob_title">Buses move millions. The booking hasn't caught up.</h2>
     </div>
-    <div class="routechips reveal" data-d="2" id="routechips">
+    <div class="pains">
+      <div class="pain rv"><div class="no">01</div><h4 data-i18n="pain1_t">Sold by screenshot</h4><p data-i18n="pain1_p">Messenger threads and GCash receipts, reconciled by hand. Double-booked seats, lost sales.</p></div>
+      <div class="pain rv" data-d="1"><div class="no">02</div><h4 data-i18n="pain2_t">A bagyo means chaos</h4><p data-i18n="pain2_p">A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.</p></div>
+      <div class="pain rv" data-d="2"><div class="no">03</div><h4 data-i18n="pain3_t">Platforms take your passenger</h4><p data-i18n="pain3_p">List on a marketplace and it owns your customer, your data — all under someone else's name.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM / FEATURES -->
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow rv" data-i18n="plat_eyebrow">The platform</span>
+      <h2 class="rv" data-d="1" id="platTitle">One platform for the whole journey — <em>under your name.</em></h2>
+      <p class="lead rv" data-d="2" data-i18n="plat_lead">Hatid is the booking engine, the AI, the payments plumbing and the crew tools — delivered white-label. Riders see your brand; you see every seat and every peso.</p>
+    </div>
+    <div class="fgrid">
+      <div class="ftile rv"><div class="fn">i.</div><div class="ic">🎫</div><h3 data-i18n="f1_t">Own-brand booking</h3><p data-i18n="f1_p">A fast booking site and app in your colours and name, with real seat maps and live inventory.</p><span class="tag" data-i18n="f1_tag">Your brand</span></div>
+      <div class="ftile rv" data-d="1"><div class="fn">ii.</div><div class="ic">🤖</div><h3 data-i18n="f2_t">AI assistant</h3><p data-i18n="f2_p">Passengers chat in Tagalog, Bikol or English. It finds the trip, holds the seats, takes payment.</p><span class="tag" data-i18n="f2_tag">3 languages</span></div>
+      <div class="ftile rv" data-d="2"><div class="fn">iii.</div><div class="ic">🌀</div><h3 data-i18n="f3_t">Typhoon rebooking</h3><p data-i18n="f3_p">Cancelled trip? Passengers are moved to the next bus automatically and texted in their language.</p><span class="tag" data-i18n="f3_tag">Weather-ready</span></div>
+      <div class="ftile rv"><div class="fn">iv.</div><div class="ic">🧾</div><h3 data-i18n="f4_t">E-invoices built in</h3><p data-i18n="f4_p">Compliant electronic receipts on every sale — no separate system, no manual encoding.</p><span class="tag" data-i18n="f4_tag">BIR-ready</span></div>
+      <div class="ftile rv" data-d="1"><div class="fn">v.</div><div class="ic">📦</div><h3 data-i18n="f5_t">Cargo & parcels</h3><p data-i18n="f5_p">Sell the space under the bus too — waybills, scan-to-track and a pick-up code.</p><span class="tag" data-i18n="f5_tag">New revenue</span></div>
+      <div class="ftile rv" data-d="2"><div class="fn">vi.</div><div class="ic">🚍</div><h3 data-i18n="f6_t">Dispatcher & crew</h3><p data-i18n="f6_p">Big-button screens for drivers and conductors, a live dispatcher board and finance links.</p><span class="tag" data-i18n="f6_tag">On the bus</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNBOARD -->
+<section style="padding-top:0">
+  <div class="wrap board-wrap">
+    <div class="shead center" style="margin-bottom:40px">
+      <span class="eyebrow rv" data-i18n="sign_eyebrow">Saan tayo? · Where to?</span>
+    </div>
+    <div class="board rv" data-d="1">
+      <div class="brow"><span data-i18n="sign_small">Hatid Express · Daily departures</span><span class="blink"></span></div>
+      <div class="flaps" id="flaps"></div>
+    </div>
+    <div class="chips rv" data-d="2" id="chips">
       <button class="chip c1" data-route="MANILA → BAGUIO">Manila → Baguio</button>
       <button class="chip c2 sel" data-route="MANILA → NAGA">Manila → Naga</button>
       <button class="chip c3" data-route="CUBAO → LEGAZPI">Cubao → Legazpi</button>
       <button class="chip c4" data-route="PASAY → SORSOGON">Pasay → Sorsogon</button>
-      <button class="chip c5" data-route="CUBAO → VIGAN">Cubao → Vigan</button>
     </div>
-    <div class="sign-input reveal" data-d="3">
+    <div class="sign-input rv" data-d="3">
       <input id="signInput" type="text" placeholder="Type your route… e.g. Lipa → Daet" aria-label="Type a route">
-      <button class="btn btn-teal" id="signGo" data-i18n="sign_go">Paint it! 🎨</button>
+      <button class="btn btn-ink mag" id="signGo" data-i18n="sign_go">Show it</button>
     </div>
   </div>
 </section>
 
-<!-- ===== PROBLEM ===== -->
-<section class="panel-teal" id="platform">
-  <div class="banderitas" id="banderitas2" style="opacity:.9"></div>
-  <div class="wrap split" style="padding-top:20px">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="prob_eyebrow">The old way</span>
-      <h2 data-i18n="prob_title">Buses move millions. The booking hasn't caught up.</h2>
-      <p class="lead" data-i18n="prob_lead">Riders still line up at terminals, DM a Facebook page, and send a GCash screenshot to hold a seat. Operators run it all by hand — and lose sales the minute the office closes or a bagyo hits.</p>
-    </div>
-    <div class="pains">
-      <div class="pain reveal" data-d="1"><div class="pi">🧾</div><div><h4 data-i18n="pain1_t">Sold by screenshot</h4><p data-i18n="pain1_p">Messenger threads and GCash receipts, reconciled by hand. Double-booked seats, lost sales.</p></div></div>
-      <div class="pain reveal" data-d="2"><div class="pi">🌀</div><div><h4 data-i18n="pain2_t">Bagyo = chaos</h4><p data-i18n="pain2_p">A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.</p></div></div>
-      <div class="pain reveal" data-d="3"><div class="pi">🏢</div><div><h4 data-i18n="pain3_t">Platforms take your passenger</h4><p data-i18n="pain3_p">List on a marketplace and it owns your customer, your data — all under someone else's name.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PLATFORM FEATURES ===== -->
-<section class="panel-cream">
-  <div class="wrap" style="text-align:center">
-    <div class="reveal"><span class="eyebrow" style="justify-content:center" data-i18n="plat_eyebrow">The platform</span>
-    <h2 data-i18n="plat_title">One platform for the whole journey — <span class="hl">under your name.</span></h2>
-    <p class="lead" style="margin:20px auto 0" data-i18n="plat_lead">Hatid is the booking engine, the AI, the payments plumbing and the crew tools — delivered white-label. Riders see your brand; you see every seat and every peso.</p></div>
-    <div class="fgrid">
-      <div class="ftile reveal"><div class="ic">🎫</div><h3 data-i18n="f1_t">Own-brand booking</h3><p data-i18n="f1_p">A fast booking site and app in your colours and name, with real seat maps and live inventory.</p><span class="tag" data-i18n="f1_tag">YOUR BRAND</span></div>
-      <div class="ftile reveal" data-d="1"><div class="ic">🤖</div><h3 data-i18n="f2_t">AI assistant</h3><p data-i18n="f2_p">Passengers chat in Tagalog, Bikol or English. It finds the trip, holds the seats, takes payment.</p><span class="tag" style="background:var(--magenta)" data-i18n="f2_tag">3 LANGUAGES</span></div>
-      <div class="ftile reveal" data-d="2"><div class="ic">🌀</div><h3 data-i18n="f3_t">Typhoon rebooking</h3><p data-i18n="f3_p">Cancelled trip? Passengers are moved to the next bus automatically and texted in their language.</p><span class="tag" style="background:var(--cobalt)" data-i18n="f3_tag">WEATHER-READY</span></div>
-      <div class="ftile reveal"><div class="ic">🧾</div><h3 data-i18n="f4_t">E-invoices built in</h3><p data-i18n="f4_p">Compliant electronic receipts on every sale — no separate system, no manual encoding.</p><span class="tag" style="background:var(--red)" data-i18n="f4_tag">BIR-READY</span></div>
-      <div class="ftile reveal" data-d="1"><div class="ic">📦</div><h3 data-i18n="f5_t">Cargo & parcels</h3><p data-i18n="f5_p">Sell the space under the bus too — waybills, scan-to-track and a pick-up code.</p><span class="tag" style="background:var(--grass)" data-i18n="f5_tag">NEW REVENUE</span></div>
-      <div class="ftile reveal" data-d="2"><div class="ic">🚍</div><h3 data-i18n="f6_t">Dispatcher & crew</h3><p data-i18n="f6_p">Big-button screens for drivers and conductors, a live dispatcher board and finance links.</p><span class="tag" style="background:var(--purple)" data-i18n="f6_tag">ON THE BUS</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== AI BOOKING DEMO ===== -->
-<section class="panel-teal" id="ai">
+<!-- AI DEMO -->
+<section class="ink" id="ai">
   <div class="wrap demo-grid">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="demo_eyebrow">Live demo · Try it</span>
-      <h2 data-i18n="demo_title">Book a seat the way you already chat.</h2>
-      <p class="lead" data-i18n="demo_lead">This is the real thing — pick a trip and watch the assistant book a seat, in your language. No form to fill. No app to download.</p>
-      <div class="demo-replay"><button class="btn btn-primary" id="demoStart" data-i18n="demo_start">Start the chat ▶</button></div>
+    <div>
+      <div class="shead">
+        <span class="eyebrow rv" data-i18n="demo_eyebrow">Live demo · Try it</span>
+        <h2 class="rv" data-d="1" data-i18n="demo_title">Book a seat the way you already chat.</h2>
+        <p class="lead rv" data-d="2" data-i18n="demo_lead">This is the real thing — pick a trip and watch the assistant book a seat, in your language. No form to fill. No app to download.</p>
+      </div>
+      <div class="rv" data-d="3" style="margin-top:28px"><button class="btn btn-primary mag" id="demoStart" data-i18n="demo_start">Start the chat ▶</button></div>
     </div>
-    <div class="reveal" data-d="1">
+    <div class="rv" data-d="2">
       <div class="phone">
         <div class="phone-top">
           <svg class="ava" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path d="M21 13V51M21 36C21 23 43 23 43 36V41" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="43" cy="51" r="5" fill="#F26B1D"/></svg>
@@ -454,135 +368,148 @@
   </div>
 </section>
 
-<!-- ===== WHO IT'S FOR ===== -->
-<section class="panel-cream" id="who">
-  <div class="wrap" style="text-align:center">
-    <div class="reveal"><span class="eyebrow" style="justify-content:center" data-i18n="who_eyebrow">Para sa lahat · For everyone</span>
-    <h2 data-i18n="who_title">Everyone on the route wins.</h2></div>
+<!-- STATS -->
+<section class="ink" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><div class="n" data-count="90" data-suf="%">0%</div><div class="l" data-i18n="st1">of provincial seats still sold offline</div></div>
+      <div class="stat rv" data-d="1"><div class="n" data-count="3">0</div><div class="l" data-i18n="st2">languages, one AI assistant</div></div>
+      <div class="stat rv" data-d="2"><div class="n"><em>₱0</em></div><div class="l" data-i18n="st3">platform cut of your fare — it's your money</div></div>
+      <div class="stat rv" data-d="3"><div class="n">24<em>/</em>7</div><div class="l" data-i18n="st4">booking that never closes the ticket window</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section id="who">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow rv" data-i18n="who_eyebrow">Para sa lahat · For everyone</span>
+      <h2 class="rv" data-d="1" data-i18n="who_title">Everyone on the route wins.</h2>
+    </div>
     <div class="acards">
-      <div class="acard op reveal"><div class="em">🚌</div><h3 data-i18n="who_op_t">Bus operators</h3><ul>
+      <div class="acard rv"><div class="em">i.</div><h3 data-i18n="who_op_t">Bus operators</h3><ul>
         <li data-i18n="who_op1">Your own booking site & app</li><li data-i18n="who_op2">Money straight to your account</li>
         <li data-i18n="who_op3">AI, typhoon rebooking, e-invoices</li><li data-i18n="who_op4">Live in weeks, not years</li></ul></div>
-      <div class="acard inv reveal" data-d="1"><div class="em">📈</div><h3 data-i18n="who_inv_t">Investors & partners</h3><ul>
+      <div class="acard rv" data-d="1"><div class="em">ii.</div><h3 data-i18n="who_inv_t">Investors & partners</h3><ul>
         <li data-i18n="who_inv1">A huge, underserved market</li><li data-i18n="who_inv2">Asset-light software model</li>
         <li data-i18n="who_inv3">Expands to cargo & charter</li><li data-i18n="who_inv4">Live demos running today</li></ul></div>
-      <div class="acard pax reveal" data-d="2"><div class="em">🧑‍🤝‍🧑</div><h3 data-i18n="who_pax_t">Passengers</h3><ul>
+      <div class="acard rv" data-d="2"><div class="em">iii.</div><h3 data-i18n="who_pax_t">Passengers</h3><ul>
         <li data-i18n="who_pax1">Book in your own language</li><li data-i18n="who_pax2">Real seats, honest counts</li>
-        <li data-i18n="who_pax3">Moved & told when bagyo hits</li><li data-i18n="who_pax4">A proper e-receipt, every time</li></ul></div>
+        <li data-i18n="who_pax3">Moved & told when a bagyo hits</li><li data-i18n="who_pax4">A proper e-receipt, every time</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- ===== CTA ===== -->
-<section class="cta" id="contact">
-  <div class="banderitas" id="banderitas3"></div>
-  <div class="wrap" style="padding-top:26px">
-    <h2 data-i18n="cta_title">Tara! Put your buses online.</h2>
-    <p data-i18n="cta_lead">Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.</p>
-    <div class="hero-cta">
-      <a href="mailto:hello@hatid.ai?subject=Hatid%20demo" class="btn btn-primary" id="ctaBook" data-i18n="cta_btn1">Book a demo →</a>
-      <a href="mailto:hello@hatid.ai" class="btn btn-ghost" data-i18n="cta_btn2">hello@hatid.ai</a>
+<!-- CTA -->
+<section class="ink cta" id="contact">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="cta_title">Put your buses <em>online.</em></h2>
+    <p class="lead rv" data-d="1" data-i18n="cta_lead">Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.</p>
+    <div class="hero-cta rv" data-d="2">
+      <a href="mailto:hello@hatid.ai?subject=Hatid%20demo" class="btn btn-primary mag" data-i18n="cta_btn1">Book a demo →</a>
+      <a href="mailto:hello@hatid.ai" class="btn btn-ghost mag" style="box-shadow:inset 0 0 0 1.5px var(--paper);color:var(--paper)" data-i18n="cta_btn2">hello@hatid.ai</a>
     </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- FOOTER -->
 <footer>
   <div class="fcols">
     <div class="fcol">
       <a class="brand" href="#top" aria-label="Hatid">
         <svg class="tile" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path d="M21 13V51M21 36C21 23 43 23 43 36V41" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="43" cy="51" r="5" fill="#F26B1D"/></svg>
-        <svg class="wm" viewBox="0 0 129 42" style="height:22px"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#fff"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#6FD3CC"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
+        <svg class="wm" viewBox="0 0 129 42" style="height:20px"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#fff"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#8CD6CF"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
       </a>
-      <p data-i18n="foot_tag">The AI booking platform for Philippine buses. Your brand, your passengers, your money — our rails.</p>
+      <p class="lead" data-i18n="foot_tag">The AI booking platform for Philippine buses. Your brand, your passengers, your money — our rails.</p>
     </div>
     <div class="fcol"><h5>Platform</h5><a href="#platform" data-i18n="nav_platform">Platform</a><a href="#ai" data-i18n="nav_ai">AI Demo</a><a href="#platform">Typhoon rebooking</a><a href="#platform">Cargo & charter</a></div>
     <div class="fcol"><h5>Company</h5><a href="#who" data-i18n="who_op_t">For operators</a><a href="#who" data-i18n="who_inv_t">For investors</a><a href="#contact" data-i18n="nav_contact">Contact</a></div>
-    <div class="fcol"><h5>Get in touch</h5><a href="mailto:hello@hatid.ai">hello@hatid.ai</a><a href="#contact" data-i18n="nav_cta">Book a demo</a><a href="#top">Balik sa taas ↑</a></div>
+    <div class="fcol"><h5>Get in touch</h5><a href="mailto:hello@hatid.ai">hello@hatid.ai</a><a href="#contact" data-i18n="nav_cta">Book a demo</a><a href="#top">Back to top ↑</a></div>
   </div>
-  <div class="fbar"><span>© 2026 Hatid · Built in the Philippines 🇵🇭</span><span>hatid.ai</span></div>
+  <div class="fbar"><span>© 2026 Hatid · Built in the Philippines</span><span>hatid.ai</span></div>
 </footer>
 
 <script>
 /* ---------- i18n ---------- */
 const I18N = {
   en:{nav_platform:"Platform",nav_ai:"AI Demo",nav_who:"Who it's for",nav_contact:"Contact",nav_cta:"Book a demo",
-    hero_kicker:"AI booking for Philippine buses",hero_title1:"HATID",hero_title2:"AI",
+    hero_kicker:"AI booking for Philippine buses",hero_t1:"Put the whole",hero_t2:"journey",hero_t3:"online.",
     hero_sub:"Every bus line gets its own online booking — with an AI assistant that speaks Filipino, Bikol and English. Your brand. Your passengers. Your money.",
-    hero_cta1:"Book a demo →",hero_cta2:"Try the AI ✨",
-    sign_eyebrow:"Saan tayo? · Where to?",sign_small:"Hatid Express · Daily trips",sign_daily:"Daily departures",sign_go:"Paint it! 🎨",
+    hero_cta1:"Book a demo →",hero_cta2:"Try the AI",hf1:"Live with operators across Luzon",hf2:"AI assistant · 3 languages",hf3:"Typhoon rebooking · e-invoices",
     prob_eyebrow:"The old way",prob_title:"Buses move millions. The booking hasn't caught up.",
-    prob_lead:"Riders still line up at terminals, DM a Facebook page, and send a GCash screenshot to hold a seat. Operators run it all by hand — and lose sales the minute the office closes or a bagyo hits.",
     pain1_t:"Sold by screenshot",pain1_p:"Messenger threads and GCash receipts, reconciled by hand. Double-booked seats, lost sales.",
-    pain2_t:"Bagyo = chaos",pain2_p:"A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.",
+    pain2_t:"A bagyo means chaos",pain2_p:"A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.",
     pain3_t:"Platforms take your passenger",pain3_p:"List on a marketplace and it owns your customer, your data — all under someone else's name.",
-    plat_eyebrow:"The platform",plat_title_html:'One platform for the whole journey — <span class="hl">under your name.</span>',
+    plat_eyebrow:"The platform",plat_title_html:'One platform for the whole journey — <em>under your name.</em>',
     plat_lead:"Hatid is the booking engine, the AI, the payments plumbing and the crew tools — delivered white-label. Riders see your brand; you see every seat and every peso.",
-    f1_t:"Own-brand booking",f1_p:"A fast booking site and app in your colours and name, with real seat maps and live inventory.",f1_tag:"YOUR BRAND",
-    f2_t:"AI assistant",f2_p:"Passengers chat in Tagalog, Bikol or English. It finds the trip, holds the seats, takes payment.",f2_tag:"3 LANGUAGES",
-    f3_t:"Typhoon rebooking",f3_p:"Cancelled trip? Passengers are moved to the next bus automatically and texted in their language.",f3_tag:"WEATHER-READY",
-    f4_t:"E-invoices built in",f4_p:"Compliant electronic receipts on every sale — no separate system, no manual encoding.",f4_tag:"BIR-READY",
-    f5_t:"Cargo & parcels",f5_p:"Sell the space under the bus too — waybills, scan-to-track and a pick-up code.",f5_tag:"NEW REVENUE",
-    f6_t:"Dispatcher & crew",f6_p:"Big-button screens for drivers and conductors, a live dispatcher board and finance links.",f6_tag:"ON THE BUS",
+    f1_t:"Own-brand booking",f1_p:"A fast booking site and app in your colours and name, with real seat maps and live inventory.",f1_tag:"Your brand",
+    f2_t:"AI assistant",f2_p:"Passengers chat in Tagalog, Bikol or English. It finds the trip, holds the seats, takes payment.",f2_tag:"3 languages",
+    f3_t:"Typhoon rebooking",f3_p:"Cancelled trip? Passengers are moved to the next bus automatically and texted in their language.",f3_tag:"Weather-ready",
+    f4_t:"E-invoices built in",f4_p:"Compliant electronic receipts on every sale — no separate system, no manual encoding.",f4_tag:"BIR-ready",
+    f5_t:"Cargo & parcels",f5_p:"Sell the space under the bus too — waybills, scan-to-track and a pick-up code.",f5_tag:"New revenue",
+    f6_t:"Dispatcher & crew",f6_p:"Big-button screens for drivers and conductors, a live dispatcher board and finance links.",f6_tag:"On the bus",
+    sign_eyebrow:"Saan tayo? · Where to?",sign_small:"Hatid Express · Daily departures",sign_go:"Show it",
     demo_eyebrow:"Live demo · Try it",demo_title:"Book a seat the way you already chat.",
     demo_lead:"This is the real thing — pick a trip and watch the assistant book a seat, in your language. No form to fill. No app to download.",demo_start:"Start the chat ▶",
+    st1:"of provincial seats still sold offline",st2:"languages, one AI assistant",st3:"platform cut of your fare — it's your money",st4:"booking that never closes the ticket window",
     who_eyebrow:"Para sa lahat · For everyone",who_title:"Everyone on the route wins.",
     who_op_t:"Bus operators",who_op1:"Your own booking site & app",who_op2:"Money straight to your account",who_op3:"AI, typhoon rebooking, e-invoices",who_op4:"Live in weeks, not years",
     who_inv_t:"Investors & partners",who_inv1:"A huge, underserved market",who_inv2:"Asset-light software model",who_inv3:"Expands to cargo & charter",who_inv4:"Live demos running today",
-    who_pax_t:"Passengers",who_pax1:"Book in your own language",who_pax2:"Real seats, honest counts",who_pax3:"Moved & told when bagyo hits",who_pax4:"A proper e-receipt, every time",
-    cta_title:"Tara! Put your buses online.",cta_lead:"Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.",
+    who_pax_t:"Passengers",who_pax1:"Book in your own language",who_pax2:"Real seats, honest counts",who_pax3:"Moved & told when a bagyo hits",who_pax4:"A proper e-receipt, every time",
+    cta_title:'Put your buses <em>online.</em>',cta_lead:"Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.",
     cta_btn1:"Book a demo →",cta_btn2:"hello@hatid.ai",foot_tag:"The AI booking platform for Philippine buses. Your brand, your passengers, your money — our rails."},
   fil:{nav_platform:"Plataporma",nav_ai:"AI Demo",nav_who:"Para kanino",nav_contact:"Kontak",nav_cta:"Mag-demo",
-    hero_kicker:"AI booking para sa mga bus sa Pilipinas",hero_title1:"HATID",hero_title2:"AI",
+    hero_kicker:"AI booking para sa mga bus sa Pilipinas",hero_t1:"Ilagay online ang",hero_t2:"buong biyahe.",hero_t3:"",
     hero_sub:"Bawat linya ng bus, may sariling online booking — may AI assistant na marunong mag-Tagalog, Bikol at Ingles. Inyong brand. Inyong pasahero. Inyong kita.",
-    hero_cta1:"Mag-demo →",hero_cta2:"Subukan ang AI ✨",
-    sign_eyebrow:"Saan tayo?",sign_small:"Hatid Express · Araw-araw na biyahe",sign_daily:"Araw-araw na alis",sign_go:"Ipinta! 🎨",
+    hero_cta1:"Mag-demo →",hero_cta2:"Subukan ang AI",hf1:"Live na sa mga operator sa buong Luzon",hf2:"AI assistant · 3 wika",hf3:"Rebooking sa bagyo · e-invoice",
     prob_eyebrow:"Ang lumang paraan",prob_title:"Milyon ang sumasakay. Hindi pa rin sumasabay ang booking.",
-    prob_lead:"Pumipila pa rin sa terminal, nagme-message sa Facebook, at nagpapadala ng GCash screenshot para mag-reserba. Manu-mano ang lahat — at nawawalan ng benta kapag sarado ang opisina o may bagyo.",
     pain1_t:"Benta sa screenshot",pain1_p:"Messenger at GCash resibo, manu-manong tinototal. Dobleng upuan, nawawalang benta.",
-    pain2_t:"Bagyo = gulo",pain2_p:"Kanselang biyahe, maghapong tawagan. Hindi alam ng pasahero kung nailipat na sila.",
+    pain2_t:"Bagyo, gulo",pain2_p:"Kanselang biyahe, maghapong tawagan. Hindi alam ng pasahero kung nailipat na sila.",
     pain3_t:"Kinukuha ng platform ang pasahero",pain3_p:"Kapag sumali sa marketplace, sila ang may-ari ng customer at data mo — nasa pangalan ng iba.",
-    plat_eyebrow:"Ang plataporma",plat_title_html:'Isang plataporma para sa buong biyahe — <span class="hl">sa inyong pangalan.</span>',
+    plat_eyebrow:"Ang plataporma",plat_title_html:'Isang plataporma para sa buong biyahe — <em>sa inyong pangalan.</em>',
     plat_lead:"Ang Hatid ang booking engine, AI, sistema ng bayad at gamit ng crew — white-label. Brand ninyo ang nakikita ng pasahero; kayo ang nakakakita sa bawat upuan at piso.",
-    f1_t:"Sariling-brand na booking",f1_p:"Mabilis na booking site at app sa inyong kulay at pangalan, may tunay na seat map at live na upuan.",f1_tag:"BRAND NINYO",
-    f2_t:"AI assistant",f2_p:"Nag-uusap ang pasahero sa Tagalog, Bikol o Ingles. Hinahanap ang biyahe, hino-hold ang upuan, tumatanggap ng bayad.",f2_tag:"3 WIKA",
-    f3_t:"Rebooking kapag bagyo",f3_p:"Kanselado? Awtomatikong nililipat sa susunod na bus at tine-text sa kanilang wika.",f3_tag:"HANDA SA BAGYO",
-    f4_t:"May e-invoice",f4_p:"Sunod sa batas na elektronikong resibo kada benta — walang hiwalay na sistema.",f4_tag:"BIR-READY",
-    f5_t:"Kargo at parcel",f5_p:"Ibenta rin ang ilalim ng bus — waybill, scan-to-track at pick-up code.",f5_tag:"DAGDAG KITA",
-    f6_t:"Dispatcher at crew",f6_p:"Malalaking button para sa driver at konduktor, live na dispatcher board at finance links.",f6_tag:"NASA BUS",
+    f1_t:"Sariling-brand na booking",f1_p:"Mabilis na booking site at app sa inyong kulay at pangalan, may tunay na seat map at live na upuan.",f1_tag:"Brand ninyo",
+    f2_t:"AI assistant",f2_p:"Nag-uusap ang pasahero sa Tagalog, Bikol o Ingles. Hinahanap ang biyahe, hino-hold ang upuan, tumatanggap ng bayad.",f2_tag:"3 wika",
+    f3_t:"Rebooking kapag bagyo",f3_p:"Kanselado? Awtomatikong nililipat sa susunod na bus at tine-text sa kanilang wika.",f3_tag:"Handa sa bagyo",
+    f4_t:"May e-invoice",f4_p:"Sunod sa batas na elektronikong resibo kada benta — walang hiwalay na sistema.",f4_tag:"BIR-ready",
+    f5_t:"Kargo at parcel",f5_p:"Ibenta rin ang ilalim ng bus — waybill, scan-to-track at pick-up code.",f5_tag:"Dagdag kita",
+    f6_t:"Dispatcher at crew",f6_p:"Malalaking button para sa driver at konduktor, live na dispatcher board at finance links.",f6_tag:"Nasa bus",
+    sign_eyebrow:"Saan tayo?",sign_small:"Hatid Express · Araw-araw na biyahe",sign_go:"Ipakita",
     demo_eyebrow:"Live demo · Subukan",demo_title:"Mag-book ng upuan parang chat lang.",
     demo_lead:"Totoo ito — pumili ng biyahe at panoorin ang assistant na mag-book sa inyong wika. Walang form. Walang i-download.",demo_start:"Simulan ang chat ▶",
+    st1:"ng upuan sa probinsiya, offline pa rin ang benta",st2:"wika, isang AI assistant",st3:"kaltas ng platform sa pamasahe — kita ninyo ito",st4:"booking na hindi nagsasara ng ticket window",
     who_eyebrow:"Para sa lahat",who_title:"Panalo ang lahat sa biyahe.",
     who_op_t:"Mga operator ng bus",who_op1:"Sariling booking site at app",who_op2:"Diretso sa account ninyo ang bayad",who_op3:"AI, rebooking sa bagyo, e-invoice",who_op4:"Live sa loob ng ilang linggo",
-    who_inv_t:"Mamumuhunan at partner",who_inv1:"Malaki, hindi pa naaabot na merkado",who_inv2:"Asset-light na software",who_inv3:"Lalago sa kargo at charter",who_inv4:"May live demo na ngayon",
+    who_inv_t:"Mamumuhunan at partner",who_inv1:"Malaking merkado, kulang sa serbisyo",who_inv2:"Asset-light na software",who_inv3:"Lalago sa kargo at charter",who_inv4:"May live demo na ngayon",
     who_pax_t:"Mga pasahero",who_pax1:"Mag-book sa sariling wika",who_pax2:"Tunay na upuan, tapat na bilang",who_pax3:"Nalilipat at napapaalam kapag bagyo",who_pax4:"Maayos na e-resibo palagi",
-    cta_title:"Tara! Ilagay online ang bus ninyo.",cta_lead:"Mag-book ng 20-minutong demo at ipapakita namin ang sarili ninyong booking platform — AI assistant, rebooking sa bagyo at e-invoice — sa inyong mga ruta.",
+    cta_title:'Ilagay online ang <em>bus ninyo.</em>',cta_lead:"Mag-book ng 20-minutong demo at ipapakita namin ang sarili ninyong booking platform — AI assistant, rebooking sa bagyo at e-invoice — sa inyong mga ruta.",
     cta_btn1:"Mag-demo →",cta_btn2:"hello@hatid.ai",foot_tag:"Ang AI booking platform para sa mga bus sa Pilipinas. Brand ninyo, pasahero ninyo, kita ninyo — kami ang riles."},
   bik:{nav_platform:"Plataporma",nav_ai:"AI Demo",nav_who:"Para kiisay",nav_contact:"Kontak",nav_cta:"Mag-demo",
-    hero_kicker:"AI booking para sa mga bus sa Pilipinas",hero_title1:"HATID",hero_title2:"AI",
+    hero_kicker:"AI booking para sa mga bus sa Pilipinas",hero_t1:"Ibutang online an",hero_t2:"bilog na biyahe.",hero_t3:"",
     hero_sub:"Kada linya nin bus, igwa nin sadiring online booking — may AI assistant na tataong mag-Bikol, Tagalog asin Ingles. Saindong brand. Saindong pasahero. Saindong kita.",
-    hero_cta1:"Mag-demo →",hero_cta2:"Probaran an AI ✨",
-    sign_eyebrow:"Pasain kita?",sign_small:"Hatid Express · Aroaldaw na biyahe",sign_daily:"Aroaldaw na hali",sign_go:"Ipinta! 🎨",
+    hero_cta1:"Mag-demo →",hero_cta2:"Probaran an AI",hf1:"Live na sa mga operator sa bilog na Luzon",hf2:"AI assistant · 3 tataramon",hf3:"Rebooking sa bagyo · e-invoice",
     prob_eyebrow:"An lumang paagi",prob_title:"Milyon an nagsasakay. Dai pa nag-aabot an booking.",
-    prob_lead:"Nagpipila pa man sa terminal, nagme-message sa Facebook, asin nagpapadara nin GCash screenshot para makareserba. Manu-mano an gabos — asin nawawaran nin benta pag sarado an opisina o may bagyo.",
     pain1_t:"Benta sa screenshot",pain1_p:"Messenger asin GCash na resibo, manu-manong kinukwenta. Dobleng tukawan, nawawarang benta.",
-    pain2_t:"Bagyo = ribok",pain2_p:"Kanseladong biyahe, saro aldaw na apodan. Dai aram kan pasahero kun nabalyo na sinda.",
+    pain2_t:"Bagyo, ribok",pain2_p:"Kanseladong biyahe, sarong aldaw na apudan. Dai aram kan pasahero kun nabalyo na sinda.",
     pain3_t:"Kinukua kan platform an pasahero",pain3_p:"Pag nag-list sa marketplace, sinda an kagsadiri kan customer asin data mo — sa pangaran nin iba.",
-    plat_eyebrow:"An plataporma",plat_title_html:'Sarong plataporma para sa bilog na biyahe — <span class="hl">sa saindong pangaran.</span>',
+    plat_eyebrow:"An plataporma",plat_title_html:'Sarong plataporma para sa bilog na biyahe — <em>sa saindong pangaran.</em>',
     plat_lead:"An Hatid iyo an booking engine, AI, sistema nin bayad asin gamit kan crew — white-label. Brand nindo an nahihiling kan pasahero; kamo an nakakahiling sa kada tukawan asin piso.",
-    f1_t:"Sadiring-brand na booking",f1_p:"Marikas na booking site asin app sa saindong kolor asin pangaran, may tunay na seat map.",f1_tag:"BRAND NINDO",
-    f2_t:"AI assistant",f2_p:"Nag-oolay an pasahero sa Bikol, Tagalog o Ingles. Hinahanap an biyahe, hino-hold an tukawan, nag-aako nin bayad.",f2_tag:"3 TATARAMON",
-    f3_t:"Rebooking pag bagyo",f3_p:"Kanselado? Awtomatikong binabalyo sa sunod na bus asin tine-text sa saindang tataramon.",f3_tag:"ANDAM SA BAGYO",
-    f4_t:"May e-invoice",f4_p:"Sunod sa ley na elektronikong resibo kada benta — mayong suhay na sistema.",f4_tag:"BIR-READY",
-    f5_t:"Kargo asin parcel",f5_p:"Ibenta man an irarom kan bus — waybill, scan-to-track asin pick-up code.",f5_tag:"DAGDAG KITA",
-    f6_t:"Dispatcher asin crew",f6_p:"Darakulang button para sa drayber asin konduktor, live na dispatcher board.",f6_tag:"YAON SA BUS",
+    f1_t:"Sadiring-brand na booking",f1_p:"Marikas na booking site asin app sa saindong kolor asin pangaran, may tunay na seat map.",f1_tag:"Brand nindo",
+    f2_t:"AI assistant",f2_p:"Nag-oolay an pasahero sa Bikol, Tagalog o Ingles. Hinahanap an biyahe, hino-hold an tukawan, nag-aako nin bayad.",f2_tag:"3 tataramon",
+    f3_t:"Rebooking pag bagyo",f3_p:"Kanselado? Awtomatikong binabalyo sa sunod na bus asin tine-text sa saindang tataramon.",f3_tag:"Andam sa bagyo",
+    f4_t:"May e-invoice",f4_p:"Sunod sa ley na elektronikong resibo kada benta — mayong suhay na sistema.",f4_tag:"BIR-ready",
+    f5_t:"Kargo asin parcel",f5_p:"Ibenta man an irarom kan bus — waybill, scan-to-track asin pick-up code.",f5_tag:"Dagdag kita",
+    f6_t:"Dispatcher asin crew",f6_p:"Darakulang button para sa drayber asin konduktor, live na dispatcher board.",f6_tag:"Yaon sa bus",
+    sign_eyebrow:"Pasain kita?",sign_small:"Hatid Express · Aroaldaw na biyahe",sign_go:"Ipahiling",
     demo_eyebrow:"Live demo · Probaran",demo_title:"Mag-book nin tukawan arog kan pag-chat.",
     demo_lead:"Totoo ini — pumili nin biyahe asin hilingon an assistant na mag-book sa saindong tataramon. Mayong form. Mayong i-download.",demo_start:"Poonan an chat ▶",
+    st1:"kan tukawan sa probinsya, offline pa an benta",st2:"tataramon, sarong AI assistant",st3:"kaltas kan platform sa pamasahe — kita nindo ini",st4:"booking na dai nagsasara nin ticket window",
     who_eyebrow:"Para sa gabos",who_title:"Nananggana an gabos sa biyahe.",
     who_op_t:"Mga operator nin bus",who_op1:"Sadiring booking site asin app",who_op2:"Diretso sa account nindo an bayad",who_op3:"AI, rebooking sa bagyo, e-invoice",who_op4:"Live sa laog nin pirang semana",
-    who_inv_t:"Mga mamumuhunan",who_inv1:"Dakula, dai pa naaabot na merkado",who_inv2:"Asset-light na software",who_inv3:"Malalakop sa kargo asin charter",who_inv4:"May live demo na ngonyan",
+    who_inv_t:"Mga mamumuhunan",who_inv1:"Dakulang merkado, kulang sa serbisyo",who_inv2:"Asset-light na software",who_inv3:"Malalakop sa kargo asin charter",who_inv4:"May live demo na ngonyan",
     who_pax_t:"Mga pasahero",who_pax1:"Mag-book sa sadiring tataramon",who_pax2:"Tunay na tukawan, tapat na bilang",who_pax3:"Binabalyo asin pinapaaram pag bagyo",who_pax4:"Tamang e-resibo pirmi",
-    cta_title:"Tara! Ibutang online an bus nindo.",cta_lead:"Mag-book nin 20-minutong demo asin ipapahiling mi an sadiri nindong booking platform — AI assistant, rebooking sa bagyo asin e-invoice — sa saindong mga ruta.",
+    cta_title:'Ibutang online an <em>bus nindo.</em>',cta_lead:"Mag-book nin 20-minutong demo asin ipapahiling mi an sadiri nindong booking platform — AI assistant, rebooking sa bagyo asin e-invoice — sa saindong mga ruta.",
     cta_btn1:"Mag-demo →",cta_btn2:"hello@hatid.ai",foot_tag:"An AI booking platform para sa mga bus sa Pilipinas. Brand nindo, pasahero nindo, kita nindo — kami an riles."}
 };
 let LANG = localStorage.getItem('hatid_lang') || 'en';
@@ -590,127 +517,143 @@ function applyLang(l){
   LANG=l; try{localStorage.setItem('hatid_lang',l)}catch(e){}
   const d=I18N[l]||I18N.en;
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); if(d[k]!=null) el.textContent=d[k];});
-  const pt=document.querySelector('[data-i18n-html="plat_title"]'); // handled below
-  const platH2=document.getElementById('platTitle'); if(platH2&&d.plat_title_html) platH2.innerHTML=d.plat_title_html;
+  const pt=document.getElementById('platTitle'); if(pt&&d.plat_title_html) pt.innerHTML=d.plat_title_html;
+  const ct=document.querySelector('.cta h2'); if(ct&&d.cta_title) ct.innerHTML=d.cta_title;
+  // hero headline (two clip lines)
+  const h1=document.querySelector('.hero h1');
+  if(h1){ h1.innerHTML='<span class="clip d1 in"><span>'+(d.hero_t1||'')+'</span></span><span class="clip d2 in"><span><em>'+(d.hero_t2||'')+'</em> '+(d.hero_t3||'')+'</span></span>'; }
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   document.documentElement.lang = l==='en'?'en':(l==='bik'?'bik':'fil');
 }
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{applyLang(b.dataset.lang); confettiBurst(18);}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
 
-/* ---------- nav / menu ---------- */
+/* ---------- nav ---------- */
 const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>24),{passive:true});
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
 document.getElementById('burger').addEventListener('click',()=>nav.classList.toggle('open'));
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 
 /* ---------- reveal ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.clip').forEach(el=>io.observe(el));
 
-/* ---------- banderitas ---------- */
-const FLAGCOLORS=['#E6332A','#FFC72C','#2BA39E','#E53F8C','#1E72D9','#F26B1D','#2FA84F','#8A4FE0'];
-function makeBanderitas(id,count){
-  const host=document.getElementById(id); if(!host)return;
-  let h='';
-  for(let i=0;i<count;i++){h+=`<div class="flag" style="background:${FLAGCOLORS[i%FLAGCOLORS.length]};animation-delay:${(i%6)*0.18}s"></div>`;}
-  host.innerHTML=h;
-}
-makeBanderitas('banderitas',26);makeBanderitas('banderitas2',24);makeBanderitas('banderitas3',22);
+/* ---------- marquee duplicate ---------- */
+(function(){const mq=document.getElementById('mq'); if(mq) mq.innerHTML+=mq.innerHTML;})();
 
-/* ---------- confetti ---------- */
+/* ---------- magnetic buttons ---------- */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function confettiBurst(n){
-  if(reduce)return;
-  for(let i=0;i<n;i++){
-    const c=document.createElement('div');c.className='confetti-dot';
-    const sz=6+Math.random()*8;
-    c.style.cssText=`left:${Math.random()*100}vw;width:${sz}px;height:${sz*0.5}px;background:${FLAGCOLORS[i%FLAGCOLORS.length]};animation-duration:${2.4+Math.random()*2}s`;
-    document.body.appendChild(c);setTimeout(()=>c.remove(),4800);
-  }
-}
-setTimeout(()=>confettiBurst(26),500);
-setInterval(()=>{if(!document.hidden)confettiBurst(10);},5200);
+if(!reduce){document.querySelectorAll('.mag').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.25}px,${y*.35}px)`;});
+  b.addEventListener('mouseleave',()=>{b.style.transform='';});
+});}
 
-/* ---------- signboard ---------- */
-const signDest=document.getElementById('signDest'), busSign=document.getElementById('busSign');
-function setRoute(txt){
-  txt=txt.toUpperCase().replace(/\s*->\s*|\s*→\s*|\s+TO\s+/,' → ');
+/* ---------- count up ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; cio.unobserve(e.target);
+  const el=e.target,to=+el.dataset.count,suf=el.dataset.suf||'';let n=0;const step=Math.max(1,Math.round(to/34));
+  const t=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(t);}el.textContent=n+suf;},26);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- route line (signature) ---------- */
+(function(){
+  const svg=document.getElementById('routeSvg'),base=document.getElementById('routePath'),draw=document.getElementById('routeDraw'),
+        dot=document.getElementById('routeDot'),dot2=document.getElementById('routeDot2');
+  let W=0,H=0,len=0;
+  function build(){
+    W=innerWidth; H=document.body.scrollHeight;
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
+    const cx=W*0.5, amp=Math.min(W*0.33,360), segs=Math.max(6,Math.round(H/620));
+    let d=`M ${cx} 0`;
+    for(let i=1;i<=segs;i++){
+      const y=H*i/segs, py=H*(i-0.5)/segs;
+      const x=cx+(i%2? amp:-amp)*0.5, pxs=cx+(i%2? amp:-amp);
+      d+=` Q ${pxs} ${py} ${x} ${y}`;
+    }
+    base.setAttribute('d',d); draw.setAttribute('d',d);
+    len=draw.getTotalLength(); draw.style.strokeDasharray=len;
+  }
+  function update(){
+    if(!len)return;
+    const max=document.body.scrollHeight-innerHeight;
+    const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    const shown=len*Math.min(1,p*1.04);
+    draw.style.strokeDashoffset=len-shown;
+    const pt=draw.getPointAtLength(shown);
+    dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
+    dot2.setAttribute('cx',pt.x);dot2.setAttribute('cy',pt.y);
+  }
+  let raf;function onScroll(){cancelAnimationFrame(raf);raf=requestAnimationFrame(update);}
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',()=>{build();update();});
+  // rebuild after fonts/layout settle
+  setTimeout(()=>{build();update();},300);
+  setTimeout(()=>{build();update();},1200);
+  window.addEventListener('load',()=>{build();update();});
+})();
+
+/* ---------- signboard (split-flap) ---------- */
+const flaps=document.getElementById('flaps');
+function renderBoard(txt){
+  txt=txt.toUpperCase().replace(/\s*(->|→|\bTO\b)\s*/,' → ');
   if(!txt.includes('→')) txt=txt+' → ?';
-  signDest.classList.remove('flip');void signDest.offsetWidth;signDest.classList.add('flip');
-  signDest.textContent=txt;
-  if(busSign) busSign.textContent=txt.replace(' → ','–');
+  flaps.innerHTML='';
+  [...txt].forEach((ch,i)=>{
+    const d=document.createElement('div');
+    if(ch===' '){d.className='flap sp';}
+    else if(ch==='→'){d.className='flap arrow';d.textContent='→';}
+    else {d.className='flap flip';d.textContent=ch;d.style.animationDelay=(i*0.03)+'s';}
+    flaps.appendChild(d);
+  });
 }
-document.querySelectorAll('#routechips .chip').forEach(ch=>ch.addEventListener('click',()=>{
-  document.querySelectorAll('#routechips .chip').forEach(x=>x.classList.remove('sel'));ch.classList.add('sel');
-  setRoute(ch.dataset.route);confettiBurst(10);
+document.querySelectorAll('#chips .chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('sel'));ch.classList.add('sel');
+  renderBoard(ch.dataset.route);
 }));
-document.getElementById('signGo').addEventListener('click',()=>{
-  const v=document.getElementById('signInput').value.trim();if(v){setRoute(v);confettiBurst(14);}
-});
-document.getElementById('signInput').addEventListener('keydown',e=>{if(e.key==='Enter'){document.getElementById('signGo').click();}});
+document.getElementById('signGo').addEventListener('click',()=>{const v=document.getElementById('signInput').value.trim();if(v)renderBoard(v);});
+document.getElementById('signInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('signGo').click();});
+renderBoard('MANILA → NAGA');
 
 /* ---------- AI booking demo ---------- */
 const chat=document.getElementById('chat');
 const DEMO={
-  en:{hi:"Hi! 👋 Saan po tayo? Pick a trip and I'll book your seat.",
-    ask:"Nice! Anong oras po?",seats:"Great — pili na po ng upuan 👇",
-    hold:(s)=>`Na-hold ko na po ang Seat ${s}. Fare is ₱1,200. Bayad via GCash?`,
-    pay:"Pay ₱1,200 with GCash",paid:"Booked! 🎉 Seat confirmed. E-resibo sent to your phone.",me_time:"7:30 PM",pay_me:"Paid ✓"},
-  fil:{hi:"Kumusta! 👋 Saan po tayo? Pumili ng biyahe at ibo-book ko ang upuan ninyo.",
-    ask:"Ayos! Anong oras po?",seats:"Sige — pumili na po ng upuan 👇",
-    hold:(s)=>`Na-hold ko na po ang Upuan ${s}. ₱1,200 ang pamasahe. Bayad sa GCash?`,
-    pay:"Bayad ₱1,200 sa GCash",paid:"Booked! 🎉 Kumpirmado ang upuan. Naipadala na ang e-resibo.",me_time:"7:30 PM",pay_me:"Bayad ✓"},
-  bik:{hi:"Kumusta! 👋 Pasain kita? Pumili nin biyahe asin ibo-book ko an tukawan nindo.",
-    ask:"Marhay! Anong oras po?",seats:"Sige — pumili na nin tukawan 👇",
-    hold:(s)=>`Na-hold ko na an Tukawan ${s}. ₱1,200 an pamasahe. Bayad sa GCash?`,
-    pay:"Bayad ₱1,200 sa GCash",paid:"Booked! 🎉 Kumpirmado an tukawan. Naipadara na an e-resibo.",me_time:"7:30 PM",pay_me:"Bayad ✓"}
+  en:{hi:"Hi! 👋 Saan po tayo? Pick a trip and I'll book your seat.",seats:"Great — pick a seat 👇",
+    hold:s=>`Held Seat ${s} for you. Fare is ₱1,200. Pay with GCash?`,pay:"Pay ₱1,200 with GCash",
+    paid:"Booked! 🎉 Seat confirmed. E-receipt sent to your phone.",pay_me:"Paid ✓",intro:'Press "Start the chat" ▶'},
+  fil:{hi:"Kumusta! 👋 Saan po tayo? Pumili ng biyahe at ibo-book ko ang upuan ninyo.",seats:"Ayos — pumili ng upuan 👇",
+    hold:s=>`Na-hold ko na po ang Upuan ${s}. ₱1,200 ang pamasahe. Bayad sa GCash?`,pay:"Bayad ₱1,200 sa GCash",
+    paid:"Booked! 🎉 Kumpirmado ang upuan. Naipadala na ang e-resibo.",pay_me:"Bayad ✓",intro:'Pindutin ang "Simulan ang chat" ▶'},
+  bik:{hi:"Kumusta! 👋 Pasain kita? Pumili nin biyahe asin ibo-book ko an tukawan nindo.",seats:"Marhay — pumili nin tukawan 👇",
+    hold:s=>`Na-hold ko na an Tukawan ${s}. ₱1,200 an pamasahe. Bayad sa GCash?`,pay:"Bayad ₱1,200 sa GCash",
+    paid:"Booked! 🎉 Kumpirmado an tukawan. Naipadara na an e-resibo.",pay_me:"Bayad ✓",intro:'Pinduton an "Poonan an chat" ▶'}
 };
 let demoBusy=false;
 function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
-function typing(){const t=el('typing','<span></span><span></span><span></span>');return t;}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function aiMsg(txt){const t=typing();await wait(650);t.remove();el('msg ai',txt);}
+async function aiMsg(t){const x=el('typing','<span></span><span></span><span></span>');await wait(600);x.remove();el('msg ai',t);}
 async function runDemo(){
-  if(demoBusy)return;demoBusy=true;chat.innerHTML='';
-  const L=DEMO[LANG]||DEMO.en;
-  const route=(signDest.textContent||'MANILA → NAGA');
-  await wait(200);await aiMsg(L.hi);
-  el('msg sys',route);
-  await wait(300);
-  const o=el('opts','');
+  if(demoBusy)return;demoBusy=true;chat.innerHTML='';const L=DEMO[LANG]||DEMO.en;
+  const route=[...document.querySelectorAll('#flaps .flap')].map(f=>f.classList.contains('sp')?' ':f.textContent).join('')||'MANILA → NAGA';
+  await wait(150);await aiMsg(L.hi);el('msg sys',route.replace(/\s+/g,' ').trim());
+  await wait(250);const o=el('opts','');
   ['6:00 AM','2:00 PM','7:30 PM'].forEach(tm=>{const b=document.createElement('button');b.className='opt';b.textContent=tm;b.onclick=()=>pickTime(tm,o);o.appendChild(b);});
   chat.scrollTop=chat.scrollHeight;
 }
-async function pickTime(tm,optsEl){
-  optsEl.remove();el('msg me',tm);const L=DEMO[LANG]||DEMO.en;
-  await aiMsg(L.seats);
-  const map=el('seatmap','');const sg=document.createElement('div');sg.className='sg';
-  const taken={2:1,3:1,7:1,12:1,13:1,18:1};
-  for(let i=1;i<=20;i++){
-    if(i%5===3){const a=document.createElement('div');a.className='seat aisle';sg.appendChild(a);}
-    const s=document.createElement('div');s.className='seat'+(taken[i]?' taken':'');s.textContent=i;
-    if(!taken[i])s.onclick=()=>pickSeat(i,map);
-    sg.appendChild(s);
-  }
-  map.appendChild(sg);chat.scrollTop=chat.scrollHeight;
-}
-async function pickSeat(n,mapEl){
-  const L=DEMO[LANG]||DEMO.en;mapEl.remove();el('msg me','Seat '+n);
-  await aiMsg(L.hold(n));
-  const o=el('opts','');const b=document.createElement('button');b.className='opt';b.style.cssText='background:#F26B1D;color:#fff;border-color:#c8520f';
-  b.textContent=L.pay;b.onclick=async()=>{o.remove();el('msg me',L.pay_me);await wait(500);el('msg sys','✅ '+L.paid.split('!')[0]+'!');await aiMsg(L.paid);confettiBurst(40);demoBusy=false;};
-  o.appendChild(b);chat.scrollTop=chat.scrollHeight;
-}
-document.getElementById('demoStart').addEventListener('click',()=>{demoBusy=false;runDemo();document.getElementById('ai').scrollIntoView({behavior:'smooth',block:'center'});});
+async function pickTime(tm,o){o.remove();el('msg me',tm);const L=DEMO[LANG]||DEMO.en;await aiMsg(L.seats);
+  const map=el('seatmap','');const sg=document.createElement('div');sg.className='sg';const taken={2:1,3:1,7:1,12:1,13:1,18:1};
+  for(let i=1;i<=20;i++){if(i%5===3){const a=document.createElement('div');a.className='seat aisle';sg.appendChild(a);}
+    const s=document.createElement('div');s.className='seat'+(taken[i]?' taken':'');s.textContent=i;if(!taken[i])s.onclick=()=>pickSeat(i,map);sg.appendChild(s);}
+  map.appendChild(sg);chat.scrollTop=chat.scrollHeight;}
+async function pickSeat(n,map){const L=DEMO[LANG]||DEMO.en;map.remove();el('msg me','Seat '+n);await aiMsg(L.hold(n));
+  const o=el('opts','');const b=document.createElement('button');b.className='opt';b.style.cssText='background:#F26B1D;color:#fff;box-shadow:none';b.textContent=L.pay;
+  b.onclick=async()=>{o.remove();el('msg me',L.pay_me);await wait(450);el('msg sys','✓');await aiMsg(L.paid);demoBusy=false;};
+  o.appendChild(b);chat.scrollTop=chat.scrollHeight;}
+document.getElementById('demoStart').addEventListener('click',()=>{demoBusy=false;runDemo();});
+function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L.hi);el('msg sys',L.intro);}
 
 /* ---------- init ---------- */
-// give plat title an id for innerHTML swaps
-(function(){const h=document.querySelector('[data-i18n="plat_title"]');if(h){h.id='platTitle';h.removeAttribute('data-i18n');}})();
 applyLang(LANG);
-// preload demo intro
-runDemoIntro();
-function runDemoIntro(){const L=DEMO[LANG]||DEMO.en;el('msg ai',L.hi);el('msg sys','Press “Start the chat” ▶');}
-document.getElementById('ctaBook').addEventListener('click',()=>confettiBurst(50));
+demoIntro();
 </script>
 </body>
 </html>

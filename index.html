@@ -217,6 +217,37 @@
   .fcol a:hover{color:#fff}
   .fbar{max-width:var(--maxw);margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8ba39d}
 
+  /* ===== wow: custom cursor ===== */
+  @media (pointer:fine){
+    body.has-cur, body.has-cur *{cursor:none!important}
+    .cur,.cur-ring{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;border-radius:50%;will-change:transform}
+    .cur{width:7px;height:7px;background:var(--orange);margin:-3.5px 0 0 -3.5px}
+    .cur-ring{width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid var(--teal-3);opacity:.6;transition:width .25s var(--ease),height .25s var(--ease),opacity .25s,border-color .25s}
+    body.cur-hot .cur-ring{width:54px;height:54px;opacity:1;border-color:var(--orange)}
+  }
+  /* ===== wow: marquee skew ===== */
+  .marquee{transform:skewX(var(--sk,0deg));transition:transform .5s var(--ease)}
+  /* ===== wow: statement band ===== */
+  .statement{text-align:center;overflow:hidden;background:var(--paper)}
+  .statement h2{font-family:var(--disp);font-weight:300;font-size:clamp(38px,8.5vw,128px);line-height:.98;letter-spacing:-.035em;will-change:transform}
+  .statement h2 em{font-style:italic;color:var(--orange)}
+  .statement .sub{color:var(--muted);max-width:48ch;margin:28px auto 0;font-size:clamp(16px,1.6vw,19px)}
+  /* ===== wow: Luzon route map ===== */
+  #phmap{width:100%;max-width:860px;margin:50px auto 0;display:block;overflow:visible}
+  .mroute{fill:none;stroke:var(--teal-4);stroke-width:.35;opacity:.32;stroke-linecap:round;transition:stroke .3s,opacity .3s,stroke-width .3s}
+  .mroute.hot{stroke:var(--orange);opacity:1;stroke-width:.7;filter:drop-shadow(0 0 1.5px rgba(242,107,29,.7))}
+  .mdotc{fill:var(--teal-4);transition:.25s}
+  .mpin:hover .mdotc,.mpin.on .mdotc{fill:var(--orange)}
+  .mlbl{font-family:var(--sans);font-size:2.4px;font-weight:600;fill:#cfe0dc;opacity:.68;transition:.25s}
+  .mpin:hover .mlbl,.mpin.on .mlbl{opacity:1;fill:#fff}
+  .mhub{fill:var(--orange)}
+  .mtravel{fill:var(--orange);filter:drop-shadow(0 0 3px rgba(242,107,29,.9))}
+  /* ===== wow: feature tilt + spotlight ===== */
+  .fgrid{perspective:1400px}
+  .ftile{overflow:hidden;transform-style:preserve-3d}
+  .ftile .glow{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(242,107,29,.12),transparent 62%)}
+  .ftile:hover .glow{opacity:1}
+
   @media(max-width:900px){
     .navlinks{display:none}.burger{display:flex}.navcta .btn-ink{display:none}
     .pains,.fgrid,.stats,.acards,.demo-grid,.fcols{grid-template-columns:1fr}
@@ -322,6 +353,14 @@
   </div>
 </section>
 
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap">
+    <h2 id="stmt">Booking that speaks <em>their</em> language.</h2>
+    <p class="sub rv" data-d="1" id="stmtSub">Tagalog, Bikol, English — your passenger chooses. The AI does the rest.</p>
+  </div>
+</section>
+
 <!-- SIGNBOARD -->
 <section style="padding-top:0">
   <div class="wrap board-wrap">
@@ -377,6 +416,22 @@
       <div class="stat rv" data-d="2"><div class="n"><em>₱0</em></div><div class="l" data-i18n="st3">platform cut of your fare — it's your money</div></div>
       <div class="stat rv" data-d="3"><div class="n">24<em>/</em>7</div><div class="l" data-i18n="st4">booking that never closes the ticket window</div></div>
     </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="ink">
+  <div class="wrap map-wrap">
+    <div class="shead center">
+      <span class="eyebrow rv" id="mapEye">Across the islands</span>
+      <h2 class="rv" data-d="1" id="mapTitle">One line, every <em>route</em>.</h2>
+      <p class="lead rv" data-d="2" id="mapLead" style="text-align:center">From Metro Manila to the Bicol coast and up to the North — the same booking, the same AI, in the passenger's own language.</p>
+    </div>
+    <svg id="phmap" viewBox="0 0 100 90" class="rv" data-d="2" aria-hidden="true">
+      <g id="mroutes"></g>
+      <circle id="mtravel" class="mtravel" r="1.4"></circle>
+      <g id="mpins"></g>
+    </svg>
   </div>
 </section>
 
@@ -512,6 +567,11 @@ const I18N = {
     cta_title:'Ibutang online an <em>bus nindo.</em>',cta_lead:"Mag-book nin 20-minutong demo asin ipapahiling mi an sadiri nindong booking platform — AI assistant, rebooking sa bagyo asin e-invoice — sa saindong mga ruta.",
     cta_btn1:"Mag-demo →",cta_btn2:"hello@hatid.ai",foot_tag:"An AI booking platform para sa mga bus sa Pilipinas. Brand nindo, pasahero nindo, kita nindo — kami an riles."}
 };
+const MORE={
+  en:{stmt:'Booking that speaks <em>their</em> language.',stmtSub:'Tagalog, Bikol, English — your passenger chooses. The AI does the rest.',mapEye:'Across the islands',mapTitle:'One line, every <em>route</em>.',mapLead:"From Metro Manila to the Bicol coast and up to the North — the same booking, the same AI, in the passenger's own language."},
+  fil:{stmt:'Booking na nagsasalita sa <em>kanilang</em> wika.',stmtSub:'Tagalog, Bikol, Ingles — ang pasahero ang pipili. Ang AI ang bahala sa iba.',mapEye:'Sa buong kapuluan',mapTitle:'Isang linya, bawat <em>ruta</em>.',mapLead:'Mula Metro Manila hanggang baybayin ng Bicol at pataas sa Hilaga — iisang booking, iisang AI, sa sariling wika ng pasahero.'},
+  bik:{stmt:'Booking na nagtataram sa <em>saindang</em> tataramon.',stmtSub:'Bikol, Tagalog, Ingles — an pasahero an mapili. An AI an bahala sa iba.',mapEye:'Sa bilog na kapuropuan',mapTitle:'Sarong linya, kada <em>ruta</em>.',mapLead:'Poon Metro Manila sagkod baybayon kan Bicol asin pataas sa Norte — saro sanang booking, saro sanang AI, sa sadiring tataramon kan pasahero.'}
+};
 let LANG = localStorage.getItem('hatid_lang') || 'en';
 function applyLang(l){
   LANG=l; try{localStorage.setItem('hatid_lang',l)}catch(e){}
@@ -519,6 +579,8 @@ function applyLang(l){
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); if(d[k]!=null) el.textContent=d[k];});
   const pt=document.getElementById('platTitle'); if(pt&&d.plat_title_html) pt.innerHTML=d.plat_title_html;
   const ct=document.querySelector('.cta h2'); if(ct&&d.cta_title) ct.innerHTML=d.cta_title;
+  const m=MORE[l]||MORE.en; const setH=(id,v)=>{const e=document.getElementById(id); if(e&&v!=null) e.innerHTML=v;};
+  setH('stmt',m.stmt); setH('stmtSub',m.stmtSub); setH('mapEye',m.mapEye); setH('mapTitle',m.mapTitle); setH('mapLead',m.mapLead);
   // hero headline (two clip lines)
   const h1=document.querySelector('.hero h1');
   if(h1){ h1.innerHTML='<span class="clip d1 in"><span>'+(d.hero_t1||'')+'</span></span><span class="clip d2 in"><span><em>'+(d.hero_t2||'')+'</em> '+(d.hero_t3||'')+'</span></span>'; }
@@ -650,6 +712,92 @@ async function pickSeat(n,map){const L=DEMO[LANG]||DEMO.en;map.remove();el('msg 
   o.appendChild(b);chat.scrollTop=chat.scrollHeight;}
 document.getElementById('demoStart').addEventListener('click',()=>{demoBusy=false;runDemo();});
 function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L.hi);el('msg sys',L.intro);}
+
+/* ---------- wow behaviors ---------- */
+(function(){
+  // custom cursor
+  if(matchMedia('(pointer:fine)').matches){
+    const dot=document.createElement('div');dot.className='cur';
+    const ring=document.createElement('div');ring.className='cur-ring';
+    document.body.append(dot,ring);document.body.classList.add('has-cur');
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;},{passive:true});
+    (function loop(){rx+=(mx-rx)*.2;ry+=(my-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();
+    const hot=e=>e.target&&e.target.closest&&e.target.closest('a,button,input,.chip,.seat,.opt,.mpin,.flap');
+    addEventListener('mouseover',e=>{if(hot(e))document.body.classList.add('cur-hot');});
+    addEventListener('mouseout',e=>{if(hot(e))document.body.classList.remove('cur-hot');});
+  }
+  // feature tilt + spotlight
+  if(!reduce) document.querySelectorAll('.ftile').forEach(t=>{
+    const g=document.createElement('div');g.className='glow';t.appendChild(g);
+    t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      t.style.transition='transform .08s';t.style.transform=`rotateY(${(px-.5)*7}deg) rotateX(${(.5-py)*7}deg)`;
+      t.style.setProperty('--mx',px*100+'%');t.style.setProperty('--my',py*100+'%');});
+    t.addEventListener('mouseleave',()=>{t.style.transition='transform .45s var(--ease)';t.style.transform='';});
+  });
+  // marquee velocity skew
+  const mbar=document.querySelector('.marquee');let last=scrollY,skto=null;
+  if(mbar&&!reduce) addEventListener('scroll',()=>{const v=scrollY-last;last=scrollY;
+    mbar.style.setProperty('--sk',Math.max(-7,Math.min(7,v*0.28))+'deg');
+    clearTimeout(skto);skto=setTimeout(()=>mbar.style.setProperty('--sk','0deg'),120);},{passive:true});
+  // statement parallax
+  const st=document.getElementById('stmt');
+  if(st&&!reduce) addEventListener('scroll',()=>{const r=st.getBoundingClientRect();const c=(innerHeight/2-(r.top+r.height/2))/innerHeight;st.style.transform=`translateY(${c*-46}px)`;},{passive:true});
+})();
+
+/* ---------- Luzon route map ---------- */
+(function(){
+  const svg=document.getElementById('phmap'); if(!svg) return;
+  const NS='http://www.w3.org/2000/svg';
+  const hub={n:'Manila',x:40,y:53};
+  const cities=[
+    {n:'Vigan',x:25,y:13},{n:'Baguio',x:33,y:24},{n:'Tuguegarao',x:51,y:15},
+    {n:'Dagupan',x:28,y:33},{n:'Lipa',x:40,y:64},{n:'Lucena',x:50,y:62},
+    {n:'Naga',x:66,y:63},{n:'Legazpi',x:75,y:73}
+  ];
+  const routesG=document.getElementById('mroutes'),pinsG=document.getElementById('mpins'),rEls=[];
+  cities.forEach(c=>{
+    const mx=(hub.x+c.x)/2,my=(hub.y+c.y)/2;
+    const p=document.createElementNS(NS,'path');p.setAttribute('class','mroute');
+    p.setAttribute('d',`M${hub.x} ${hub.y} Q${mx-(c.y-hub.y)*0.12} ${my+(c.x-hub.x)*0.12} ${c.x} ${c.y}`);
+    routesG.appendChild(p);rEls.push({p,c});
+  });
+  function pin(c,isHub){
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','mpin');
+    const circ=document.createElementNS(NS,'circle');circ.setAttribute('class',isHub?'mdotc mhub':'mdotc');
+    circ.setAttribute('cx',c.x);circ.setAttribute('cy',c.y);circ.setAttribute('r',isHub?2.2:1.6);
+    const t=document.createElementNS(NS,'text');t.setAttribute('class','mlbl');
+    const right=c.x>48;t.setAttribute('x',c.x+(right?2.6:-2.6));t.setAttribute('y',c.y-2.2);
+    t.setAttribute('text-anchor',right?'start':'end');t.textContent=c.n;
+    g.append(circ,t);pinsG.appendChild(g);return g;
+  }
+  pin(hub,true);
+  rEls.forEach(({p,c})=>{const g=pin(c,false);
+    g.addEventListener('mouseenter',()=>{p.classList.add('hot');g.classList.add('on');});
+    g.addEventListener('mouseleave',()=>{p.classList.remove('hot');g.classList.remove('on');});
+  });
+  if(!reduce){let i=0;setInterval(()=>{rEls.forEach(r=>r.p.classList.remove('hot'));const r=rEls[i%rEls.length];if(r)r.p.classList.add('hot');i++;},850);}
+  // travel dot along the Bicol spine
+  const spine=document.createElementNS(NS,'path');
+  spine.setAttribute('d',`M${hub.x} ${hub.y} Q54 53 66 63 Q72 68 75 73`);
+  spine.setAttribute('fill','none');spine.setAttribute('stroke','none');svg.appendChild(spine);
+  const slen=spine.getTotalLength(),dot=document.getElementById('mtravel');
+  if(!reduce){let t0=null;(function trav(ts){if(!t0)t0=ts;const d=((ts-t0)/4200)%1;const pt=spine.getPointAtLength(slen*d);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);requestAnimationFrame(trav);})(0);}
+  else{const pt=spine.getPointAtLength(slen*0.62);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);}
+})();
+
+/* ---------- auto-cycling signboard ---------- */
+(function(){
+  if(reduce) return;
+  let auto=true;
+  document.querySelectorAll('#chips .chip,#signGo,#signInput').forEach(e=>e.addEventListener('click',()=>auto=false));
+  const inp=document.getElementById('signInput'); if(inp) inp.addEventListener('keydown',()=>auto=false);
+  const AUTO=['MANILA → NAGA','CUBAO → LEGAZPI','MANILA → BAGUIO','PASAY → SORSOGON'];let ai=0;
+  setInterval(()=>{if(!auto)return;const sec=document.querySelector('.board');if(!sec)return;
+    const r=sec.getBoundingClientRect();if(r.top<innerHeight*0.9&&r.bottom>0){
+      ai=(ai+1)%AUTO.length;renderBoard(AUTO[ai]);
+      document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.route===AUTO[ai]));}},3600);
+})();
 
 /* ---------- init ---------- */
 applyLang(LANG);

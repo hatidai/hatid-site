@@ -248,6 +248,41 @@
   .ftile .glow{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(242,107,29,.12),transparent 62%)}
   .ftile:hover .glow{opacity:1}
 
+  /* ===== wow²: intro curtain ===== */
+  #intro{position:fixed;inset:0;z-index:4000;background:var(--ink);display:grid;place-items:center;overflow:hidden;
+    transition:clip-path 1.05s var(--ease),opacity .55s .5s}
+  #intro.lift{clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
+  #intro .ibox{text-align:center}
+  #intro .imark{width:96px;height:96px;margin:0 auto}
+  #intro .iroad{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:140;stroke-dashoffset:140;animation:idraw 1s var(--ease) .12s forwards}
+  #intro .idot{fill:var(--orange);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);animation:idot .5s cubic-bezier(.3,1.5,.5,1) .92s forwards}
+  @keyframes idraw{to{stroke-dashoffset:0}}
+  @keyframes idot{to{opacity:1;transform:scale(1)}}
+  #intro .iwm{height:24px;width:auto;margin:24px auto 0;opacity:0;transform:translateY(12px);animation:iwm .7s var(--ease) 1.08s forwards}
+  @keyframes iwm{to{opacity:1;transform:none}}
+  #intro .ibar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orange);animation:ibar 1.75s var(--ease) forwards}
+  @keyframes ibar{to{width:100%}}
+  #intro .iskip{position:absolute;right:22px;bottom:16px;color:#6f8782;font-size:10.5px;letter-spacing:2px;text-transform:uppercase}
+  body.loading{overflow:hidden}
+
+  /* ===== wow²: hero living canvas ===== */
+  .hero{position:relative;z-index:2}
+  #heroCanvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+
+  /* ===== wow²: statement aurora ===== */
+  .statement{position:relative}
+  .statement .aurora{position:absolute;inset:-25% -12%;z-index:0;pointer-events:none;filter:blur(64px);opacity:.55;
+    background:radial-gradient(42% 52% at 20% 38%,rgba(43,163,158,.55),transparent 70%),radial-gradient(40% 48% at 80% 62%,rgba(242,107,29,.45),transparent 70%);
+    animation:aur 17s ease-in-out infinite alternate}
+  @keyframes aur{to{transform:translate3d(6%,-5%,0) scale(1.16)}}
+  .statement .wrap{position:relative;z-index:1}
+
+  /* ===== wow²: map buses & pulses ===== */
+  .mpulse{fill:none;stroke:var(--orange);opacity:0}
+  .mbus{fill:var(--orange);filter:drop-shadow(0 0 2.5px rgba(242,107,29,.95))}
+
   @media(max-width:900px){
     .navlinks{display:none}.burger{display:flex}.navcta .btn-ink{display:none}
     .pains,.fgrid,.stats,.acards,.demo-grid,.fcols{grid-template-columns:1fr}
@@ -293,6 +328,7 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="eyebrow rv" data-i18n="hero_kicker">AI booking for Philippine buses</span>
     <h1>
@@ -355,6 +391,7 @@
 
 <!-- STATEMENT -->
 <section class="statement">
+  <div class="aurora" aria-hidden="true"></div>
   <div class="wrap">
     <h2 id="stmt">Booking that speaks <em>their</em> language.</h2>
     <p class="sub rv" data-d="1" id="stmtSub">Tagalog, Bikol, English — your passenger chooses. The AI does the rest.</p>
@@ -486,6 +523,22 @@
 </footer>
 
 <script>
+/* ---------- intro curtain (once per session) ---------- */
+(function(){
+  if(sessionStorage.getItem('hatid_intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  try{sessionStorage.setItem('hatid_intro','1')}catch(e){}
+  const o=document.createElement('div');o.id='intro';
+  o.innerHTML='<div class="ibox"><svg class="imark" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path class="iroad" d="M21 13V51M21 36C21 23 43 23 43 36V41"/><circle class="idot" cx="43" cy="51" r="5"/></svg></div><div class="ibar"></div><div class="iskip">tap to skip</div>';
+  const wm=document.querySelector('footer .wm');
+  if(wm){const c=wm.cloneNode(true);c.setAttribute('class','iwm');c.removeAttribute('style');o.querySelector('.ibox').appendChild(c);}
+  document.body.appendChild(o);document.body.classList.add('loading');
+  let done=false;
+  function lift(){if(done)return;done=true;o.classList.add('lift');document.body.classList.remove('loading');setTimeout(()=>o.remove(),1300);}
+  const t=setTimeout(lift,1950);
+  o.addEventListener('click',()=>{clearTimeout(t);lift();});
+  setTimeout(()=>{if(!done)lift();},4000); // failsafe
+})();
+
 /* ---------- i18n ---------- */
 const I18N = {
   en:{nav_platform:"Platform",nav_ai:"AI Demo",nav_who:"Who it's for",nav_contact:"Contact",nav_cta:"Book a demo",
@@ -719,7 +772,8 @@ function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L
   if(matchMedia('(pointer:fine)').matches){
     const dot=document.createElement('div');dot.className='cur';
     const ring=document.createElement('div');ring.className='cur-ring';
-    document.body.append(dot,ring);document.body.classList.add('has-cur');
+    document.body.append(dot,ring);
+    (function act(){if(document.getElementById('intro')){setTimeout(act,200);}else document.body.classList.add('has-cur');})();
     let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
     addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;},{passive:true});
     (function loop(){rx+=(mx-rx)*.2;ry+=(my-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();
@@ -797,6 +851,48 @@ function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L
     const r=sec.getBoundingClientRect();if(r.top<innerHeight*0.9&&r.bottom>0){
       ai=(ai+1)%AUTO.length;renderBoard(AUTO[ai]);
       document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.route===AUTO[ai]));}},3600);
+})();
+
+/* ---------- hero living network canvas ---------- */
+(function(){
+  const c=document.getElementById('heroCanvas'),hero=document.getElementById('top');
+  if(!c||!hero)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ctx=c.getContext('2d');let W=0,H=0,DPR=1,roads=[],buses=[],run=false,N=5;
+  function build(){
+    roads=[];for(let i=0;i<N;i++)roads.push({a:H*(0.14+0.72*i/(N-1)),amp:26+Math.random()*54,ph:Math.random()*6.28,spd:0.18+Math.random()*0.26,w:0.6+Math.random()*0.8});
+    buses=[];for(let i=0;i<9;i++)buses.push({r:i%N,t:Math.random(),v:0.00007+Math.random()*0.00008,o:i%2===0});
+  }
+  function size(){DPR=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);build();}
+  function yAt(r,x,tm){return r.a+Math.sin(x*0.0042+r.ph+tm*r.spd)*r.amp;}
+  function frame(ts){
+    if(!run)return;ctx.clearRect(0,0,W,H);const tm=ts*0.001;ctx.lineCap='round';
+    roads.forEach(r=>{ctx.beginPath();for(let x=-20;x<=W+20;x+=14){const y=yAt(r,x,tm);x===-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.strokeStyle='rgba(43,163,158,0.12)';ctx.lineWidth=r.w;ctx.stroke();});
+    buses.forEach(b=>{b.t+=b.v*16;if(b.t>1)b.t-=1;const r=roads[b.r],x=b.t*(W+40)-20,y=yAt(r,x,tm),col=b.o?'242,107,29':'140,214,207';
+      const g=ctx.createRadialGradient(x,y,0,x,y,11);g.addColorStop(0,'rgba('+col+',0.8)');g.addColorStop(1,'rgba('+col+',0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,11,0,6.2832);ctx.fill();
+      ctx.fillStyle='rgba('+col+',0.95)';ctx.beginPath();ctx.arc(x,y,1.5,0,6.2832);ctx.fill();});
+    requestAnimationFrame(frame);
+  }
+  size();addEventListener('resize',size);
+  if(RM){run=true;requestAnimationFrame(t=>{frame(t);run=false;});}
+  else new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(frame);}else if(!vis){run=false;}},{threshold:0}).observe(hero);
+})();
+
+/* ---------- Luzon map: moving buses + hub pulse ---------- */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const svg=document.getElementById('phmap');if(!svg||RM)return;
+  const NS='http://www.w3.org/2000/svg',paths=[...svg.querySelectorAll('.mroute')];if(!paths.length)return;
+  const pick=[paths[paths.length-1],paths[paths.length-2],paths[1]].filter(Boolean);
+  const buses=pick.map((p,i)=>{const el=document.createElementNS(NS,'circle');el.setAttribute('class','mbus');el.setAttribute('r','0.75');svg.appendChild(el);return{p,el,len:p.getTotalLength(),t:i*0.34,v:0.00016+i*0.00004};});
+  const centers=[];const hub=svg.querySelector('.mhub');if(hub)centers.push([+hub.getAttribute('cx'),+hub.getAttribute('cy')]);
+  svg.querySelectorAll('.mpin').forEach(g=>{const tx=g.querySelector('text'),ci=g.querySelector('circle');if(tx&&ci&&/Naga|Baguio/.test(tx.textContent))centers.push([+ci.getAttribute('cx'),+ci.getAttribute('cy')]);});
+  const rings=centers.map(([cx,cy],i)=>{const r=document.createElementNS(NS,'circle');r.setAttribute('class','mpulse');r.setAttribute('cx',cx);r.setAttribute('cy',cy);svg.insertBefore(r,svg.firstChild.nextSibling);return{el:r,ph:i*0.33};});
+  (function loop(ts){
+    buses.forEach(b=>{b.t+=b.v*16;if(b.t>1)b.t-=1;const pt=b.p.getPointAtLength(b.len*b.t);b.el.setAttribute('cx',pt.x);b.el.setAttribute('cy',pt.y);});
+    rings.forEach(r=>{let ph=((ts/2200)+r.ph)%1;r.el.setAttribute('r',(1.4+ph*4.2).toFixed(2));r.el.setAttribute('stroke-width',(0.55*(1-ph)).toFixed(3));r.el.style.opacity=(0.55*(1-ph)).toFixed(3);});
+    requestAnimationFrame(loop);
+  })(0);
 })();
 
 /* ---------- init ---------- */

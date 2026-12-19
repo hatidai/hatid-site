@@ -4,312 +4,299 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hatid — the AI booking platform for Philippine buses</title>
-<meta name="claude:search" content="Hatid is an editorial, award-style landing page for an AI-powered online booking platform for Philippine provincial buses. A living route line draws itself as you scroll, with the orange Route-h stop dot travelling the page. Expressive Fraunces serif display, warm paper and deep ink, one orange accent. Interactive bus destination signboard, a live AI booking demo, and a Tagalog/Bikol/English toggle. White-label booking, AI assistant, typhoon rebooking, e-invoices. Also known as the Hatid website or hatid.ai.">
+<meta name="claude:search" content="Hatid is a vintage travel-poster styled landing page for an AI-powered online booking platform for Philippine provincial buses. Hand-illustrated SVG poster of the Philippines — the sun, Mayon volcano, rice terraces and a bus on the winding road — in a warm screenprint palette with Anton and DM Serif Display poster type, over the Hatid teal and orange brand. Interactive split-flap departures signboard, a live AI booking demo, a living route map of Luzon, and a Tagalog/Bikol/English toggle. White-label booking, AI assistant, typhoon rebooking, e-invoices. Also known as the Hatid website or hatid.ai.">
 <meta name="description" content="Hatid gives every Philippine bus line its own online booking, powered by AI — an assistant in Filipino, Bikol and English, typhoon rebooking and e-invoices. Your brand, your passengers, your money.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B5D5B'/%3E%3Cpath d='M21 13V51M21 36C21 23 43 23 43 36V41' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='43' cy='51' r='5' fill='%23F26B1D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FBF7F0; --paper-2:#F1E8D9; --sand:#E7DAC2;
-    --ink:#0E1B1B; --ink-2:#13302D;
-    --teal:#0B5D5B; --teal-2:#14807D; --teal-3:#2BA39E; --teal-4:#8CD6CF;
-    --orange:#F26B1D; --orange-2:#ff8a44;
-    --muted:#5b6b66; --line:#d9cdb8;
+    --cream:#F3E7CE; --cream2:#EAD9B6; --paper:#F8F0DE; --sand:#E4D2AB;
+    --ink:#182826; --ink2:#1F3230;
+    --teal:#0B5D5B; --teal2:#2E8B84; --teal3:#6FB3AC; --teal4:#A8D4CD;
+    --orange:#F26B1D; --sunset:#E0531F; --gold:#E6A42B; --clay:#C65A3C; --red:#B3382A; --leaf:#4E8C6A;
+    --muted:#6a6049; --line:#d8c4a0;
     --maxw:1240px; --ease:cubic-bezier(.2,.7,.2,1);
-    --disp:'Fraunces',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
+    --disp:'Anton',Impact,sans-serif; --serif:'DM Serif Display',Georgia,serif; --sans:'Outfit',system-ui,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:hidden}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.5;overflow-x:hidden}
   ::selection{background:var(--orange);color:#fff}
   a{color:inherit;text-decoration:none}
   svg,img{display:block}
-  h1,h2,h3{line-height:1;letter-spacing:-.02em;font-weight:600}
   .disp{font-family:var(--disp)}
-  .it{font-style:italic}
+  .serif{font-family:var(--serif)}
 
-  /* grain */
-  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
-
-  /* ===== route line (signature) ===== */
-  #routeSvg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  #routePath{fill:none;stroke:var(--teal);stroke-width:2;opacity:.22;stroke-linecap:round}
-  #routeDraw{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(242,107,29,.5))}
-  #routeDot{fill:var(--orange);filter:drop-shadow(0 0 10px rgba(242,107,29,.8))}
-  #routeDot2{fill:#fff;opacity:.9}
+  /* paper grain + halftone */
+  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E")}
 
   /* ===== nav ===== */
   nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
-    padding:20px clamp(18px,4vw,46px);transition:.45s var(--ease);mix-blend-mode:normal}
-  nav.scrolled{padding:12px clamp(18px,4vw,46px);background:rgba(251,247,240,.82);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+    padding:18px clamp(18px,4vw,46px);transition:.45s var(--ease)}
+  nav.scrolled{padding:11px clamp(18px,4vw,46px);background:rgba(243,231,206,.9);backdrop-filter:blur(12px) saturate(1.2);border-bottom:2px solid var(--ink)}
   .brand{display:flex;align-items:center;gap:11px;z-index:2}
-  .brand .tile{width:38px;height:38px;border-radius:11px;flex:none}
+  .brand .tile{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:3px 3px 0 rgba(24,40,38,.18)}
   .brand .wm{height:19px;width:auto}
-  .navlinks{display:flex;align-items:center;gap:30px}
-  .navlinks a{font-size:14px;font-weight:500;color:var(--ink);opacity:.72;transition:.25s;position:relative}
+  .navlinks{display:flex;align-items:center;gap:28px}
+  .navlinks a{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);opacity:.72;transition:.25s;position:relative}
   .navlinks a:hover{opacity:1}
-  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--orange);transition:.3s var(--ease)}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--orange);transition:.3s var(--ease)}
   .navlinks a:hover::after{width:100%}
-  .navcta{display:flex;align-items:center;gap:14px}
-  .lang{display:flex;gap:1px;background:var(--sand);border-radius:999px;padding:3px}
-  .lang button{border:none;background:none;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.3px;padding:6px 11px;border-radius:999px;cursor:pointer;color:var(--ink);opacity:.6;transition:.2s}
-  .lang button.on{background:var(--ink);color:var(--paper);opacity:1}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;border-radius:999px;padding:13px 24px;cursor:pointer;border:none;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform}
-  .btn-primary{background:var(--orange);color:#fff}
-  .btn-primary:hover{background:var(--ink)}
-  .btn-ink{background:var(--ink);color:var(--paper)}
+  .navcta{display:flex;align-items:center;gap:13px}
+  .lang{display:flex;gap:1px;background:var(--cream2);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1.5px var(--line)}
+  .lang button{border:none;background:none;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.5px;padding:6px 11px;border-radius:999px;cursor:pointer;color:var(--ink);opacity:.55;transition:.2s}
+  .lang button.on{background:var(--ink);color:var(--cream);opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:.3px;border-radius:999px;padding:14px 26px;cursor:pointer;border:none;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+  .btn-primary:hover{background:var(--ink);box-shadow:4px 4px 0 var(--orange)}
+  .btn-ink{background:var(--ink);color:var(--cream);box-shadow:4px 4px 0 rgba(24,40,38,.2)}
   .btn-ink:hover{background:var(--teal)}
-  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
   .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
-  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+  .burger span{width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.3s}
 
   /* ===== layout ===== */
-  section{position:relative;z-index:2;padding:clamp(80px,12vw,160px) clamp(18px,5vw,46px)}
+  section{position:relative;z-index:2;padding:clamp(72px,11vw,150px) clamp(18px,5vw,46px)}
   .wrap{max-width:var(--maxw);margin:0 auto;width:100%}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal-2)}
-  .eyebrow::before{content:"";width:28px;height:1.5px;background:var(--orange)}
-  .lead{font-size:clamp(17px,1.7vw,21px);color:var(--muted);max-width:60ch;font-weight:400;line-height:1.6}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--clay)}
+  .kicker .kstar{color:var(--orange)}
+  .lead{font-size:clamp(17px,1.7vw,20px);color:var(--muted);max-width:60ch;font-weight:400;line-height:1.65}
+
+  /* perforated cut divider */
+  .perf{height:0;border:none;border-top:3px dashed var(--line);max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+  .perf.ink{border-top-color:rgba(255,255,255,.22)}
 
   /* reveal */
-  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .rv.in{opacity:1;transform:none}
   .rv[data-d="1"]{transition-delay:.09s}.rv[data-d="2"]{transition-delay:.18s}.rv[data-d="3"]{transition-delay:.27s}
   .rv[data-d="4"]{transition-delay:.36s}.rv[data-d="5"]{transition-delay:.45s}
-  /* clip reveal for headline lines */
   .clip{display:block;overflow:hidden}
-  .clip > span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+  .clip > span{display:block;transform:translateY(106%);transition:transform 1s var(--ease)}
   .clip.in > span{transform:none}
-  .clip.d1>span{transition-delay:.06s}.clip.d2>span{transition-delay:.14s}.clip.d3>span{transition-delay:.22s}
+  .clip.d1>span{transition-delay:.05s}.clip.d2>span{transition-delay:.13s}
 
   /* ===== HERO ===== */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:140px;padding-bottom:60px}
-  .hero .eyebrow{margin-bottom:26px}
-  .hero h1{font-family:var(--disp);font-weight:340;font-size:clamp(46px,8.4vw,116px);line-height:.96;letter-spacing:-.03em;max-width:15ch}
-  .hero h1 em{font-style:italic;font-weight:360;color:var(--orange)}
-  .hero h1 .u{position:relative;white-space:nowrap}
-  .hero-sub{margin-top:34px;font-size:clamp(17px,1.7vw,21px);color:var(--muted);max-width:52ch;line-height:1.6}
-  .hero-cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
-  .hero-foot{margin-top:60px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;font-weight:500}
-  .hero-foot .dot{width:7px;height:7px;border-radius:50%;background:var(--teal-3)}
-  .hero-foot b{color:var(--ink);font-weight:700}
+  .hero{min-height:100svh;display:flex;align-items:center;padding:120px clamp(18px,5vw,46px) 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+  .hero .kicker{margin-bottom:22px}
+  .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8.6vw,118px);line-height:.92;letter-spacing:.5px;text-transform:uppercase}
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--orange);letter-spacing:-.5px;font-size:1.04em;display:inline-block;transform:rotate(-2deg)}
+  .hero-sub{margin-top:28px;font-size:clamp(16px,1.6vw,20px);color:var(--muted);max-width:46ch;line-height:1.65}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-foot{margin-top:46px;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:13.5px;font-weight:600}
+  .hero-foot span{display:flex;align-items:center;gap:10px}
+  .hero-foot .tk{font-family:var(--disp);font-size:12px;letter-spacing:1px;color:var(--cream);background:var(--teal);padding:3px 9px;border-radius:4px}
 
-  /* marquee */
-  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2;background:var(--paper)}
-  .marquee .track{display:inline-flex;gap:38px;animation:scrollx 34s linear infinite;will-change:transform}
-  .marquee span{font-family:var(--disp);font-style:italic;font-size:clamp(20px,2.4vw,30px);color:var(--ink);opacity:.85}
-  .marquee span::after{content:"◆";font-style:normal;margin-left:38px;color:var(--orange);font-size:.5em;vertical-align:middle}
+  /* poster */
+  .hero-poster{position:relative}
+  .posterSvg{width:100%;max-width:440px;margin:0 auto;display:block;filter:drop-shadow(10px 16px 0 rgba(24,40,38,.14))}
+  #sunrays{transform-origin:300px 152px}
+  .cloud{opacity:.92}
+  @keyframes drift{to{transform:translateX(26px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* marquee banner */
+  .marquee{background:var(--ink);color:var(--cream);padding:14px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2;border-top:3px solid var(--orange);border-bottom:3px solid var(--orange)}
+  .marquee .track{display:inline-flex;gap:34px;animation:scrollx 32s linear infinite;will-change:transform}
+  .marquee span{font-family:var(--disp);font-size:clamp(17px,2.2vw,26px);letter-spacing:1px;text-transform:uppercase;opacity:.95}
+  .marquee span::after{content:"✦";margin-left:34px;color:var(--orange);font-size:.6em;vertical-align:middle}
   @keyframes scrollx{to{transform:translateX(-50%)}}
 
   /* ===== section headers ===== */
-  .shead{display:flex;flex-direction:column;gap:22px;max-width:760px}
-  .shead h2{font-family:var(--disp);font-weight:340;font-size:clamp(32px,4.8vw,60px);line-height:1.02;letter-spacing:-.025em}
+  .shead{display:flex;flex-direction:column;gap:20px;max-width:780px}
+  .shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,62px);line-height:1.04;letter-spacing:-.01em}
   .shead h2 em{font-style:italic;color:var(--orange)}
   .center{margin:0 auto;text-align:center;align-items:center}
-  .center .eyebrow::before{display:none}
 
-  /* ink sections */
-  .ink{background:var(--ink);color:var(--paper)}
-  .ink h2{color:var(--paper)}.ink .lead{color:#b9cac5}.ink .eyebrow{color:var(--teal-4)}
+  .ink{background:var(--ink);color:var(--cream)}
+  .ink h2{color:var(--cream)}.ink .lead{color:#cbbf9f}.ink .kicker{color:var(--gold)}
+  .tealbg{background:var(--teal);color:var(--cream)}
+  .tealbg h2{color:var(--cream)}.tealbg .lead{color:#d7e7e3}.tealbg .kicker{color:var(--gold)}
 
   /* ===== problem ===== */
-  .pains{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-  .pain{padding:34px 28px 34px 0;border-top:1px solid rgba(255,255,255,.16)}
-  .pain:not(:last-child){border-right:1px solid rgba(255,255,255,.16);padding-right:34px}
-  .pain:not(:first-child){padding-left:34px}
-  .pain .no{font-family:var(--disp);font-style:italic;font-size:30px;color:var(--orange);opacity:.9}
-  .pain h4{font-size:19px;font-weight:600;margin:16px 0 10px}
-  .pain p{font-size:14.5px;color:#aebfba;line-height:1.6}
+  .pains{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pain{padding:30px 26px;border:2px dashed rgba(255,255,255,.3);border-radius:14px;position:relative}
+  .pain .stamp{position:absolute;top:-14px;right:18px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--disp);font-size:18px;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+  .pain h4{font-size:19px;font-weight:700;margin:6px 0 10px}
+  .pain p{font-size:14.5px;color:#cbbf9f;line-height:1.6}
 
-  /* ===== features ===== */
-  .fgrid{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-  .ftile{background:var(--paper);padding:38px 30px;transition:background .4s var(--ease);position:relative}
-  .ftile:hover{background:var(--paper-2)}
-  .ftile .fn{font-family:var(--disp);font-style:italic;font-size:15px;color:var(--teal-2)}
-  .ftile .ic{font-size:30px;margin:14px 0 20px}
-  .ftile h3{font-size:20px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+  /* ===== features (travel stamps) ===== */
+  .fgrid{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .ftile{background:var(--paper);padding:30px 26px 28px;border:2px solid var(--ink);border-radius:10px;position:relative;overflow:hidden;
+    box-shadow:6px 6px 0 rgba(24,40,38,.12);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .ftile::before{content:"";position:absolute;inset:6px;border:1.5px dashed var(--line);border-radius:6px;pointer-events:none}
+  .ftile:nth-child(odd){transform:rotate(-.8deg)}
+  .ftile:nth-child(even){transform:rotate(.8deg)}
+  .ftile:hover{transform:rotate(0) translateY(-6px);box-shadow:10px 12px 0 rgba(242,107,29,.3)}
+  .ftile .fn{font-family:var(--disp);font-size:14px;color:var(--clay);letter-spacing:1px}
+  .ftile .ic{font-size:30px;margin:10px 0 16px}
+  .ftile h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:9px;letter-spacing:-.01em}
   .ftile p{font-size:14.5px;color:var(--muted);line-height:1.6}
-  .ftile .tag{margin-top:18px;display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--teal);text-transform:uppercase}
+  .ftile .tag{margin-top:16px;display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--teal);text-transform:uppercase;border:1.5px solid var(--teal);padding:4px 10px;border-radius:999px}
+  .ftile .pm{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1.5px dashed var(--clay);opacity:.5;display:grid;place-items:center;font-size:8px;font-weight:800;letter-spacing:.5px;color:var(--clay);text-align:center;transform:rotate(-12deg)}
+
+  /* ===== statement ===== */
+  .statement{text-align:center;overflow:hidden;position:relative;background:var(--gold);color:var(--ink)}
+  .statement .aurora{position:absolute;inset:-25% -12%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.4;
+    background:radial-gradient(42% 52% at 20% 38%,rgba(11,93,91,.6),transparent 70%),radial-gradient(40% 48% at 80% 62%,rgba(242,107,29,.6),transparent 70%);
+    animation:aur 17s ease-in-out infinite alternate}
+  @keyframes aur{to{transform:translate3d(6%,-5%,0) scale(1.16)}}
+  .statement .wrap{position:relative;z-index:1}
+  .statement h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,8.8vw,132px);line-height:.92;letter-spacing:1px;text-transform:uppercase;will-change:transform}
+  .statement h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--red);letter-spacing:-1px}
+  .statement .sub{color:var(--ink2);max-width:48ch;margin:26px auto 0;font-size:clamp(16px,1.6vw,19px);font-weight:500}
 
   /* ===== signboard ===== */
   .board-wrap{max-width:900px;margin:0 auto}
-  .board{background:var(--ink);border-radius:18px;padding:40px 30px;position:relative;overflow:hidden;box-shadow:0 40px 80px -40px rgba(14,27,27,.6)}
+  .board{background:var(--ink);border-radius:14px;padding:38px 28px;position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:0 40px 80px -40px rgba(24,40,38,.7)}
   .board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px);pointer-events:none}
-  .board .brow{display:flex;justify-content:space-between;align-items:center;color:var(--teal-4);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+  .board .brow{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;font-weight:700}
   .board .blink{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:blink 1.4s infinite}
   @keyframes blink{50%{opacity:.25}}
   .flaps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:72px;align-items:center}
-  .flap{width:46px;height:66px;background:linear-gradient(180deg,#1b3f3b,#0c2320);border-radius:7px;display:grid;place-items:center;
-    font-family:var(--disp);font-weight:600;font-size:40px;color:#fff;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
+  .flap{width:46px;height:66px;background:linear-gradient(180deg,#24403c,#13231f);border-radius:7px;display:grid;place-items:center;
+    font-family:var(--disp);font-weight:400;font-size:38px;color:#fff;position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
   .flap::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(0,0,0,.45)}
   .flap.arrow{color:var(--orange);background:transparent;box-shadow:none}
   .flap.sp{width:20px;background:transparent;box-shadow:none}
   .flap.flip{animation:flip .4s var(--ease)}
   @keyframes flip{0%{transform:rotateX(-85deg);opacity:.2}100%{transform:none;opacity:1}}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
-  .chip{font-weight:600;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:.25s}
-  .chip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-  .chip.sel{background:var(--ink);color:var(--paper);box-shadow:none}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+  .chip{font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px;cursor:pointer;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);transition:.25s}
+  .chip:hover{background:var(--cream2)}
+  .chip.sel{background:var(--ink);color:var(--cream);box-shadow:none}
   .sign-input{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-  .sign-input input{font-family:var(--sans);font-weight:500;font-size:15px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--line);outline:none;min-width:240px;background:var(--paper)}
+  .sign-input input{font-family:var(--sans);font-weight:500;font-size:15px;padding:13px 18px;border-radius:999px;border:2px solid var(--ink);outline:none;min-width:240px;background:var(--paper)}
   .sign-input input:focus{border-color:var(--orange)}
 
   /* ===== AI demo ===== */
   .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
-  .phone{max-width:360px;width:100%;margin:0 auto;background:#0b1a18;border-radius:38px;padding:13px;border:7px solid #0b1a18;box-shadow:0 50px 90px -40px rgba(14,27,27,.7)}
+  .phone{max-width:360px;width:100%;margin:0 auto;background:#0d1a18;border-radius:38px;padding:13px;border:7px solid #0d1a18;box-shadow:0 50px 90px -40px rgba(24,40,38,.7)}
   .phone-top{display:flex;align-items:center;gap:10px;padding:8px 10px 13px}
   .phone-top .ava{width:30px;height:30px;border-radius:9px}
   .phone-top b{color:#fff;font-size:14px}
-  .phone-top .st{margin-left:auto;font-size:10.5px;color:var(--teal-4);font-weight:600}
+  .phone-top .st{margin-left:auto;font-size:10.5px;color:var(--teal4);font-weight:600}
   .screen{background:var(--paper);border-radius:24px;padding:15px;min-height:400px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
   .msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.45;animation:pop .35s var(--ease)}
   @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .msg.ai{background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 3px 14px -8px rgba(0,0,0,.3)}
   .msg.me{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .msg.sys{align-self:center;background:var(--sand);color:var(--ink-2);font-weight:600;font-size:12px;border-radius:999px;padding:6px 15px}
+  .msg.sys{align-self:center;background:var(--sand);color:var(--ink2);font-weight:700;font-size:12px;border-radius:999px;padding:6px 15px}
   .opts{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;margin-top:2px}
-  .opt{font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal-3);cursor:pointer;transition:.2s}
+  .opt{font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal3);cursor:pointer;transition:.2s}
   .opt:hover{background:var(--teal);color:#fff}
   .seatmap{align-self:stretch;background:#fff;border-radius:14px;padding:13px;box-shadow:0 3px 14px -8px rgba(0,0,0,.3)}
   .seatmap .sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-  .seat{aspect-ratio:1;border-radius:8px;background:var(--teal-4);cursor:pointer;display:grid;place-items:center;font-size:10px;font-weight:700;color:#07403c;transition:.15s}
+  .seat{aspect-ratio:1;border-radius:8px;background:var(--teal4);cursor:pointer;display:grid;place-items:center;font-size:10px;font-weight:700;color:#07403c;transition:.15s}
   .seat.aisle{background:transparent;cursor:default}
   .seat.taken{background:var(--sand);color:#b3a992;cursor:not-allowed}
   .seat:not(.taken):not(.aisle):hover{background:var(--orange);color:#fff;transform:scale(1.08)}
   .typing{display:flex;gap:4px;align-self:flex-start;background:#fff;padding:12px 14px;border-radius:16px;border-bottom-left-radius:4px;box-shadow:0 3px 14px -8px rgba(0,0,0,.3)}
-  .typing span{width:7px;height:7px;border-radius:50%;background:var(--teal-3);animation:td 1s infinite}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--teal3);animation:td 1s infinite}
   .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
   @keyframes td{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 
   /* ===== stats ===== */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border-radius:20px;overflow:hidden}
-  .stat{background:var(--ink);padding:34px 24px}
-  .stat .n{font-family:var(--disp);font-weight:360;font-size:clamp(36px,5vw,58px);line-height:1;color:#fff}
-  .stat .n em{font-style:italic;color:var(--orange)}
-  .stat .l{margin-top:10px;font-size:13.5px;color:#aebfba;line-height:1.5}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .stat{text-align:center}
+  .stat .n{font-family:var(--disp);font-weight:400;font-size:clamp(44px,6vw,74px);line-height:.9;color:var(--gold)}
+  .stat .n em{font-style:normal;color:var(--orange)}
+  .stat .l{margin-top:12px;font-size:13px;color:#cbbf9f;line-height:1.5;max-width:22ch;margin-inline:auto}
 
-  /* ===== audiences ===== */
-  .acards{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .acard{border-radius:20px;padding:34px 28px;background:var(--paper-2);border:1px solid var(--line);transition:.35s var(--ease)}
-  .acard:hover{transform:translateY(-6px);background:#fff;box-shadow:0 30px 60px -36px rgba(14,27,27,.4)}
-  .acard .em{font-family:var(--disp);font-style:italic;font-size:17px;color:var(--teal-2)}
-  .acard h3{font-family:var(--disp);font-weight:400;font-size:26px;margin:12px 0 18px;letter-spacing:-.01em}
+  /* ===== map ===== */
+  #phmap{width:100%;max-width:860px;margin:46px auto 0;display:block;overflow:visible}
+  .mroute{fill:none;stroke:var(--gold);stroke-width:.35;opacity:.42;stroke-linecap:round;stroke-dasharray:1.4 1.4;transition:stroke .3s,opacity .3s,stroke-width .3s}
+  .mroute.hot{stroke:var(--orange);opacity:1;stroke-width:.7;stroke-dasharray:none;filter:drop-shadow(0 0 1.5px rgba(242,107,29,.7))}
+  .mdotc{fill:var(--cream);transition:.25s}
+  .mpin:hover .mdotc,.mpin.on .mdotc{fill:var(--orange)}
+  .mlbl{font-family:var(--sans);font-size:2.4px;font-weight:700;fill:#efe3c6;opacity:.72;transition:.25s}
+  .mpin:hover .mlbl,.mpin.on .mlbl{opacity:1;fill:#fff}
+  .mhub{fill:var(--orange)}
+  .mtravel{fill:var(--orange);filter:drop-shadow(0 0 3px rgba(242,107,29,.9))}
+  .mpulse{fill:none;stroke:var(--orange);opacity:0}
+  .mbus{fill:var(--orange);filter:drop-shadow(0 0 2.5px rgba(242,107,29,.95))}
+
+  /* ===== audiences (luggage tags) ===== */
+  .acards{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .acard{border-radius:14px;padding:32px 26px 28px;background:var(--paper);border:2px solid var(--ink);position:relative;transition:.35s var(--ease);box-shadow:5px 5px 0 rgba(24,40,38,.1)}
+  .acard::after{content:"";position:absolute;top:18px;left:24px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+  .acard:hover{transform:translateY(-6px);box-shadow:9px 11px 0 rgba(11,93,91,.25)}
+  .acard .em{font-family:var(--disp);font-size:14px;color:var(--clay);padding-left:30px;letter-spacing:1px}
+  .acard h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:10px 0 18px;letter-spacing:-.01em}
   .acard ul{list-style:none;display:flex;flex-direction:column;gap:11px}
   .acard li{font-size:14.5px;color:var(--ink);padding-left:22px;position:relative;line-height:1.45}
-  .acard li::before{content:"→";position:absolute;left:0;color:var(--orange);font-weight:700}
+  .acard li::before{content:"➔";position:absolute;left:0;color:var(--orange);font-weight:700}
 
   /* ===== CTA ===== */
   .cta{text-align:center}
-  .cta h2{font-family:var(--disp);font-weight:340;font-size:clamp(38px,6.5vw,88px);line-height:1;letter-spacing:-.03em}
-  .cta h2 em{font-style:italic;color:var(--orange)}
-  .cta .lead{margin:26px auto 0}
-  .cta .hero-cta{justify-content:center;margin-top:38px}
+  .cta h2{font-family:var(--disp);font-weight:400;font-size:clamp(44px,7.5vw,104px);line-height:.9;letter-spacing:1px;text-transform:uppercase}
+  .cta h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--orange);letter-spacing:-1px}
+  .cta .lead{margin:24px auto 0}
+  .cta .hero-cta{justify-content:center;margin-top:36px}
 
   /* ===== footer ===== */
-  footer{background:var(--ink);color:#b9cac5;padding:70px clamp(18px,5vw,46px) 40px;position:relative;z-index:2}
+  footer{background:var(--ink);color:#cbbf9f;padding:66px clamp(18px,5vw,46px) 38px;position:relative;z-index:2;border-top:3px solid var(--orange)}
   .fcols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:40px;max-width:var(--maxw);margin:0 auto}
-  .fcols .lead{color:#8ba39d;font-size:14.5px;margin-top:16px;max-width:34ch}
-  .fcol h5{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--teal-4);margin-bottom:16px;font-weight:700}
-  .fcol a{display:block;font-size:14.5px;margin-bottom:11px;color:#b9cac5;transition:.2s}
+  .fcols .lead{color:#a89b7c;font-size:14.5px;margin-top:16px;max-width:34ch}
+  .fcol h5{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--gold);margin-bottom:16px;font-weight:800}
+  .fcol a{display:block;font-size:14.5px;margin-bottom:11px;color:#cbbf9f;transition:.2s}
   .fcol a:hover{color:#fff}
-  .fbar{max-width:var(--maxw);margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8ba39d}
+  .fbar{max-width:var(--maxw);margin:46px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#a89b7c}
 
-  /* ===== wow: custom cursor ===== */
+  /* ===== intro curtain ===== */
+  #intro{position:fixed;inset:0;z-index:4000;background:var(--cream);display:grid;place-items:center;overflow:hidden;
+    transition:clip-path 1.05s var(--ease),opacity .55s .5s}
+  #intro.lift{clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
+  #intro .isun{position:absolute;top:50%;left:50%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;
+    background:radial-gradient(circle,var(--gold) 0 46%,transparent 47%);opacity:.0;transform:scale(.6);animation:isun 1.2s var(--ease) .1s forwards}
+  @keyframes isun{to{opacity:.9;transform:scale(1)}}
+  #intro .irays{position:absolute;top:50%;left:50%;width:620px;height:620px;margin:-310px 0 0 -310px;opacity:0;animation:irays 1.4s var(--ease) .2s forwards,spin 50s linear infinite}
+  @keyframes irays{to{opacity:.5}}
+  #intro .ibox{text-align:center;position:relative;z-index:2}
+  #intro .iwm{height:30px;width:auto;margin:0 auto;opacity:0;transform:translateY(14px);animation:iwm .8s var(--ease) .9s forwards}
+  @keyframes iwm{to{opacity:1;transform:none}}
+  #intro .itag{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--clay);margin-top:12px;opacity:0;animation:iwm .8s var(--ease) 1.15s forwards}
+  #intro .ibar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);animation:ibar 1.8s var(--ease) forwards}
+  @keyframes ibar{to{width:100%}}
+  #intro .iskip{position:absolute;right:22px;bottom:16px;color:var(--muted);font-size:10.5px;letter-spacing:2px;text-transform:uppercase}
+  body.loading{overflow:hidden}
+
+  /* ===== custom cursor ===== */
   @media (pointer:fine){
     body.has-cur, body.has-cur *{cursor:none!important}
     .cur,.cur-ring{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;border-radius:50%;will-change:transform}
     .cur{width:7px;height:7px;background:var(--orange);margin:-3.5px 0 0 -3.5px}
-    .cur-ring{width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid var(--teal-3);opacity:.6;transition:width .25s var(--ease),height .25s var(--ease),opacity .25s,border-color .25s}
-    body.cur-hot .cur-ring{width:54px;height:54px;opacity:1;border-color:var(--orange)}
+    .cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--teal2);opacity:.6;transition:width .25s var(--ease),height .25s var(--ease),opacity .25s,border-color .25s}
+    body.cur-hot .cur-ring{width:56px;height:56px;opacity:1;border-color:var(--orange)}
   }
-  /* ===== wow: marquee skew ===== */
-  .marquee{transform:skewX(var(--sk,0deg));transition:transform .5s var(--ease)}
-  /* ===== wow: statement band ===== */
-  .statement{text-align:center;overflow:hidden;background:var(--paper)}
-  .statement h2{font-family:var(--disp);font-weight:300;font-size:clamp(38px,8.5vw,128px);line-height:.98;letter-spacing:-.035em;will-change:transform}
-  .statement h2 em{font-style:italic;color:var(--orange)}
-  .statement .sub{color:var(--muted);max-width:48ch;margin:28px auto 0;font-size:clamp(16px,1.6vw,19px)}
-  /* ===== wow: Luzon route map ===== */
-  #phmap{width:100%;max-width:860px;margin:50px auto 0;display:block;overflow:visible}
-  .mroute{fill:none;stroke:var(--teal-4);stroke-width:.35;opacity:.32;stroke-linecap:round;transition:stroke .3s,opacity .3s,stroke-width .3s}
-  .mroute.hot{stroke:var(--orange);opacity:1;stroke-width:.7;filter:drop-shadow(0 0 1.5px rgba(242,107,29,.7))}
-  .mdotc{fill:var(--teal-4);transition:.25s}
-  .mpin:hover .mdotc,.mpin.on .mdotc{fill:var(--orange)}
-  .mlbl{font-family:var(--sans);font-size:2.4px;font-weight:600;fill:#cfe0dc;opacity:.68;transition:.25s}
-  .mpin:hover .mlbl,.mpin.on .mlbl{opacity:1;fill:#fff}
-  .mhub{fill:var(--orange)}
-  .mtravel{fill:var(--orange);filter:drop-shadow(0 0 3px rgba(242,107,29,.9))}
-  /* ===== wow: feature tilt + spotlight ===== */
-  .fgrid{perspective:1400px}
-  .ftile{overflow:hidden;transform-style:preserve-3d}
-  .ftile .glow{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(242,107,29,.12),transparent 62%)}
-  .ftile:hover .glow{opacity:1}
-
-  /* ===== wow²: intro curtain ===== */
-  #intro{position:fixed;inset:0;z-index:4000;background:var(--ink);display:grid;place-items:center;overflow:hidden;
-    transition:clip-path 1.05s var(--ease),opacity .55s .5s}
-  #intro.lift{clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
-  #intro .ibox{text-align:center}
-  #intro .imark{width:96px;height:96px;margin:0 auto}
-  #intro .iroad{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:140;stroke-dashoffset:140;animation:idraw 1s var(--ease) .12s forwards}
-  #intro .idot{fill:var(--orange);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);animation:idot .5s cubic-bezier(.3,1.5,.5,1) .92s forwards}
-  @keyframes idraw{to{stroke-dashoffset:0}}
-  @keyframes idot{to{opacity:1;transform:scale(1)}}
-  #intro .iwm{height:24px;width:auto;margin:24px auto 0;opacity:0;transform:translateY(12px);animation:iwm .7s var(--ease) 1.08s forwards}
-  @keyframes iwm{to{opacity:1;transform:none}}
-  #intro .ibar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orange);animation:ibar 1.75s var(--ease) forwards}
-  @keyframes ibar{to{width:100%}}
-  #intro .iskip{position:absolute;right:22px;bottom:16px;color:#6f8782;font-size:10.5px;letter-spacing:2px;text-transform:uppercase}
-  body.loading{overflow:hidden}
-
-  /* ===== wow²: hero living canvas ===== */
-  .hero{position:relative;z-index:2}
-  #heroCanvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
-  .hero .wrap{position:relative;z-index:1}
-
-  /* ===== wow²: statement aurora ===== */
-  .statement{position:relative}
-  .statement .aurora{position:absolute;inset:-25% -12%;z-index:0;pointer-events:none;filter:blur(64px);opacity:.55;
-    background:radial-gradient(42% 52% at 20% 38%,rgba(43,163,158,.55),transparent 70%),radial-gradient(40% 48% at 80% 62%,rgba(242,107,29,.45),transparent 70%);
-    animation:aur 17s ease-in-out infinite alternate}
-  @keyframes aur{to{transform:translate3d(6%,-5%,0) scale(1.16)}}
-  .statement .wrap{position:relative;z-index:1}
-
-  /* ===== wow²: map buses & pulses ===== */
-  .mpulse{fill:none;stroke:var(--orange);opacity:0}
-  .mbus{fill:var(--orange);filter:drop-shadow(0 0 2.5px rgba(242,107,29,.95))}
 
   @media(max-width:900px){
     .navlinks{display:none}.burger{display:flex}.navcta .btn-ink{display:none}
-    .pains,.fgrid,.stats,.acards,.demo-grid,.fcols{grid-template-columns:1fr}
-    .pain{border-right:none!important;padding:28px 0!important}
-    .fgrid{border-radius:18px}
-    nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:18px;padding:24px;background:var(--paper);border-bottom:1px solid var(--line)}
+    .hero-grid,.pains,.fgrid,.stats,.acards,.demo-grid,.fcols{grid-template-columns:1fr}
+    .hero-poster{order:-1;max-width:380px;margin:0 auto}
+    .hero{padding-top:104px;text-align:left}
+    .stats{gap:34px}
+    nav.open .navlinks{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:18px;padding:24px;background:var(--cream);border-bottom:2px solid var(--ink)}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
     .rv,.clip>span{opacity:1!important;transform:none!important}
+    .ftile:nth-child(odd),.ftile:nth-child(even){transform:none}
   }
 </style>
 </head>
 <body>
 
-<svg id="routeSvg" preserveAspectRatio="none" aria-hidden="true">
-  <path id="routePath"></path>
-  <path id="routeDraw"></path>
-  <circle id="routeDot" r="7"></circle>
-  <circle id="routeDot2" r="3"></circle>
-</svg>
-
 <!-- NAV -->
 <nav id="nav">
   <a class="brand" href="#top" aria-label="Hatid home">
     <svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path d="M21 13V51M21 36C21 23 43 23 43 36V41" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="43" cy="51" r="5" fill="#F26B1D"/></svg>
-    <svg class="wm" viewBox="0 0 129 42" aria-label="hatid"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#0E1B1B"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#14807D"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
+    <svg class="wm" viewBox="0 0 129 42" aria-label="hatid"><path transform="translate(0,40.5)" d="M20.66115702479339 0.0V-15.261707988980717Q20.66115702479339 -17.355371900826448 19.366391184573004 -18.650137741046834Q18.07162534435262 -19.94490358126722 16.088154269972453 -19.94490358126722Q14.710743801652892 -19.94490358126722 13.663911845730027 -19.366391184573004Q12.617079889807163 -18.78787878787879 12.011019283746556 -17.713498622589533Q11.40495867768595 -16.639118457300277 11.40495867768595 -15.261707988980717L8.154269972451791 -16.859504132231404Q8.154269972451791 -20.0 9.476584022038569 -22.36914600550964Q10.798898071625345 -24.738292011019283 13.168044077134986 -26.03305785123967Q15.537190082644628 -27.327823691460054 18.62258953168044 -27.327823691460054Q21.763085399449036 -27.327823691460054 24.132231404958677 -26.03305785123967Q26.50137741046832 -24.738292011019283 27.796143250688708 -22.451790633608816Q29.090909090909093 -20.16528925619835 29.090909090909093 -17.134986225895318V0.0ZM2.975206611570248 0.0V-40.0H11.40495867768595V0.0ZM68.87052341597797 0.0V-37.85123966942149H77.30027548209367V0.0ZM62.80991735537191 -19.614325068870524V-26.776859504132233H83.36088154269973V-19.614325068870524ZM110.63360881542701 0.5509641873278237Q106.83195592286503 0.5509641873278237 103.88429752066116 -1.2672176308539944Q100.93663911845731 -3.0853994490358128 99.25619834710744 -6.225895316804408Q97.57575757575759 -9.366391184573002 97.57575757575759 -13.388429752066116Q97.57575757575759 -17.41046831955923 99.25619834710744 -20.550964187327825Q100.93663911845731 -23.69146005509642 103.88429752066116 -25.509641873278238Q106.83195592286503 -27.327823691460054 110.63360881542701 -27.327823691460054Q113.38842975206613 -27.327823691460054 115.61983471074382 -26.280991735537192Q117.8512396694215 -25.234159779614327 119.31129476584024 -23.388429752066116Q120.77134986225897 -21.542699724517906 120.93663911845732 -19.173553719008265V-7.878787878787879Q120.77134986225897 -5.5096418732782375 119.33884297520663 -3.6088154269972454Q117.90633608815429 -1.7079889807162534 115.6473829201102 -0.5785123966942148Q113.38842975206613 0.5509641873278237 110.63360881542701 0.5509641873278237ZM112.12121212121214 -7.0523415977961434Q113.93939393939395 -7.0523415977961434 115.26170798898073 -7.851239669421488Q116.58402203856751 -8.650137741046832 117.35537190082647 -10.082644628099175Q118.12672176308541 -11.515151515151516 118.12672176308541 -13.388429752066116Q118.12672176308541 -15.261707988980717 117.38292011019286 -16.666666666666668Q116.63911845730028 -18.07162534435262 115.28925619834712 -18.898071625344354Q113.93939393939395 -19.72451790633609 112.17630853994491 -19.72451790633609Q110.41322314049589 -19.72451790633609 109.0633608815427 -18.898071625344354Q107.71349862258954 -18.07162534435262 106.9146005509642 -16.639118457300277Q106.11570247933886 -15.206611570247935 106.11570247933886 -13.388429752066116Q106.11570247933886 -11.570247933884298 106.88705234159781 -10.137741046831955Q107.65840220385677 -8.705234159779614 109.03581267217632 -7.878787878787879Q110.41322314049589 -7.0523415977961434 112.12121212121214 -7.0523415977961434ZM126.06060606060608 0.0H117.79614325068871V-7.217630853994491L119.0633608815427 -13.71900826446281L117.63085399449037 -20.22038567493113V-40.0H126.06060606060608Z" fill="#182826"/><path transform="translate(0,40.5)" d="M44.57300275482094 0.5509641873278237Q40.88154269972452 0.5509641873278237 37.988980716253444 -1.2672176308539944Q35.09641873278237 -3.0853994490358128 33.4159779614325 -6.225895316804408Q31.735537190082646 -9.366391184573002 31.735537190082646 -13.388429752066116Q31.735537190082646 -17.41046831955923 33.4159779614325 -20.550964187327825Q35.09641873278237 -23.69146005509642 37.988980716253444 -25.509641873278238Q40.88154269972452 -27.327823691460054 44.57300275482094 -27.327823691460054Q47.27272727272727 -27.327823691460054 49.44903581267218 -26.280991735537192Q51.62534435261708 -25.234159779614327 53.00275482093664 -23.388429752066116Q54.3801652892562 -21.542699724517906 54.54545454545455 -19.173553719008265V-7.603305785123967Q54.3801652892562 -5.234159779614325 53.03030303030303 -3.3884297520661155Q51.680440771349865 -1.5426997245179064 49.476584022038566 -0.49586776859504134Q47.27272727272727 0.5509641873278237 44.57300275482094 0.5509641873278237ZM46.28099173553719 -7.0523415977961434Q48.98071625344353 -7.0523415977961434 50.633608815427 -8.84297520661157Q52.286501377410474 -10.633608815426998 52.286501377410474 -13.388429752066116Q52.286501377410474 -15.261707988980717 51.54269972451791 -16.694214876033058Q50.798898071625345 -18.1267217630854 49.44903581267218 -18.925619834710744Q48.09917355371901 -19.72451790633609 46.33608815426997 -19.72451790633609Q44.57300275482094 -19.72451790633609 43.22314049586777 -18.925619834710744Q41.8732782369146 -18.1267217630854 41.074380165289256 -16.694214876033058Q40.27548209366391 -15.261707988980717 40.27548209366391 -13.388429752066116Q40.27548209366391 -11.570247933884298 41.04683195592287 -10.137741046831955Q41.81818181818182 -8.705234159779614 43.19559228650138 -7.878787878787879Q44.57300275482094 -7.0523415977961434 46.28099173553719 -7.0523415977961434ZM51.955922865013775 0.0V-7.217630853994491L53.22314049586777 -13.71900826446281L51.955922865013775 -20.22038567493113V-26.776859504132233H60.22038567493114V0.0ZM85.9504132231405 0.0V-26.776859504132233H94.38016528925621V0.0Z" fill="#2E8B84"/><path transform="translate(0,40.5)" d="M90.19283746556475 -30.46831955922865Q88.20936639118459 -30.46831955922865 86.9146005509642 -31.81818181818182Q85.61983471074382 -33.16804407713499 85.61983471074382 -35.09641873278237Q85.61983471074382 -37.07988980716254 86.9146005509642 -38.40220385674931Q88.20936639118459 -39.72451790633609 90.19283746556475 -39.72451790633609Q92.17630853994491 -39.72451790633609 93.44352617079892 -38.40220385674931Q94.71074380165291 -37.07988980716254 94.71074380165291 -35.09641873278237Q94.71074380165291 -33.16804407713499 93.44352617079892 -31.81818181818182Q92.17630853994491 -30.46831955922865 90.19283746556475 -30.46831955922865Z" fill="#F26B1D"/></svg>
   </a>
   <div class="navlinks">
     <a href="#platform" data-i18n="nav_platform">Platform</a>
@@ -328,22 +315,59 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <canvas id="heroCanvas" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <span class="eyebrow rv" data-i18n="hero_kicker">AI booking for Philippine buses</span>
-    <h1>
-      <span class="clip d1"><span data-i18n="hero_t1">Put the whole</span></span>
-      <span class="clip d2"><span><em data-i18n="hero_t2">journey</em> <span data-i18n="hero_t3">online.</span></span></span>
-    </h1>
-    <p class="hero-sub rv" data-d="2" data-i18n="hero_sub">Every bus line gets its own online booking — with an AI assistant that speaks Filipino, Bikol and English. Your brand. Your passengers. Your money.</p>
-    <div class="hero-cta rv" data-d="3">
-      <a href="#contact" class="btn btn-primary mag" data-i18n="hero_cta1">Book a demo →</a>
-      <a href="#ai" class="btn btn-ghost mag" data-i18n="hero_cta2">Try the AI</a>
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <span class="kicker rv"><span class="kstar">✦</span> <span data-i18n="hero_kicker">AI booking for Philippine buses</span></span>
+      <h1>
+        <span class="clip d1 in"><span data-i18n="hero_t1">Put the whole</span></span>
+        <span class="clip d2 in"><span><em data-i18n="hero_t2">journey</em> <span data-i18n="hero_t3">online.</span></span></span>
+      </h1>
+      <p class="hero-sub rv" data-d="2" data-i18n="hero_sub">Every bus line gets its own online booking — with an AI assistant that speaks Filipino, Bikol and English. Your brand. Your passengers. Your money.</p>
+      <div class="hero-cta rv" data-d="3">
+        <a href="#contact" class="btn btn-primary mag" data-i18n="hero_cta1">Book a demo →</a>
+        <a href="#ai" class="btn btn-ghost mag" data-i18n="hero_cta2">Try the AI</a>
+      </div>
+      <div class="hero-foot rv" data-d="4">
+        <span><span class="tk">LIVE</span> <b data-i18n="hf1">Live with operators across Luzon</b></span>
+        <span data-i18n="hf2">AI assistant · 3 languages · typhoon rebooking · e-invoices</span>
+      </div>
     </div>
-    <div class="hero-foot rv" data-d="4">
-      <span><span class="dot" style="display:inline-block"></span> <b data-i18n="hf1">Live with operators across Luzon</b></span>
-      <span data-i18n="hf2">AI assistant · 3 languages</span>
-      <span data-i18n="hf3">Typhoon rebooking · e-invoices</span>
+    <div class="hero-poster rv" data-d="1">
+      <svg class="posterSvg" viewBox="0 0 420 560" role="img" aria-label="Vintage travel poster of the Philippines with the sun, Mayon volcano, rice terraces and a bus on the road">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CFE7E0"/><stop offset=".5" stop-color="#E7D4AE"/><stop offset="1" stop-color="#F3E7CE"/>
+          </linearGradient>
+          <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#182826"/></pattern>
+          <clipPath id="pc"><rect x="0" y="0" width="420" height="560" rx="6"/></clipPath>
+        </defs>
+        <g clip-path="url(#pc)">
+          <rect width="420" height="560" fill="url(#sky)"/>
+          <g id="sunrays"></g>
+          <circle cx="300" cy="152" r="52" fill="#E6A42B"/>
+          <circle cx="300" cy="152" r="52" fill="none" stroke="#C98A1E" stroke-width="2.5"/>
+          <g class="cloud" style="animation:drift 11s ease-in-out infinite alternate" fill="#F7EFDD"><ellipse cx="96" cy="112" rx="34" ry="13"/><ellipse cx="122" cy="104" rx="22" ry="12"/></g>
+          <g class="cloud" style="animation:drift 14s ease-in-out infinite alternate-reverse" fill="#F7EFDD" opacity=".8"><ellipse cx="350" cy="78" rx="26" ry="10"/><ellipse cx="330" cy="84" rx="18" ry="9"/></g>
+          <path d="M0 302 L66 256 L132 300 L206 244 L286 300 L352 262 L420 300 L420 560 L0 560Z" fill="#C65A3C"/>
+          <path d="M150 342 L206 214 L262 342 Z" fill="#0B5D5B"/>
+          <path d="M206 214 L262 342 L224 342 Z" fill="#0A524F"/>
+          <ellipse cx="206" cy="220" rx="8" ry="3" fill="#F7EFDD" opacity=".55"/>
+          <path d="M0 332 Q84 294 166 326 Q246 356 326 322 Q384 298 420 326 L420 560 L0 560Z" fill="#2E8B84"/>
+          <path d="M0 372 Q210 348 420 376 L420 408 Q210 388 0 404Z" fill="#4E8C6A"/>
+          <path d="M0 404 Q210 384 420 406 L420 440 Q210 424 0 438Z" fill="#6FB3AC"/>
+          <path d="M0 436 Q210 418 420 436 L420 474 Q210 460 0 472Z" fill="#8FBF6E"/>
+          <path d="M0 470 Q210 456 420 470 L420 560 L0 560Z" fill="#3F7A54"/>
+          <path d="M150 560 C182 502 252 486 236 424 C226 384 206 368 228 332 L256 332 C240 374 258 390 274 432 C298 496 250 520 240 560Z" fill="#F3E7CE"/>
+          <path id="busPath" d="M205 556 C224 500 250 480 236 424 C227 386 208 370 242 332" fill="none" stroke="none"/>
+          <path d="M205 556 C224 500 250 480 236 424 C227 386 208 370 242 332" fill="none" stroke="#C98A1E" stroke-width="3" stroke-dasharray="7 10" stroke-linecap="round"/>
+          <g id="heroBus"></g>
+          <g fill="#13231f"><path d="M2 560 C40 500 36 452 8 420 C44 440 58 492 44 560Z"/><path d="M8 470 C-6 452 -4 430 10 420 C8 440 20 456 8 470Z"/><path d="M44 452 C58 436 58 414 44 408 C46 428 36 440 44 452Z"/></g>
+          <g><path d="M44 486 L376 486 L368 514 L52 514Z" fill="#13231f"/><text x="210" y="505" text-anchor="middle" font-family="DM Serif Display, serif" font-size="17" fill="#F3E7CE" letter-spacing="2">HATID EXPRESS</text><circle cx="63" cy="500" r="3" fill="#E6A42B"/><circle cx="357" cy="500" r="3" fill="#E6A42B"/></g>
+          <rect width="420" height="560" fill="url(#dots)" opacity=".09" style="mix-blend-mode:multiply"/>
+        </g>
+        <rect x="8" y="8" width="404" height="544" rx="4" fill="none" stroke="#13231f" stroke-width="3"/>
+        <rect x="15" y="15" width="390" height="530" rx="2" fill="none" stroke="#13231f" stroke-width="1" opacity=".45"/>
+      </svg>
     </div>
   </div>
 </header>
@@ -359,13 +383,13 @@
 <section class="ink" id="platform">
   <div class="wrap">
     <div class="shead">
-      <span class="eyebrow rv" data-i18n="prob_eyebrow">The old way</span>
+      <span class="kicker rv"><span class="kstar">✦</span> <span data-i18n="prob_eyebrow">The old way</span></span>
       <h2 class="rv" data-d="1" data-i18n="prob_title">Buses move millions. The booking hasn't caught up.</h2>
     </div>
     <div class="pains">
-      <div class="pain rv"><div class="no">01</div><h4 data-i18n="pain1_t">Sold by screenshot</h4><p data-i18n="pain1_p">Messenger threads and GCash receipts, reconciled by hand. Double-booked seats, lost sales.</p></div>
-      <div class="pain rv" data-d="1"><div class="no">02</div><h4 data-i18n="pain2_t">A bagyo means chaos</h4><p data-i18n="pain2_p">A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.</p></div>
-      <div class="pain rv" data-d="2"><div class="no">03</div><h4 data-i18n="pain3_t">Platforms take your passenger</h4><p data-i18n="pain3_p">List on a marketplace and it owns your customer, your data — all under someone else's name.</p></div>
+      <div class="pain rv"><div class="stamp">01</div><h4 data-i18n="pain1_t">Sold by screenshot</h4><p data-i18n="pain1_p">Messenger threads and GCash receipts, reconciled by hand. Double-booked seats, lost sales.</p></div>
+      <div class="pain rv" data-d="1"><div class="stamp">02</div><h4 data-i18n="pain2_t">A bagyo means chaos</h4><p data-i18n="pain2_p">A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.</p></div>
+      <div class="pain rv" data-d="2"><div class="stamp">03</div><h4 data-i18n="pain3_t">Platforms take your passenger</h4><p data-i18n="pain3_p">List on a marketplace and it owns your customer, your data — all under someone else's name.</p></div>
     </div>
   </div>
 </section>
@@ -374,17 +398,17 @@
 <section>
   <div class="wrap">
     <div class="shead">
-      <span class="eyebrow rv" data-i18n="plat_eyebrow">The platform</span>
+      <span class="kicker rv"><span class="kstar">✦</span> <span data-i18n="plat_eyebrow">The platform</span></span>
       <h2 class="rv" data-d="1" id="platTitle">One platform for the whole journey — <em>under your name.</em></h2>
       <p class="lead rv" data-d="2" data-i18n="plat_lead">Hatid is the booking engine, the AI, the payments plumbing and the crew tools — delivered white-label. Riders see your brand; you see every seat and every peso.</p>
     </div>
     <div class="fgrid">
-      <div class="ftile rv"><div class="fn">i.</div><div class="ic">🎫</div><h3 data-i18n="f1_t">Own-brand booking</h3><p data-i18n="f1_p">A fast booking site and app in your colours and name, with real seat maps and live inventory.</p><span class="tag" data-i18n="f1_tag">Your brand</span></div>
-      <div class="ftile rv" data-d="1"><div class="fn">ii.</div><div class="ic">🤖</div><h3 data-i18n="f2_t">AI assistant</h3><p data-i18n="f2_p">Passengers chat in Tagalog, Bikol or English. It finds the trip, holds the seats, takes payment.</p><span class="tag" data-i18n="f2_tag">3 languages</span></div>
-      <div class="ftile rv" data-d="2"><div class="fn">iii.</div><div class="ic">🌀</div><h3 data-i18n="f3_t">Typhoon rebooking</h3><p data-i18n="f3_p">Cancelled trip? Passengers are moved to the next bus automatically and texted in their language.</p><span class="tag" data-i18n="f3_tag">Weather-ready</span></div>
-      <div class="ftile rv"><div class="fn">iv.</div><div class="ic">🧾</div><h3 data-i18n="f4_t">E-invoices built in</h3><p data-i18n="f4_p">Compliant electronic receipts on every sale — no separate system, no manual encoding.</p><span class="tag" data-i18n="f4_tag">BIR-ready</span></div>
-      <div class="ftile rv" data-d="1"><div class="fn">v.</div><div class="ic">📦</div><h3 data-i18n="f5_t">Cargo & parcels</h3><p data-i18n="f5_p">Sell the space under the bus too — waybills, scan-to-track and a pick-up code.</p><span class="tag" data-i18n="f5_tag">New revenue</span></div>
-      <div class="ftile rv" data-d="2"><div class="fn">vi.</div><div class="ic">🚍</div><h3 data-i18n="f6_t">Dispatcher & crew</h3><p data-i18n="f6_p">Big-button screens for drivers and conductors, a live dispatcher board and finance links.</p><span class="tag" data-i18n="f6_tag">On the bus</span></div>
+      <div class="ftile rv"><div class="pm">POST<br>PAID</div><div class="fn">No. i</div><div class="ic">🎫</div><h3 data-i18n="f1_t">Own-brand booking</h3><p data-i18n="f1_p">A fast booking site and app in your colours and name, with real seat maps and live inventory.</p><span class="tag" data-i18n="f1_tag">Your brand</span></div>
+      <div class="ftile rv" data-d="1"><div class="pm">AIR<br>MAIL</div><div class="fn">No. ii</div><div class="ic">🤖</div><h3 data-i18n="f2_t">AI assistant</h3><p data-i18n="f2_p">Passengers chat in Tagalog, Bikol or English. It finds the trip, holds the seats, takes payment.</p><span class="tag" data-i18n="f2_tag">3 languages</span></div>
+      <div class="ftile rv" data-d="2"><div class="pm">EXP<br>RESS</div><div class="fn">No. iii</div><div class="ic">🌀</div><h3 data-i18n="f3_t">Typhoon rebooking</h3><p data-i18n="f3_p">Cancelled trip? Passengers are moved to the next bus automatically and texted in their language.</p><span class="tag" data-i18n="f3_tag">Weather-ready</span></div>
+      <div class="ftile rv"><div class="pm">PAID<br>✓</div><div class="fn">No. iv</div><div class="ic">🧾</div><h3 data-i18n="f4_t">E-invoices built in</h3><p data-i18n="f4_p">Compliant electronic receipts on every sale — no separate system, no manual encoding.</p><span class="tag" data-i18n="f4_tag">BIR-ready</span></div>
+      <div class="ftile rv" data-d="1"><div class="pm">CAR<br>GO</div><div class="fn">No. v</div><div class="ic">📦</div><h3 data-i18n="f5_t">Cargo & parcels</h3><p data-i18n="f5_p">Sell the space under the bus too — waybills, scan-to-track and a pick-up code.</p><span class="tag" data-i18n="f5_tag">New revenue</span></div>
+      <div class="ftile rv" data-d="2"><div class="pm">ON<br>BUS</div><div class="fn">No. vi</div><div class="ic">🚍</div><h3 data-i18n="f6_t">Dispatcher & crew</h3><p data-i18n="f6_p">Big-button screens for drivers and conductors, a live dispatcher board and finance links.</p><span class="tag" data-i18n="f6_tag">On the bus</span></div>
     </div>
   </div>
 </section>
@@ -399,10 +423,10 @@
 </section>
 
 <!-- SIGNBOARD -->
-<section style="padding-top:0">
+<section style="padding-top:clamp(60px,9vw,110px)">
   <div class="wrap board-wrap">
-    <div class="shead center" style="margin-bottom:40px">
-      <span class="eyebrow rv" data-i18n="sign_eyebrow">Saan tayo? · Where to?</span>
+    <div class="shead center" style="margin-bottom:38px">
+      <span class="kicker rv"><span class="kstar">✦</span> <span data-i18n="sign_eyebrow">Saan tayo? · Where to?</span></span>
     </div>
     <div class="board rv" data-d="1">
       <div class="brow"><span data-i18n="sign_small">Hatid Express · Daily departures</span><span class="blink"></span></div>
@@ -422,11 +446,11 @@
 </section>
 
 <!-- AI DEMO -->
-<section class="ink" id="ai">
+<section class="tealbg" id="ai">
   <div class="wrap demo-grid">
     <div>
       <div class="shead">
-        <span class="eyebrow rv" data-i18n="demo_eyebrow">Live demo · Try it</span>
+        <span class="kicker rv"><span class="kstar">✦</span> <span data-i18n="demo_eyebrow">Live demo · Try it</span></span>
         <h2 class="rv" data-d="1" data-i18n="demo_title">Book a seat the way you already chat.</h2>
         <p class="lead rv" data-d="2" data-i18n="demo_lead">This is the real thing — pick a trip and watch the assistant book a seat, in your language. No form to fill. No app to download.</p>
       </div>
@@ -445,7 +469,7 @@
 </section>
 
 <!-- STATS -->
-<section class="ink" style="padding-top:0">
+<section class="ink">
   <div class="wrap">
     <div class="stats">
       <div class="stat rv"><div class="n" data-count="90" data-suf="%">0%</div><div class="l" data-i18n="st1">of provincial seats still sold offline</div></div>
@@ -457,10 +481,10 @@
 </section>
 
 <!-- MAP -->
-<section class="ink">
-  <div class="wrap map-wrap">
+<section class="ink" style="padding-top:0">
+  <div class="wrap">
     <div class="shead center">
-      <span class="eyebrow rv" id="mapEye">Across the islands</span>
+      <span class="kicker rv"><span class="kstar">✦</span> <span id="mapEye">Across the islands</span></span>
       <h2 class="rv" data-d="1" id="mapTitle">One line, every <em>route</em>.</h2>
       <p class="lead rv" data-d="2" id="mapLead" style="text-align:center">From Metro Manila to the Bicol coast and up to the North — the same booking, the same AI, in the passenger's own language.</p>
     </div>
@@ -476,17 +500,17 @@
 <section id="who">
   <div class="wrap">
     <div class="shead">
-      <span class="eyebrow rv" data-i18n="who_eyebrow">Para sa lahat · For everyone</span>
+      <span class="kicker rv"><span class="kstar">✦</span> <span data-i18n="who_eyebrow">Para sa lahat · For everyone</span></span>
       <h2 class="rv" data-d="1" data-i18n="who_title">Everyone on the route wins.</h2>
     </div>
     <div class="acards">
-      <div class="acard rv"><div class="em">i.</div><h3 data-i18n="who_op_t">Bus operators</h3><ul>
+      <div class="acard rv"><div class="em">No. i</div><h3 data-i18n="who_op_t">Bus operators</h3><ul>
         <li data-i18n="who_op1">Your own booking site & app</li><li data-i18n="who_op2">Money straight to your account</li>
         <li data-i18n="who_op3">AI, typhoon rebooking, e-invoices</li><li data-i18n="who_op4">Live in weeks, not years</li></ul></div>
-      <div class="acard rv" data-d="1"><div class="em">ii.</div><h3 data-i18n="who_inv_t">Investors & partners</h3><ul>
+      <div class="acard rv" data-d="1"><div class="em">No. ii</div><h3 data-i18n="who_inv_t">Investors & partners</h3><ul>
         <li data-i18n="who_inv1">A huge, underserved market</li><li data-i18n="who_inv2">Asset-light software model</li>
         <li data-i18n="who_inv3">Expands to cargo & charter</li><li data-i18n="who_inv4">Live demos running today</li></ul></div>
-      <div class="acard rv" data-d="2"><div class="em">iii.</div><h3 data-i18n="who_pax_t">Passengers</h3><ul>
+      <div class="acard rv" data-d="2"><div class="em">No. iii</div><h3 data-i18n="who_pax_t">Passengers</h3><ul>
         <li data-i18n="who_pax1">Book in your own language</li><li data-i18n="who_pax2">Real seats, honest counts</li>
         <li data-i18n="who_pax3">Moved & told when a bagyo hits</li><li data-i18n="who_pax4">A proper e-receipt, every time</li></ul></div>
     </div>
@@ -496,11 +520,12 @@
 <!-- CTA -->
 <section class="ink cta" id="contact">
   <div class="wrap">
+    <span class="kicker rv center" style="margin-bottom:22px"><span class="kstar">✦</span> <span data-i18n="cta_eyebrow">All aboard</span></span>
     <h2 class="rv" data-i18n="cta_title">Put your buses <em>online.</em></h2>
     <p class="lead rv" data-d="1" data-i18n="cta_lead">Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.</p>
     <div class="hero-cta rv" data-d="2">
       <a href="mailto:hello@hatid.ai?subject=Hatid%20demo" class="btn btn-primary mag" data-i18n="cta_btn1">Book a demo →</a>
-      <a href="mailto:hello@hatid.ai" class="btn btn-ghost mag" style="box-shadow:inset 0 0 0 1.5px var(--paper);color:var(--paper)" data-i18n="cta_btn2">hello@hatid.ai</a>
+      <a href="mailto:hello@hatid.ai" class="btn btn-ghost mag" style="box-shadow:inset 0 0 0 2px var(--cream);color:var(--cream)" data-i18n="cta_btn2">hello@hatid.ai</a>
     </div>
   </div>
 </section>
@@ -525,18 +550,19 @@
 <script>
 /* ---------- intro curtain (once per session) ---------- */
 (function(){
-  if(sessionStorage.getItem('hatid_intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  try{sessionStorage.setItem('hatid_intro','1')}catch(e){}
+  if(sessionStorage.getItem('hatid_intro2')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  try{sessionStorage.setItem('hatid_intro2','1')}catch(e){}
   const o=document.createElement('div');o.id='intro';
-  o.innerHTML='<div class="ibox"><svg class="imark" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B5D5B"/><path class="iroad" d="M21 13V51M21 36C21 23 43 23 43 36V41"/><circle class="idot" cx="43" cy="51" r="5"/></svg></div><div class="ibar"></div><div class="iskip">tap to skip</div>';
-  const wm=document.querySelector('footer .wm');
-  if(wm){const c=wm.cloneNode(true);c.setAttribute('class','iwm');c.removeAttribute('style');o.querySelector('.ibox').appendChild(c);}
+  o.innerHTML='<div class="isun"></div><svg class="irays" viewBox="0 0 620 620" aria-hidden="true"></svg><div class="ibox"></div><div class="ibar"></div><div class="iskip">tap to skip</div>';
+  const rays=o.querySelector('.irays');for(let i=0;i<24;i++){const a=i*15*Math.PI/180,x1=310+Math.cos(a)*120,y1=310+Math.sin(a)*120,x2=310+Math.cos(a)*300,y2=310+Math.sin(a)*300;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);l.setAttribute('stroke','#E6A42B');l.setAttribute('stroke-width',i%2?2:5);l.setAttribute('stroke-linecap','round');rays.appendChild(l);}
+  const wm=document.querySelector('footer .wm');if(wm){const c=wm.cloneNode(true);c.setAttribute('class','iwm');c.removeAttribute('style');o.querySelector('.ibox').appendChild(c);}
+  const tag=document.createElement('div');tag.className='itag';tag.textContent='Great journeys, booked.';o.querySelector('.ibox').appendChild(tag);
   document.body.appendChild(o);document.body.classList.add('loading');
   let done=false;
   function lift(){if(done)return;done=true;o.classList.add('lift');document.body.classList.remove('loading');setTimeout(()=>o.remove(),1300);}
-  const t=setTimeout(lift,1950);
+  const t=setTimeout(lift,2050);
   o.addEventListener('click',()=>{clearTimeout(t);lift();});
-  setTimeout(()=>{if(!done)lift();},4000); // failsafe
+  setTimeout(()=>{if(!done)lift();},4200);
 })();
 
 /* ---------- i18n ---------- */
@@ -544,7 +570,7 @@ const I18N = {
   en:{nav_platform:"Platform",nav_ai:"AI Demo",nav_who:"Who it's for",nav_contact:"Contact",nav_cta:"Book a demo",
     hero_kicker:"AI booking for Philippine buses",hero_t1:"Put the whole",hero_t2:"journey",hero_t3:"online.",
     hero_sub:"Every bus line gets its own online booking — with an AI assistant that speaks Filipino, Bikol and English. Your brand. Your passengers. Your money.",
-    hero_cta1:"Book a demo →",hero_cta2:"Try the AI",hf1:"Live with operators across Luzon",hf2:"AI assistant · 3 languages",hf3:"Typhoon rebooking · e-invoices",
+    hero_cta1:"Book a demo →",hero_cta2:"Try the AI",hf1:"Live with operators across Luzon",hf2:"AI assistant · 3 languages · typhoon rebooking · e-invoices",
     prob_eyebrow:"The old way",prob_title:"Buses move millions. The booking hasn't caught up.",
     pain1_t:"Sold by screenshot",pain1_p:"Messenger threads and GCash receipts, reconciled by hand. Double-booked seats, lost sales.",
     pain2_t:"A bagyo means chaos",pain2_p:"A cancelled trip means a day of phone calls. Passengers don't know if they've been moved.",
@@ -565,12 +591,12 @@ const I18N = {
     who_op_t:"Bus operators",who_op1:"Your own booking site & app",who_op2:"Money straight to your account",who_op3:"AI, typhoon rebooking, e-invoices",who_op4:"Live in weeks, not years",
     who_inv_t:"Investors & partners",who_inv1:"A huge, underserved market",who_inv2:"Asset-light software model",who_inv3:"Expands to cargo & charter",who_inv4:"Live demos running today",
     who_pax_t:"Passengers",who_pax1:"Book in your own language",who_pax2:"Real seats, honest counts",who_pax3:"Moved & told when a bagyo hits",who_pax4:"A proper e-receipt, every time",
-    cta_title:'Put your buses <em>online.</em>',cta_lead:"Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.",
+    cta_eyebrow:"All aboard",cta_title:'Put your buses <em>online.</em>',cta_lead:"Book a 20-minute demo and we'll show you your own booking platform — AI assistant, typhoon rebooking and e-invoices — running on your routes.",
     cta_btn1:"Book a demo →",cta_btn2:"hello@hatid.ai",foot_tag:"The AI booking platform for Philippine buses. Your brand, your passengers, your money — our rails."},
   fil:{nav_platform:"Plataporma",nav_ai:"AI Demo",nav_who:"Para kanino",nav_contact:"Kontak",nav_cta:"Mag-demo",
     hero_kicker:"AI booking para sa mga bus sa Pilipinas",hero_t1:"Ilagay online ang",hero_t2:"buong biyahe.",hero_t3:"",
     hero_sub:"Bawat linya ng bus, may sariling online booking — may AI assistant na marunong mag-Tagalog, Bikol at Ingles. Inyong brand. Inyong pasahero. Inyong kita.",
-    hero_cta1:"Mag-demo →",hero_cta2:"Subukan ang AI",hf1:"Live na sa mga operator sa buong Luzon",hf2:"AI assistant · 3 wika",hf3:"Rebooking sa bagyo · e-invoice",
+    hero_cta1:"Mag-demo →",hero_cta2:"Subukan ang AI",hf1:"Live na sa mga operator sa buong Luzon",hf2:"AI assistant · 3 wika · rebooking sa bagyo · e-invoice",
     prob_eyebrow:"Ang lumang paraan",prob_title:"Milyon ang sumasakay. Hindi pa rin sumasabay ang booking.",
     pain1_t:"Benta sa screenshot",pain1_p:"Messenger at GCash resibo, manu-manong tinototal. Dobleng upuan, nawawalang benta.",
     pain2_t:"Bagyo, gulo",pain2_p:"Kanselang biyahe, maghapong tawagan. Hindi alam ng pasahero kung nailipat na sila.",
@@ -591,12 +617,12 @@ const I18N = {
     who_op_t:"Mga operator ng bus",who_op1:"Sariling booking site at app",who_op2:"Diretso sa account ninyo ang bayad",who_op3:"AI, rebooking sa bagyo, e-invoice",who_op4:"Live sa loob ng ilang linggo",
     who_inv_t:"Mamumuhunan at partner",who_inv1:"Malaking merkado, kulang sa serbisyo",who_inv2:"Asset-light na software",who_inv3:"Lalago sa kargo at charter",who_inv4:"May live demo na ngayon",
     who_pax_t:"Mga pasahero",who_pax1:"Mag-book sa sariling wika",who_pax2:"Tunay na upuan, tapat na bilang",who_pax3:"Nalilipat at napapaalam kapag bagyo",who_pax4:"Maayos na e-resibo palagi",
-    cta_title:'Ilagay online ang <em>bus ninyo.</em>',cta_lead:"Mag-book ng 20-minutong demo at ipapakita namin ang sarili ninyong booking platform — AI assistant, rebooking sa bagyo at e-invoice — sa inyong mga ruta.",
+    cta_eyebrow:"Sakay na",cta_title:'Ilagay online ang <em>bus ninyo.</em>',cta_lead:"Mag-book ng 20-minutong demo at ipapakita namin ang sarili ninyong booking platform — AI assistant, rebooking sa bagyo at e-invoice — sa inyong mga ruta.",
     cta_btn1:"Mag-demo →",cta_btn2:"hello@hatid.ai",foot_tag:"Ang AI booking platform para sa mga bus sa Pilipinas. Brand ninyo, pasahero ninyo, kita ninyo — kami ang riles."},
   bik:{nav_platform:"Plataporma",nav_ai:"AI Demo",nav_who:"Para kiisay",nav_contact:"Kontak",nav_cta:"Mag-demo",
     hero_kicker:"AI booking para sa mga bus sa Pilipinas",hero_t1:"Ibutang online an",hero_t2:"bilog na biyahe.",hero_t3:"",
     hero_sub:"Kada linya nin bus, igwa nin sadiring online booking — may AI assistant na tataong mag-Bikol, Tagalog asin Ingles. Saindong brand. Saindong pasahero. Saindong kita.",
-    hero_cta1:"Mag-demo →",hero_cta2:"Probaran an AI",hf1:"Live na sa mga operator sa bilog na Luzon",hf2:"AI assistant · 3 tataramon",hf3:"Rebooking sa bagyo · e-invoice",
+    hero_cta1:"Mag-demo →",hero_cta2:"Probaran an AI",hf1:"Live na sa mga operator sa bilog na Luzon",hf2:"AI assistant · 3 tataramon · rebooking sa bagyo · e-invoice",
     prob_eyebrow:"An lumang paagi",prob_title:"Milyon an nagsasakay. Dai pa nag-aabot an booking.",
     pain1_t:"Benta sa screenshot",pain1_p:"Messenger asin GCash na resibo, manu-manong kinukwenta. Dobleng tukawan, nawawarang benta.",
     pain2_t:"Bagyo, ribok",pain2_p:"Kanseladong biyahe, sarong aldaw na apudan. Dai aram kan pasahero kun nabalyo na sinda.",
@@ -617,7 +643,7 @@ const I18N = {
     who_op_t:"Mga operator nin bus",who_op1:"Sadiring booking site asin app",who_op2:"Diretso sa account nindo an bayad",who_op3:"AI, rebooking sa bagyo, e-invoice",who_op4:"Live sa laog nin pirang semana",
     who_inv_t:"Mga mamumuhunan",who_inv1:"Dakulang merkado, kulang sa serbisyo",who_inv2:"Asset-light na software",who_inv3:"Malalakop sa kargo asin charter",who_inv4:"May live demo na ngonyan",
     who_pax_t:"Mga pasahero",who_pax1:"Mag-book sa sadiring tataramon",who_pax2:"Tunay na tukawan, tapat na bilang",who_pax3:"Binabalyo asin pinapaaram pag bagyo",who_pax4:"Tamang e-resibo pirmi",
-    cta_title:'Ibutang online an <em>bus nindo.</em>',cta_lead:"Mag-book nin 20-minutong demo asin ipapahiling mi an sadiri nindong booking platform — AI assistant, rebooking sa bagyo asin e-invoice — sa saindong mga ruta.",
+    cta_eyebrow:"Sakay na",cta_title:'Ibutang online an <em>bus nindo.</em>',cta_lead:"Mag-book nin 20-minutong demo asin ipapahiling mi an sadiri nindong booking platform — AI assistant, rebooking sa bagyo asin e-invoice — sa saindong mga ruta.",
     cta_btn1:"Mag-demo →",cta_btn2:"hello@hatid.ai",foot_tag:"An AI booking platform para sa mga bus sa Pilipinas. Brand nindo, pasahero nindo, kita nindo — kami an riles."}
 };
 const MORE={
@@ -634,7 +660,6 @@ function applyLang(l){
   const ct=document.querySelector('.cta h2'); if(ct&&d.cta_title) ct.innerHTML=d.cta_title;
   const m=MORE[l]||MORE.en; const setH=(id,v)=>{const e=document.getElementById(id); if(e&&v!=null) e.innerHTML=v;};
   setH('stmt',m.stmt); setH('stmtSub',m.stmtSub); setH('mapEye',m.mapEye); setH('mapTitle',m.mapTitle); setH('mapLead',m.mapLead);
-  // hero headline (two clip lines)
   const h1=document.querySelector('.hero h1');
   if(h1){ h1.innerHTML='<span class="clip d1 in"><span>'+(d.hero_t1||'')+'</span></span><span class="clip d2 in"><span><em>'+(d.hero_t2||'')+'</em> '+(d.hero_t3||'')+'</span></span>'; }
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
@@ -658,7 +683,7 @@ document.querySelectorAll('.rv,.clip').forEach(el=>io.observe(el));
 /* ---------- magnetic buttons ---------- */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!reduce){document.querySelectorAll('.mag').forEach(b=>{
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.25}px,${y*.35}px)`;});
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.22}px,${y*.3}px)`;});
   b.addEventListener('mouseleave',()=>{b.style.transform='';});
 });}
 
@@ -669,43 +694,6 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
   const t=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(t);}el.textContent=n+suf;},26);
 }),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-
-/* ---------- route line (signature) ---------- */
-(function(){
-  const svg=document.getElementById('routeSvg'),base=document.getElementById('routePath'),draw=document.getElementById('routeDraw'),
-        dot=document.getElementById('routeDot'),dot2=document.getElementById('routeDot2');
-  let W=0,H=0,len=0;
-  function build(){
-    W=innerWidth; H=document.body.scrollHeight;
-    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('width',W); svg.setAttribute('height',H);
-    const cx=W*0.5, amp=Math.min(W*0.33,360), segs=Math.max(6,Math.round(H/620));
-    let d=`M ${cx} 0`;
-    for(let i=1;i<=segs;i++){
-      const y=H*i/segs, py=H*(i-0.5)/segs;
-      const x=cx+(i%2? amp:-amp)*0.5, pxs=cx+(i%2? amp:-amp);
-      d+=` Q ${pxs} ${py} ${x} ${y}`;
-    }
-    base.setAttribute('d',d); draw.setAttribute('d',d);
-    len=draw.getTotalLength(); draw.style.strokeDasharray=len;
-  }
-  function update(){
-    if(!len)return;
-    const max=document.body.scrollHeight-innerHeight;
-    const p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-    const shown=len*Math.min(1,p*1.04);
-    draw.style.strokeDashoffset=len-shown;
-    const pt=draw.getPointAtLength(shown);
-    dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
-    dot2.setAttribute('cx',pt.x);dot2.setAttribute('cy',pt.y);
-  }
-  let raf;function onScroll(){cancelAnimationFrame(raf);raf=requestAnimationFrame(update);}
-  addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',()=>{build();update();});
-  // rebuild after fonts/layout settle
-  setTimeout(()=>{build();update();},300);
-  setTimeout(()=>{build();update();},1200);
-  window.addEventListener('load',()=>{build();update();});
-})();
 
 /* ---------- signboard (split-flap) ---------- */
 const flaps=document.getElementById('flaps');
@@ -768,7 +756,6 @@ function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L
 
 /* ---------- wow behaviors ---------- */
 (function(){
-  // custom cursor
   if(matchMedia('(pointer:fine)').matches){
     const dot=document.createElement('div');dot.className='cur';
     const ring=document.createElement('div');ring.className='cur-ring';
@@ -777,26 +764,31 @@ function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L
     let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
     addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;},{passive:true});
     (function loop(){rx+=(mx-rx)*.2;ry+=(my-ry)*.2;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop);})();
-    const hot=e=>e.target&&e.target.closest&&e.target.closest('a,button,input,.chip,.seat,.opt,.mpin,.flap');
+    const hot=e=>e.target&&e.target.closest&&e.target.closest('a,button,input,.chip,.seat,.opt,.mpin,.flap,.ftile,.acard');
     addEventListener('mouseover',e=>{if(hot(e))document.body.classList.add('cur-hot');});
     addEventListener('mouseout',e=>{if(hot(e))document.body.classList.remove('cur-hot');});
   }
-  // feature tilt + spotlight
-  if(!reduce) document.querySelectorAll('.ftile').forEach(t=>{
-    const g=document.createElement('div');g.className='glow';t.appendChild(g);
-    t.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      t.style.transition='transform .08s';t.style.transform=`rotateY(${(px-.5)*7}deg) rotateX(${(.5-py)*7}deg)`;
-      t.style.setProperty('--mx',px*100+'%');t.style.setProperty('--my',py*100+'%');});
-    t.addEventListener('mouseleave',()=>{t.style.transition='transform .45s var(--ease)';t.style.transform='';});
-  });
-  // marquee velocity skew
-  const mbar=document.querySelector('.marquee');let last=scrollY,skto=null;
-  if(mbar&&!reduce) addEventListener('scroll',()=>{const v=scrollY-last;last=scrollY;
-    mbar.style.setProperty('--sk',Math.max(-7,Math.min(7,v*0.28))+'deg');
-    clearTimeout(skto);skto=setTimeout(()=>mbar.style.setProperty('--sk','0deg'),120);},{passive:true});
   // statement parallax
   const st=document.getElementById('stmt');
-  if(st&&!reduce) addEventListener('scroll',()=>{const r=st.getBoundingClientRect();const c=(innerHeight/2-(r.top+r.height/2))/innerHeight;st.style.transform=`translateY(${c*-46}px)`;},{passive:true});
+  if(st&&!reduce) addEventListener('scroll',()=>{const r=st.getBoundingClientRect();const c=(innerHeight/2-(r.top+r.height/2))/innerHeight;st.style.transform=`translateY(${c*-40}px)`;},{passive:true});
+})();
+
+/* ---------- hero poster: sun rays + bus driving ---------- */
+(function(){
+  const rays=document.getElementById('sunrays');
+  if(rays){const NS='http://www.w3.org/2000/svg';
+    for(let i=0;i<20;i++){const a=i*18*Math.PI/180,x1=300+Math.cos(a)*62,y1=152+Math.sin(a)*62,x2=300+Math.cos(a)*96,y2=152+Math.sin(a)*96;
+      const l=document.createElementNS(NS,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+      l.setAttribute('stroke','#E6A42B');l.setAttribute('stroke-width',i%2?2:5);l.setAttribute('stroke-linecap','round');l.setAttribute('opacity','.85');rays.appendChild(l);}
+    if(!reduce) rays.style.animation='spin 70s linear infinite';
+  }
+  const path=document.getElementById('busPath'),g=document.getElementById('heroBus');
+  if(path&&g){const NS='http://www.w3.org/2000/svg';
+    g.innerHTML='<rect x="-10" y="-7" width="20" height="13" rx="3" fill="#F26B1D" stroke="#13231f" stroke-width="1.2"/><rect x="-7" y="-4.5" width="14" height="4.5" rx="1.5" fill="#CFE7E0"/><circle cx="-5" cy="6" r="2" fill="#13231f"/><circle cx="5" cy="6" r="2" fill="#13231f"/>';
+    const len=path.getTotalLength();
+    function place(t){const p=path.getPointAtLength(len*t),p2=path.getPointAtLength(Math.min(len,len*t+1));const ang=Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI+90;g.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang}) scale(.72)`);}
+    if(reduce){place(.5);}else{let t0=null;(function dr(ts){if(!t0)t0=ts;const t=((ts-t0)/7000)%1;place(t);requestAnimationFrame(dr);})(0);}
+  }
 })();
 
 /* ---------- Luzon route map ---------- */
@@ -831,7 +823,6 @@ function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L
     g.addEventListener('mouseleave',()=>{p.classList.remove('hot');g.classList.remove('on');});
   });
   if(!reduce){let i=0;setInterval(()=>{rEls.forEach(r=>r.p.classList.remove('hot'));const r=rEls[i%rEls.length];if(r)r.p.classList.add('hot');i++;},850);}
-  // travel dot along the Bicol spine
   const spine=document.createElementNS(NS,'path');
   spine.setAttribute('d',`M${hub.x} ${hub.y} Q54 53 66 63 Q72 68 75 73`);
   spine.setAttribute('fill','none');spine.setAttribute('stroke','none');svg.appendChild(spine);
@@ -840,48 +831,10 @@ function demoIntro(){const L=DEMO[LANG]||DEMO.en;chat.innerHTML='';el('msg ai',L
   else{const pt=spine.getPointAtLength(slen*0.62);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);}
 })();
 
-/* ---------- auto-cycling signboard ---------- */
-(function(){
-  if(reduce) return;
-  let auto=true;
-  document.querySelectorAll('#chips .chip,#signGo,#signInput').forEach(e=>e.addEventListener('click',()=>auto=false));
-  const inp=document.getElementById('signInput'); if(inp) inp.addEventListener('keydown',()=>auto=false);
-  const AUTO=['MANILA → NAGA','CUBAO → LEGAZPI','MANILA → BAGUIO','PASAY → SORSOGON'];let ai=0;
-  setInterval(()=>{if(!auto)return;const sec=document.querySelector('.board');if(!sec)return;
-    const r=sec.getBoundingClientRect();if(r.top<innerHeight*0.9&&r.bottom>0){
-      ai=(ai+1)%AUTO.length;renderBoard(AUTO[ai]);
-      document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.route===AUTO[ai]));}},3600);
-})();
-
-/* ---------- hero living network canvas ---------- */
-(function(){
-  const c=document.getElementById('heroCanvas'),hero=document.getElementById('top');
-  if(!c||!hero)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const ctx=c.getContext('2d');let W=0,H=0,DPR=1,roads=[],buses=[],run=false,N=5;
-  function build(){
-    roads=[];for(let i=0;i<N;i++)roads.push({a:H*(0.14+0.72*i/(N-1)),amp:26+Math.random()*54,ph:Math.random()*6.28,spd:0.18+Math.random()*0.26,w:0.6+Math.random()*0.8});
-    buses=[];for(let i=0;i<9;i++)buses.push({r:i%N,t:Math.random(),v:0.00007+Math.random()*0.00008,o:i%2===0});
-  }
-  function size(){DPR=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);build();}
-  function yAt(r,x,tm){return r.a+Math.sin(x*0.0042+r.ph+tm*r.spd)*r.amp;}
-  function frame(ts){
-    if(!run)return;ctx.clearRect(0,0,W,H);const tm=ts*0.001;ctx.lineCap='round';
-    roads.forEach(r=>{ctx.beginPath();for(let x=-20;x<=W+20;x+=14){const y=yAt(r,x,tm);x===-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.strokeStyle='rgba(43,163,158,0.12)';ctx.lineWidth=r.w;ctx.stroke();});
-    buses.forEach(b=>{b.t+=b.v*16;if(b.t>1)b.t-=1;const r=roads[b.r],x=b.t*(W+40)-20,y=yAt(r,x,tm),col=b.o?'242,107,29':'140,214,207';
-      const g=ctx.createRadialGradient(x,y,0,x,y,11);g.addColorStop(0,'rgba('+col+',0.8)');g.addColorStop(1,'rgba('+col+',0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,11,0,6.2832);ctx.fill();
-      ctx.fillStyle='rgba('+col+',0.95)';ctx.beginPath();ctx.arc(x,y,1.5,0,6.2832);ctx.fill();});
-    requestAnimationFrame(frame);
-  }
-  size();addEventListener('resize',size);
-  if(RM){run=true;requestAnimationFrame(t=>{frame(t);run=false;});}
-  else new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(frame);}else if(!vis){run=false;}},{threshold:0}).observe(hero);
-})();
-
 /* ---------- Luzon map: moving buses + hub pulse ---------- */
 (function(){
-  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const svg=document.getElementById('phmap');if(!svg||RM)return;
+  if(reduce)return;
+  const svg=document.getElementById('phmap');if(!svg)return;
   const NS='http://www.w3.org/2000/svg',paths=[...svg.querySelectorAll('.mroute')];if(!paths.length)return;
   const pick=[paths[paths.length-1],paths[paths.length-2],paths[1]].filter(Boolean);
   const buses=pick.map((p,i)=>{const el=document.createElementNS(NS,'circle');el.setAttribute('class','mbus');el.setAttribute('r','0.75');svg.appendChild(el);return{p,el,len:p.getTotalLength(),t:i*0.34,v:0.00016+i*0.00004};});
